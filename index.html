@@ -2191,6 +2191,7 @@ const POSES = {
   correC:{ y:1, i:3, b:[-2, 2, -5, 3], a:[3, 2, 7, -1], fa:1, p:[4, 0], q:[-4, -2], v:-3, w:1, asa:2, r:'foco' }, correD:{ t:-1, i:3, b:[0, 3, 0, 5], a:[1, 3, 2, 4], fa:1, p:[0, 0], q:[0, -3], v:-2, r:'foco' },
   freia:{ y:2, i:-3, b:[3, 0, 7, -2], a:[-3, 1, -6, -2], p:[4, 0], q:[1, 0], v:3, w:-1, asa:3, r:'susto' },
   // malabarismo com letras: as duas mãos na frente da barriga, uma sobe quando a outra desce, olhos nas letras
+  deCostas:{ b:[2, 3, 2, 5], a:[-2, 3, -2, 5], p:[1, 0], q:[-1, 0], tras:1 },     // de costas, braços soltos: para mostrar o que vai nas costas
   malaA:{ b:[2, 5, 6, 7], a:[1, 5, 5, 4], fa:1, p:[1, 0], q:[-1, 0], r:'cima' }, malaB:{ b:[2, 4, 6, 4], a:[1, 5, 5, 7], fa:1, p:[1, 0], q:[-1, 0], r:'cima' },
 };
 const NOMES = Object.keys(POSES), Q = Object.fromEntries(NOMES.map((n, i) => [n, i]));
@@ -2220,7 +2221,7 @@ function vestir(av) {
 }
 
 const folha = new Prancha(CW, CH, BX, BY), K_ = tinta('#201a28'), W_ = tinta('#ffffff'), LINGUA = tinta('#e8708a'), GOELA = tinta('#8c2a2a');
-const cabecaDe = new Int8Array(2), maoDe = new Int8Array(4);   // onde ficaram, no último desenho, o centro da cabeça, a mão da frente e a de trás
+const cabecaDe = new Int8Array(2), maoDe = new Int8Array(4), troncoDe = new Int8Array(2);   // onde ficaram, no último desenho, o centro da cabeça, a mão da frente e a de trás, o ombro e o quadril
 
 /* Desenha uma pose na folha. v: personagem vestido. */
 function posar(v, pose) {
@@ -2232,7 +2233,7 @@ function posar(v, pose) {
   const sobra = u => Z.o * (1 - u) + (Z.c + (t > 0 ? t * .55 : t * .3)) * Math.sin((.15 + .7 * u) * 3.14), bacia = Math.round(sobra(1) * 2) / 2;
   const largo = (x, y, d, cor, dx) => { const s = (4 + d) / 4, a = Math.round(8 + (x - 8) * s), b = Math.round(8 + (x - 7) * s); for (let n = a; n < b; n++) F.ponto(n + dx, y, cor); };
   const pele = e.r === 'bravo' || X.f ? X.f && v.pele.map(p => juntar(p, tinta(X.f), .28)) || v.pele : v.pele;
-  cabecaDe[0] = 8 + cx + BX; cabecaDe[1] = 14 + cy + BY;
+  cabecaDe[0] = 8 + cx + BX; cabecaDe[1] = 14 + cy + BY; troncoDe[0] = ombro + BY; troncoDe[1] = quadril + BY;
   const mapa = (m, y0, pal, dx, dy) => { for (const [x, k, l] of lerMapa(m)) { const c = pal[l]; if (c) F.ponto(x + dx(y0 + k, x, k), y0 + k + (typeof dy === 'function' ? dy(x, k) : dy), c); } };
 
   // ----- nas costas
@@ -2390,10 +2391,16 @@ function posar(v, pose) {
 
 // ---------- miniaturas para a página
 const recorte = novaTela(CW, CH);
-/* Uma pose recortada em 30 x 36, para botões e listas. */
-function miniatura(av, pose = 'neutro', destino = novaTela(SW, SH)) {
+/* Uma pose recortada em 32 x 40, para botões e listas. Com foco, mostra só a parte que importa, no dobro do tamanho:
+   a cabeça para cabelo, chapéu e rosto; o tronco para a roupa; as pernas para calça e calçado. Assim dá para ver a diferença
+   entre um olho e outro sem procurar num boneco inteiro. O recorte segue o corpo, então o alto e o baixo ficam enquadrados igual. */
+function miniatura(av, pose = 'neutro', destino = novaTela(SW, SH), foco = '') {
   recorte.getContext('2d', { willReadFrequently:true }).putImageData(posar(vestir(av), POSES[pose]).imagem(), 0, 0);
-  const g = destino.getContext('2d'); g.clearRect(0, 0, SW, SH); g.drawImage(recorte, BX - 8, BY - 7, SW, SH, 0, 0, SW, SH); return destino;
+  const g = destino.getContext('2d'); g.clearRect(0, 0, SW, SH); g.imageSmoothingEnabled = false;
+  if (!foco) { g.drawImage(recorte, BX - 8, BY - 7, SW, SH, 0, 0, SW, SH); return destino; }
+  const w = SW / 2, h = SH / 2, x = foco === 'tronco' || foco === 'pernas' ? BX : cabecaDe[0] - 8;
+  const y = foco === 'chapeu' ? cabecaDe[1] - 16 : foco === 'cabeca' ? cabecaDe[1] - 13 : foco === 'rosto' ? cabecaDe[1] - 10 : foco === 'tronco' ? troncoDe[0] - 6 : BY + 33 - h;
+  g.drawImage(recorte, x, Math.max(0, Math.min(CH - h, y)), w, h, 0, 0, SW, SH); return destino;
 }
 const sprite = (cod, pose = 'neutro') => cacheSprites.get(cod + pose) || guardar(cod + pose, miniatura(lerAvatar(cod), pose));
 
@@ -2591,7 +2598,9 @@ const Arena = (() => {
     pezinho: alterna(Q.pezinho, Q.parado0, .15), coca: alterna(Q.cocaA, Q.cocaB, .1), cima: [.8, Q.olhaC], baixo: [.8, Q.olhaB], atras: [.9, Q.olhaT], boceja: [.4, Q.alongaE, 1.3, Q.boceja], drama: [.9, Q.drama],
     joga: alterna(Q.teclaA, Q.teclaB, .16), soco: [.11, Q.jabA, .22, Q.guardaA, .33, Q.jabB, .46, Q.guardaB], poli: alterna(Q.poliA, Q.poliB, .2), le: [2, Q.le, 2.2, Q.olhaB, 2.4, Q.le], roi: [.5, Q.roi, .56, Q.tremeA], alonga: alterna(Q.alongaE, Q.alongaD, .55), chama: alterna(Q.chamaA, Q.chamaB, .16), palma: alterna(Q.palmaA, Q.palmaB, .11), pensa: [1.6, Q.pensa], aponta: [1, Q.aponta],
     posa: [1.3, Q.neutro],                                   // de frente e quieto, com o rosto escolhido, sem a cara do temperamento por cima
-    mala: alterna(Q.malaA, Q.malaB, .2),                     // a mão sobe no tempo de cada arremesso do malabarismo (TAU)
+    mala: alterna(Q.malaA, Q.malaB, .2),
+    cabelo: [.2, Q.naoE, .4, Q.naoD, .58, Q.naoE, 1.1, Q.neutro],  // joga o cabelo para um lado e para o outro e fica de frente
+    vira: [.07, Q.neutro, 1.18, Q.deCostas, 1.25, Q.neutro],          // vira de costas e volta: o que vai nas costas aparece inteiro                     // a mão sobe no tempo de cada arremesso do malabarismo (TAU)
   };
   /* Gestos de quem espera, por temperamento: [trilha, duração, pressa, objeto]. Objetos: 1 malabarismo com letras, 2 livro, 3 pulinhos. */
   const GESTOS = [
@@ -3022,7 +3031,7 @@ aaaaaaaaaaab
       case 'murcha': f.q = roda(TR.murcha, v); return;
       case 'pronto': f.q = roda(TR.guarda, v); f.pressa = 1.9; f.dy = -quica(v * 8.7) * 2.5; f.dx = Math.sin(v * 2.4) * 2.5; return;
     }
-    if (f.gesto) { f.gestoT += dt; if (f.gestoT < f.fimGesto) { f.q = roda(f.gesto, f.gesto === TR.mala ? Math.min(f.gestoT, TAU * (lances(f) + 1) - .01) : f.gestoT); f.pressa = f.pressaG || 1.6; f.objeto = f.objetoG || 0; if (f.objeto === 3) f.dy = -quica(f.gestoT * 7.85) * 8; else if (f.objeto === 4) { f.dy = -arco(f.gestoT, .04, .34) * 6; f.objeto = 0; } return; } f.gesto = null; }
+    if (f.gesto) { f.gestoT += dt; if (f.gestoT < f.fimGesto) { f.q = roda(f.gesto, f.gesto === TR.mala ? Math.min(f.gestoT, TAU * (lances(f) + 1) - .01) : f.gestoT); f.pressa = f.pressaG || 1.6; f.objeto = f.objetoG || 0; if (f.objeto === 3) f.dy = -quica(f.gestoT * 7.85) * 8; else if (f.objeto === 4) { f.dy = -arco(f.gestoT, .04, .34) * 6; f.objeto = 0; } else if (f.objeto === 5) { f.sx = f.gestoT < .07 || f.gestoT > 1.11 && f.gestoT < 1.25 ? .5 : 1; f.objeto = 0; } return; } f.gesto = null; }
     else if ((f.espera -= dt) <= 0) { f.espera = 3 + Math.random() * 4; const n = Math.random(), g = vez === f.lado && n < .55 ? PENSA : n < .2 ? OLHA[f.lado] : GESTOS[f.nj][Math.random() * GESTOS[f.nj].length | 0]; f.gestoT = 0; f.gesto = g[0]; f.fimGesto = g[1]; f.pressaG = g[2]; f.objetoG = g[3] || 0; if (f.objetoG === 1) f.malas = tresLetras(); }
     /* Respira, balança e troca o peso de uma perna para a outra. A cabeça e as mãos seguem com atraso. */
     if ((f.trocaPeso -= dt) <= 0) { f.trocaPeso = 2.8 + Math.random() * 3.5; f.peso = f.peso ? 0 : Math.random() < .5 ? 1 : -1; }
@@ -3272,10 +3281,11 @@ aaaaaaaaaaab
     /* Rosto e pele: um pulinho e fica de frente, parado, para a escolha ser vista. Girar mostraria as costas.
        Clicar de novo enquanto o gesto ainda está no ar só o estica: trocar de cor em sequência não reinicia o movimento. */
     mostrarPeca(id) {
-      const f = L[0], rosto = id === 'pele' || id === 'olhos' || id === 'boca' || id === 'rosto', k = rosto ? TR.posa : { cabelo:TR.coca, chapeu:TR.coca, corChapeu:TR.coca, corCabelo:TR.coca, baixo:TR.pezinho, corBaixo:TR.pezinho, pes:TR.pezinho, corPes:TR.pezinho, topo:TR.forca, corTopo:TR.forca, costas:TR.poli, corCostas:TR.poli, corpo:TR.forca, mascote:TR.aponta }[id];
+      const f = L[0], rosto = id === 'pele' || id === 'olhos' || id === 'boca' || id === 'rosto', k = rosto ? TR.posa : { cabelo:TR.cabelo, chapeu:TR.cabelo, corChapeu:TR.cabelo, corCabelo:TR.cabelo, baixo:TR.pezinho, corBaixo:TR.pezinho, pes:TR.pezinho, corPes:TR.pezinho, topo:TR.forca, corTopo:TR.forca, costas:TR.vira, corCostas:TR.vira, corpo:TR.forca, mascote:TR.aponta }[id];
+      const dura = k === TR.posa ? 1.3 : k === TR.vira ? 1.25 : k === TR.cabelo ? 1.1 : 1, objeto = k === TR.posa ? 4 : k === TR.vira ? 5 : 0;
       if (calmo) return; if (id === 'mascote' && f.bicho) { Som.mascote(f.bicho); f.corre = 1.5; } if (id === 'voz') { f.falou = -9; falar(f, 'oi'); agir(0, REAGE.provoca); return; }
-      if (k && f.acao === PARADO && f.gesto === k && f.gestoT < f.fimGesto) { f.fimGesto = f.gestoT + (rosto ? 1.3 : 1); return acordar(); }
-      if (k) { f.acao = PARADO; f.quarto = 0; f.gesto = k; f.gestoT = 0; f.fimGesto = rosto ? 1.3 : 1; f.pressaG = 2; f.objetoG = rosto ? 4 : 0; f.digita = 0; f.espera = 3 + Math.random() * 2; } else agir(0, REAGE.gira); acordar();
+      if (k && f.acao === PARADO && f.gesto === k && f.gestoT < f.fimGesto) { if (k !== TR.vira) f.fimGesto = f.gestoT + dura; return acordar(); }
+      if (k) { f.acao = PARADO; f.quarto = 0; f.gesto = k; f.gestoT = 0; f.fimGesto = dura; f.pressaG = k === TR.cabelo ? 1.8 : 2; f.objetoG = objeto; f.digita = 0; f.espera = 3 + Math.random() * 2; } else agir(0, REAGE.gira); acordar();
     },
     /* Figura do golpe para a tela de personalização. */
     icone(i) { return i === 0 ? letra('a') : FX.golpe[i] || (FX.icoRaio ??= doMapa(`
@@ -4367,12 +4377,21 @@ function desenharPecas() {
       if (cor) { b.style.setProperty('--c', o[0]); b.style.setProperty('--d', o[1]); b.setAttribute('aria-label', `${titulo} ${i + 1}`); b.append(icone('tique')); }
       else if (id === 'jeito') b.append(o.n, el('small', { textContent:o.d })); else if (id === 'voz') b.append(o.n, el('small', { textContent:o.d }));
       else { const bicho = id === 'mascote', c = bicho ? novaTela(22, 24) : novaTela(SW, SH); if (bicho) c.className = 'bicho'; b.append(c, fechada ? o.tt ? `${o.tt} ${o.tt > 1 ? 'títulos' : 'título'}` : `Nível ${o.nv}` : o.n); miniaturas.push([c, k, i, id]); }
+      /* Passar o mouse ou o foco por uma peça veste o personagem grande, sem escolher; sair devolve o que estava. */
+      if (!fechada && PROVA.has(id)) { b.addEventListener('pointerenter', () => provar(k, i)); b.addEventListener('focus', () => provar(k, i)); b.addEventListener('pointerleave', desprovar); b.addEventListener('blur', desprovar); }
       caixa.append(b);
     });
     p.append(el('h3', { textContent:titulo }), caixa);
   }
   renovar();
 }
+/* Experimentar: só o que se vê no corpo. Golpe, comemoração, temperamento, voz e teclado precisam de clique para mostrar. */
+const PROVA = new Set(['pele', 'olhos', 'boca', 'rosto', 'cabelo', 'corCabelo', 'topo', 'corTopo', 'baixo', 'corBaixo', 'pes', 'corPes', 'chapeu', 'corChapeu', 'costas', 'corCostas', 'mascote', 'corpo']);
+let provando = '';
+function provar(k, i) { const a = lerAvatar(lido()); if (a[k] === i) return desprovar(); a[k] = i; provando = escreverAvatar(a); Arena.lutador(0, provando); }
+function desprovar() { if (!provando) return; provando = ''; if (tela === 'atelie') Arena.lutador(0, lido()); }
+/* Cada parte é mostrada de perto: a cabeça para rosto, cabelo e chapéu; o tronco para a roupa; as pernas para calça e calçado; de costas para o que vai nas costas. */
+const FOCO = { olhos:'rosto', boca:'rosto', rosto:'rosto', cabelo:'cabeca', chapeu:'chapeu', topo:'tronco', baixo:'pernas', pes:'pernas' };
 /* Redesenha só as miniaturas visíveis na aba, no mesmo canvas, sem recriar botões. */
 function renovar() {
   const base = lerAvatar(lido());
@@ -4381,7 +4400,7 @@ function renovar() {
     if (id === 'mascote') { const m = spriteMascote(i); if (m) g.drawImage(m, 1, 4); }
     else if (id === 'tecl') g.drawImage(iconeTecla(i), 0, 0);
     else if (id === 'golpe') { const m = Arena.icone(i), z = Math.min(2, SW / m.width | 0) || 1; g.imageSmoothingEnabled = false; g.drawImage(m, SW - m.width * z >> 1, SH - m.height * z >> 1, m.width * z, m.height * z); }
-    else { const a = base.slice(); a[k] = i; miniatura(a, id === 'festa' ? ['noAr', 'costas', 'dancaE', 'bola', 'luaA', 'forca1'][i] : 'neutro', c); }
+    else { const a = base.slice(); a[k] = i; miniatura(a, id === 'festa' ? ['noAr', 'costas', 'dancaE', 'bola', 'luaA', 'forca1'][i] : id === 'costas' ? 'deCostas' : 'neutro', c, FOCO[id]); }
   }
   if (alvo === 'eu') { const b = $('guardados').children[perfil.ativo]; if (b) b.replaceChildren(busto(meuAvatar())); }
 }

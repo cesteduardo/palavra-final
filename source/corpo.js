@@ -148,6 +148,7 @@ const POSES = {
   correC:{ y:1, i:3, b:[-2, 2, -5, 3], a:[3, 2, 7, -1], fa:1, p:[4, 0], q:[-4, -2], v:-3, w:1, asa:2, r:'foco' }, correD:{ t:-1, i:3, b:[0, 3, 0, 5], a:[1, 3, 2, 4], fa:1, p:[0, 0], q:[0, -3], v:-2, r:'foco' },
   freia:{ y:2, i:-3, b:[3, 0, 7, -2], a:[-3, 1, -6, -2], p:[4, 0], q:[1, 0], v:3, w:-1, asa:3, r:'susto' },
   // malabarismo com letras: as duas mãos na frente da barriga, uma sobe quando a outra desce, olhos nas letras
+  deCostas:{ b:[2, 3, 2, 5], a:[-2, 3, -2, 5], p:[1, 0], q:[-1, 0], tras:1 },     // de costas, braços soltos: para mostrar o que vai nas costas
   malaA:{ b:[2, 5, 6, 7], a:[1, 5, 5, 4], fa:1, p:[1, 0], q:[-1, 0], r:'cima' }, malaB:{ b:[2, 4, 6, 4], a:[1, 5, 5, 7], fa:1, p:[1, 0], q:[-1, 0], r:'cima' },
 };
 const NOMES = Object.keys(POSES), Q = Object.fromEntries(NOMES.map((n, i) => [n, i]));
@@ -177,7 +178,7 @@ function vestir(av) {
 }
 
 const folha = new Prancha(CW, CH, BX, BY), K_ = tinta('#201a28'), W_ = tinta('#ffffff'), LINGUA = tinta('#e8708a'), GOELA = tinta('#8c2a2a');
-const cabecaDe = new Int8Array(2), maoDe = new Int8Array(4);   // onde ficaram, no último desenho, o centro da cabeça, a mão da frente e a de trás
+const cabecaDe = new Int8Array(2), maoDe = new Int8Array(4), troncoDe = new Int8Array(2);   // onde ficaram, no último desenho, o centro da cabeça, a mão da frente e a de trás, o ombro e o quadril
 
 /* Desenha uma pose na folha. v: personagem vestido. */
 function posar(v, pose) {
@@ -189,7 +190,7 @@ function posar(v, pose) {
   const sobra = u => Z.o * (1 - u) + (Z.c + (t > 0 ? t * .55 : t * .3)) * Math.sin((.15 + .7 * u) * 3.14), bacia = Math.round(sobra(1) * 2) / 2;
   const largo = (x, y, d, cor, dx) => { const s = (4 + d) / 4, a = Math.round(8 + (x - 8) * s), b = Math.round(8 + (x - 7) * s); for (let n = a; n < b; n++) F.ponto(n + dx, y, cor); };
   const pele = e.r === 'bravo' || X.f ? X.f && v.pele.map(p => juntar(p, tinta(X.f), .28)) || v.pele : v.pele;
-  cabecaDe[0] = 8 + cx + BX; cabecaDe[1] = 14 + cy + BY;
+  cabecaDe[0] = 8 + cx + BX; cabecaDe[1] = 14 + cy + BY; troncoDe[0] = ombro + BY; troncoDe[1] = quadril + BY;
   const mapa = (m, y0, pal, dx, dy) => { for (const [x, k, l] of lerMapa(m)) { const c = pal[l]; if (c) F.ponto(x + dx(y0 + k, x, k), y0 + k + (typeof dy === 'function' ? dy(x, k) : dy), c); } };
 
   // ----- nas costas
@@ -347,10 +348,16 @@ function posar(v, pose) {
 
 // ---------- miniaturas para a página
 const recorte = novaTela(CW, CH);
-/* Uma pose recortada em 30 x 36, para botões e listas. */
-function miniatura(av, pose = 'neutro', destino = novaTela(SW, SH)) {
+/* Uma pose recortada em 32 x 40, para botões e listas. Com foco, mostra só a parte que importa, no dobro do tamanho:
+   a cabeça para cabelo, chapéu e rosto; o tronco para a roupa; as pernas para calça e calçado. Assim dá para ver a diferença
+   entre um olho e outro sem procurar num boneco inteiro. O recorte segue o corpo, então o alto e o baixo ficam enquadrados igual. */
+function miniatura(av, pose = 'neutro', destino = novaTela(SW, SH), foco = '') {
   recorte.getContext('2d', { willReadFrequently:true }).putImageData(posar(vestir(av), POSES[pose]).imagem(), 0, 0);
-  const g = destino.getContext('2d'); g.clearRect(0, 0, SW, SH); g.drawImage(recorte, BX - 8, BY - 7, SW, SH, 0, 0, SW, SH); return destino;
+  const g = destino.getContext('2d'); g.clearRect(0, 0, SW, SH); g.imageSmoothingEnabled = false;
+  if (!foco) { g.drawImage(recorte, BX - 8, BY - 7, SW, SH, 0, 0, SW, SH); return destino; }
+  const w = SW / 2, h = SH / 2, x = foco === 'tronco' || foco === 'pernas' ? BX : cabecaDe[0] - 8;
+  const y = foco === 'chapeu' ? cabecaDe[1] - 16 : foco === 'cabeca' ? cabecaDe[1] - 13 : foco === 'rosto' ? cabecaDe[1] - 10 : foco === 'tronco' ? troncoDe[0] - 6 : BY + 33 - h;
+  g.drawImage(recorte, x, Math.max(0, Math.min(CH - h, y)), w, h, 0, 0, SW, SH); return destino;
 }
 const sprite = (cod, pose = 'neutro') => cacheSprites.get(cod + pose) || guardar(cod + pose, miniatura(lerAvatar(cod), pose));
 

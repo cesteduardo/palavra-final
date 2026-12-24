@@ -89,7 +89,9 @@ const Arena = (() => {
     pezinho: alterna(Q.pezinho, Q.parado0, .15), coca: alterna(Q.cocaA, Q.cocaB, .1), cima: [.8, Q.olhaC], baixo: [.8, Q.olhaB], atras: [.9, Q.olhaT], boceja: [.4, Q.alongaE, 1.3, Q.boceja], drama: [.9, Q.drama],
     joga: alterna(Q.teclaA, Q.teclaB, .16), soco: [.11, Q.jabA, .22, Q.guardaA, .33, Q.jabB, .46, Q.guardaB], poli: alterna(Q.poliA, Q.poliB, .2), le: [2, Q.le, 2.2, Q.olhaB, 2.4, Q.le], roi: [.5, Q.roi, .56, Q.tremeA], alonga: alterna(Q.alongaE, Q.alongaD, .55), chama: alterna(Q.chamaA, Q.chamaB, .16), palma: alterna(Q.palmaA, Q.palmaB, .11), pensa: [1.6, Q.pensa], aponta: [1, Q.aponta],
     posa: [1.3, Q.neutro],                                   // de frente e quieto, com o rosto escolhido, sem a cara do temperamento por cima
-    mala: alterna(Q.malaA, Q.malaB, .2),                     // a mão sobe no tempo de cada arremesso do malabarismo (TAU)
+    mala: alterna(Q.malaA, Q.malaB, .2),
+    cabelo: [.2, Q.naoE, .4, Q.naoD, .58, Q.naoE, 1.1, Q.neutro],  // joga o cabelo para um lado e para o outro e fica de frente
+    vira: [.07, Q.neutro, 1.18, Q.deCostas, 1.25, Q.neutro],          // vira de costas e volta: o que vai nas costas aparece inteiro                     // a mão sobe no tempo de cada arremesso do malabarismo (TAU)
   };
   /* Gestos de quem espera, por temperamento: [trilha, duração, pressa, objeto]. Objetos: 1 malabarismo com letras, 2 livro, 3 pulinhos. */
   const GESTOS = [
@@ -520,7 +522,7 @@ aaaaaaaaaaab
       case 'murcha': f.q = roda(TR.murcha, v); return;
       case 'pronto': f.q = roda(TR.guarda, v); f.pressa = 1.9; f.dy = -quica(v * 8.7) * 2.5; f.dx = Math.sin(v * 2.4) * 2.5; return;
     }
-    if (f.gesto) { f.gestoT += dt; if (f.gestoT < f.fimGesto) { f.q = roda(f.gesto, f.gesto === TR.mala ? Math.min(f.gestoT, TAU * (lances(f) + 1) - .01) : f.gestoT); f.pressa = f.pressaG || 1.6; f.objeto = f.objetoG || 0; if (f.objeto === 3) f.dy = -quica(f.gestoT * 7.85) * 8; else if (f.objeto === 4) { f.dy = -arco(f.gestoT, .04, .34) * 6; f.objeto = 0; } return; } f.gesto = null; }
+    if (f.gesto) { f.gestoT += dt; if (f.gestoT < f.fimGesto) { f.q = roda(f.gesto, f.gesto === TR.mala ? Math.min(f.gestoT, TAU * (lances(f) + 1) - .01) : f.gestoT); f.pressa = f.pressaG || 1.6; f.objeto = f.objetoG || 0; if (f.objeto === 3) f.dy = -quica(f.gestoT * 7.85) * 8; else if (f.objeto === 4) { f.dy = -arco(f.gestoT, .04, .34) * 6; f.objeto = 0; } else if (f.objeto === 5) { f.sx = f.gestoT < .07 || f.gestoT > 1.11 && f.gestoT < 1.25 ? .5 : 1; f.objeto = 0; } return; } f.gesto = null; }
     else if ((f.espera -= dt) <= 0) { f.espera = 3 + Math.random() * 4; const n = Math.random(), g = vez === f.lado && n < .55 ? PENSA : n < .2 ? OLHA[f.lado] : GESTOS[f.nj][Math.random() * GESTOS[f.nj].length | 0]; f.gestoT = 0; f.gesto = g[0]; f.fimGesto = g[1]; f.pressaG = g[2]; f.objetoG = g[3] || 0; if (f.objetoG === 1) f.malas = tresLetras(); }
     /* Respira, balança e troca o peso de uma perna para a outra. A cabeça e as mãos seguem com atraso. */
     if ((f.trocaPeso -= dt) <= 0) { f.trocaPeso = 2.8 + Math.random() * 3.5; f.peso = f.peso ? 0 : Math.random() < .5 ? 1 : -1; }
@@ -770,10 +772,11 @@ aaaaaaaaaaab
     /* Rosto e pele: um pulinho e fica de frente, parado, para a escolha ser vista. Girar mostraria as costas.
        Clicar de novo enquanto o gesto ainda está no ar só o estica: trocar de cor em sequência não reinicia o movimento. */
     mostrarPeca(id) {
-      const f = L[0], rosto = id === 'pele' || id === 'olhos' || id === 'boca' || id === 'rosto', k = rosto ? TR.posa : { cabelo:TR.coca, chapeu:TR.coca, corChapeu:TR.coca, corCabelo:TR.coca, baixo:TR.pezinho, corBaixo:TR.pezinho, pes:TR.pezinho, corPes:TR.pezinho, topo:TR.forca, corTopo:TR.forca, costas:TR.poli, corCostas:TR.poli, corpo:TR.forca, mascote:TR.aponta }[id];
+      const f = L[0], rosto = id === 'pele' || id === 'olhos' || id === 'boca' || id === 'rosto', k = rosto ? TR.posa : { cabelo:TR.cabelo, chapeu:TR.cabelo, corChapeu:TR.cabelo, corCabelo:TR.cabelo, baixo:TR.pezinho, corBaixo:TR.pezinho, pes:TR.pezinho, corPes:TR.pezinho, topo:TR.forca, corTopo:TR.forca, costas:TR.vira, corCostas:TR.vira, corpo:TR.forca, mascote:TR.aponta }[id];
+      const dura = k === TR.posa ? 1.3 : k === TR.vira ? 1.25 : k === TR.cabelo ? 1.1 : 1, objeto = k === TR.posa ? 4 : k === TR.vira ? 5 : 0;
       if (calmo) return; if (id === 'mascote' && f.bicho) { Som.mascote(f.bicho); f.corre = 1.5; } if (id === 'voz') { f.falou = -9; falar(f, 'oi'); agir(0, REAGE.provoca); return; }
-      if (k && f.acao === PARADO && f.gesto === k && f.gestoT < f.fimGesto) { f.fimGesto = f.gestoT + (rosto ? 1.3 : 1); return acordar(); }
-      if (k) { f.acao = PARADO; f.quarto = 0; f.gesto = k; f.gestoT = 0; f.fimGesto = rosto ? 1.3 : 1; f.pressaG = 2; f.objetoG = rosto ? 4 : 0; f.digita = 0; f.espera = 3 + Math.random() * 2; } else agir(0, REAGE.gira); acordar();
+      if (k && f.acao === PARADO && f.gesto === k && f.gestoT < f.fimGesto) { if (k !== TR.vira) f.fimGesto = f.gestoT + dura; return acordar(); }
+      if (k) { f.acao = PARADO; f.quarto = 0; f.gesto = k; f.gestoT = 0; f.fimGesto = dura; f.pressaG = k === TR.cabelo ? 1.8 : 2; f.objetoG = objeto; f.digita = 0; f.espera = 3 + Math.random() * 2; } else agir(0, REAGE.gira); acordar();
     },
     /* Figura do golpe para a tela de personalização. */
     icone(i) { return i === 0 ? letra('a') : FX.golpe[i] || (FX.icoRaio ??= doMapa(`

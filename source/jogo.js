@@ -655,12 +655,21 @@ function desenharPecas() {
       if (cor) { b.style.setProperty('--c', o[0]); b.style.setProperty('--d', o[1]); b.setAttribute('aria-label', `${titulo} ${i + 1}`); b.append(icone('tique')); }
       else if (id === 'jeito') b.append(o.n, el('small', { textContent:o.d })); else if (id === 'voz') b.append(o.n, el('small', { textContent:o.d }));
       else { const bicho = id === 'mascote', c = bicho ? novaTela(22, 24) : novaTela(SW, SH); if (bicho) c.className = 'bicho'; b.append(c, fechada ? o.tt ? `${o.tt} ${o.tt > 1 ? 'títulos' : 'título'}` : `Nível ${o.nv}` : o.n); miniaturas.push([c, k, i, id]); }
+      /* Passar o mouse ou o foco por uma peça veste o personagem grande, sem escolher; sair devolve o que estava. */
+      if (!fechada && PROVA.has(id)) { b.addEventListener('pointerenter', () => provar(k, i)); b.addEventListener('focus', () => provar(k, i)); b.addEventListener('pointerleave', desprovar); b.addEventListener('blur', desprovar); }
       caixa.append(b);
     });
     p.append(el('h3', { textContent:titulo }), caixa);
   }
   renovar();
 }
+/* Experimentar: só o que se vê no corpo. Golpe, comemoração, temperamento, voz e teclado precisam de clique para mostrar. */
+const PROVA = new Set(['pele', 'olhos', 'boca', 'rosto', 'cabelo', 'corCabelo', 'topo', 'corTopo', 'baixo', 'corBaixo', 'pes', 'corPes', 'chapeu', 'corChapeu', 'costas', 'corCostas', 'mascote', 'corpo']);
+let provando = '';
+function provar(k, i) { const a = lerAvatar(lido()); if (a[k] === i) return desprovar(); a[k] = i; provando = escreverAvatar(a); Arena.lutador(0, provando); }
+function desprovar() { if (!provando) return; provando = ''; if (tela === 'atelie') Arena.lutador(0, lido()); }
+/* Cada parte é mostrada de perto: a cabeça para rosto, cabelo e chapéu; o tronco para a roupa; as pernas para calça e calçado; de costas para o que vai nas costas. */
+const FOCO = { olhos:'rosto', boca:'rosto', rosto:'rosto', cabelo:'cabeca', chapeu:'chapeu', topo:'tronco', baixo:'pernas', pes:'pernas' };
 /* Redesenha só as miniaturas visíveis na aba, no mesmo canvas, sem recriar botões. */
 function renovar() {
   const base = lerAvatar(lido());
@@ -669,7 +678,7 @@ function renovar() {
     if (id === 'mascote') { const m = spriteMascote(i); if (m) g.drawImage(m, 1, 4); }
     else if (id === 'tecl') g.drawImage(iconeTecla(i), 0, 0);
     else if (id === 'golpe') { const m = Arena.icone(i), z = Math.min(2, SW / m.width | 0) || 1; g.imageSmoothingEnabled = false; g.drawImage(m, SW - m.width * z >> 1, SH - m.height * z >> 1, m.width * z, m.height * z); }
-    else { const a = base.slice(); a[k] = i; miniatura(a, id === 'festa' ? ['noAr', 'costas', 'dancaE', 'bola', 'luaA', 'forca1'][i] : 'neutro', c); }
+    else { const a = base.slice(); a[k] = i; miniatura(a, id === 'festa' ? ['noAr', 'costas', 'dancaE', 'bola', 'luaA', 'forca1'][i] : id === 'costas' ? 'deCostas' : 'neutro', c, FOCO[id]); }
   }
   if (alvo === 'eu') { const b = $('guardados').children[perfil.ativo]; if (b) b.replaceChildren(busto(meuAvatar())); }
 }

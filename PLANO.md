@@ -79,3 +79,27 @@ Os personagens ficam como estão até a sua arte chegar. São dois conjuntos, pa
 - **Ordem, de trás para a frente:** costas, corpo, calçado, calça, roupa, rosto, cabelo, chapéu.
 
 **Teste primeiro com pouco:** a Dona Vírgula inteira, e um corpo com uma camiseta e um cabelo. Se os dois funcionarem no jogo, pede-se o resto.
+
+## Pausado em 24/12/2026: personagens, personalização e sons
+
+**Feito e publicado**
+- Animação dos personagens: parado calmo, cabeça sem entortar o cabelo, achatar e esticar sem ampliar pixels, molas com folga no arredondamento, rastro só em golpe, voo e queda.
+- Malabarismo com três letras nas cores do Palpite, em cascata; letras e livro aparecem numa nuvenzinha.
+- "Por um fio" em ondas (medo, dança, bufada); mascote sem relógio; piscar ao mudar o olhar.
+- Personalização (neste envio, testada só com cliques ao acaso):
+  - Miniaturas com zoom na peça: cabeça para cabelo, chapéu e rosto, tronco para roupa, pernas para calça e calçado, de costas para o que vai nas costas.
+  - Passar o mouse ou o foco por uma peça ou cor veste o personagem grande, sem escolher; sair devolve.
+  - Escolher cabelo ou chapéu joga o cabelo de um lado para o outro (antes ele coçava a cabeça e tampava a peça); escolher o que vai nas costas vira o personagem de costas (pose nova `deCostas`).
+
+**Próximo: sons de cada mascote, golpe e comemoração**
+Pedido: melhorar o som de cada animal, de cada comemoração e de cada ataque. Hoje são todos sintetizados em `som.js`. Preferência do dono: gravação real com licença aberta, com crédito, nunca síntese.
+- Fonte: Freesound, só CC0 (busca com `f=license:"Creative Commons 0" duration:[0 TO 2]`; a prévia `-hq.mp3` é pública). O Commons limita as buscas e quase tudo lá é CC BY-SA.
+- Montar como os teclados: uma tira MP3 mono embutida no `index.html` (~40 kbps), decodificada no primeiro clique, com o sintetizado de reserva até ela ficar pronta. Nivelar o volume de cada som e anotar autor e link em `licencas/`.
+- As comemorações não têm som próprio: ligar em `festejar()` (pulo, giro, dança, mortal, deslize, gigante).
+- Candidatas (ids do Freesound, conferir a licença na página antes de usar):
+  - Mascotes: cachorro 277058, 118964; gato 110011, 412017; capivara (porquinho-da-índia) 435748; arara 879960; galinha 316920, 668803; geleia 442772, 447930; pato 418509, 242664; livro vivo 454707, 119127; peixe 96125, 840042; tatu (fungada) 528939; fantasma 329519; taça 66876, 452379; sapo 536759, 361117; coruja 164652, 863463; jabuti 871251; onça 571287; dragão 85568, 442964.
+  - Golpes: letras 9509 (arremesso) e 676457 ou 620026 (pancada); tinta 737235 e 495118; estrela 511485 e 452379; raio 136542 e 545748; coração 179303 e 202230; bigorna 270588; torta 445118; peixada 532140; livrada 319809 ou 484906; salto do golpe 585257.
+  - Comemorações: pulo 540276; giro 445963; dança 147597, 219267, 368607; mortal 585257 e 364690; deslize 187343; gigante 497092.
+
+**Depois**
+- Personalização: rodar `testes/jogo.test.cjs` com as mudanças acima. Nesta máquina, quatro casos de layout e contagem já falhavam antes (menu pelo teclado, corações iguais às vidas, campanha em 1280×600, estatísticas).
