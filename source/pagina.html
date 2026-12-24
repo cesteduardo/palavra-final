@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palavra Final</title>
+<meta name="claude:search" content="Jogo de palavras em duelo, em português, com personagens em pixel art. Tem Palpite, em que se descobre a palavra de 5, 6 ou 8 letras, caça-palavras em turnos e palavras cruzadas com tempo; quem não acha a palavra perde vida. Dá para jogar a campanha contra sete adversários, contra a máquina, em campeonato, em dois na mesma tela ou online, subir de nível, montar o personagem, ver estatísticas e mandar emojis.">
+<meta name="theme-color" content="#2547a8">
+<!-- Fonte Jersey 10: Copyright 2023 The Soft Type Project Authors, SIL Open Font License 1.1 (scripts.sil.org/OFL).
+     Palavras: seleção a partir do dicionário VERO pt-BR (LGPL 3 ou MPL 2) e de an-array-of-portuguese-words (MIT). Pistas: do Caderno, mais algumas escritas para este jogo. -->
+<style>/*{{estilo}}*/</style>
+</head>
+<body>
+<div id="app" data-tela="inicio">
+
+  <header id="palco">
+    <canvas id="arena" role="img" aria-label="Os dois personagens do duelo"></canvas>
+    <span class="nome" id="nomeB"></span>
+    <div id="meio"><time id="relogio"></time></div>
+    <span class="nome" id="nomeA"></span>
+  </header>
+
+  <!-- Tela de título: escolhe o jogo. -->
+  <main id="inicio">
+    <section id="perfil" aria-label="Seu progresso"><strong id="meuNome"></strong><p id="nivel"></p><button id="continua" hidden></button></section>
+    <nav>
+      <button id="personalizar">Personagem</button>
+      <button id="verNumeros">Estatísticas</button>
+      <button id="ajuda">Regras</button>
+      <button id="som">Som</button>
+    </nav>
+    <h1 id="titulo" aria-label="Palavra Final"></h1>
+    <div id="portas" class="portas" role="group" aria-label="Escolha o jogo"></div>
+  </main>
+
+  <!-- Campanha: sete adversários, três jogos contra cada um. -->
+  <main id="campanha" hidden>
+    <header><button id="voltaCamp" title="Esc">Voltar</button><div id="trilha" role="group" aria-label="Adversários"></div><p id="feitos"></p></header>
+    <div id="adversario"><p id="qualAdv"></p><h2 id="nomeAdv"></h2><p id="falta"></p></div>
+    <div id="duelos" class="portas" role="group" aria-label="Duelos"></div>
+  </main>
+
+  <!-- Preparar: contra quem e com que regras. -->
+  <main id="preparo" hidden>
+    <p id="quemEu" class="quem"></p>
+    <p id="quemEle" class="quem"></p>
+    <section id="ficha">
+      <header><button id="volta" title="Esc">Voltar</button><h2 id="qual"></h2><button id="comoJoga">Regras</button></header>
+      <div class="par"><span aria-hidden="true">Contra</span><fieldset id="contra" class="trilho"><legend class="oculto">Contra</legend></fieldset></div>
+      <div id="extra"></div>
+      <div class="par" id="linhaLetras"><span aria-hidden="true">Letras</span><fieldset id="letras" class="trilho"><legend class="oculto">Letras</legend></fieldset></div>
+      <div class="par" id="bonus"><span>Bônus</span><p>3 acertos seguidos roubam 1 vida</p></div>
+      <div class="par" id="linhaVidas"><span aria-hidden="true">Vidas</span><fieldset id="vidas" class="trilho"><legend class="oculto">Vidas</legend></fieldset></div>
+      <button id="jogar" class="grande">Jogar</button>
+    </section>
+  </main>
+
+  <main id="luta" hidden>
+    <div id="faixa">
+      <button id="sair" title="Esc">Pausa</button>
+      <p id="aviso" role="status"></p>
+      <button id="abreEmojis" aria-label="Enviar emoji" aria-expanded="false" aria-controls="emojis"></button>
+    </div>
+    <div id="mesa"></div>
+    <section id="tabuleiro" hidden>
+      <div id="tempo"><i></i></div>
+      <p id="pista"></p>
+      <div id="caixa"><div id="casas" aria-hidden="true"></div></div>
+      <ul id="lista" aria-label="Palavras para achar"></ul>
+    </section>
+    <div id="emojis" hidden></div>
+    <div id="base"><div id="teclado" role="group" aria-label="Teclado"></div><section id="painel" hidden></section></div>
+  </main>
+
+  <main id="atelie" hidden>
+    <div id="topoAtelie">
+      <label for="campoNome">Nome</label><input id="campoNome" maxlength="14" autocomplete="off" spellcheck="false">
+      <button id="sortear">Sortear</button><button id="desfazer" disabled>Desfazer</button><button id="pronto" class="forte">Pronto</button>
+    </div>
+    <div id="guardados" role="group" aria-label="Personagens guardados"></div>
+    <div id="abas" class="trilho" role="group" aria-label="Partes do personagem"></div>
+    <div id="partes" role="group" aria-label="Detalhes"></div>
+    <div id="pecas"></div>
+  </main>
+
+  <main id="numeros" hidden>
+    <header><h2 id="quem"></h2><button id="voltar" class="forte">Voltar</button><p id="progresso"></p></header>
+    <div id="blocos"></div>
+    <div id="ultimas"></div>
+    <div id="jogos"></div>
+    <p id="notaNum"></p>
+  </main>
+
+  <dialog id="janela" aria-labelledby="janelaTitulo"></dialog>
+  <p id="vivo" class="oculto" aria-live="polite"></p>
+</div>
+<script>
+{
+/*{{codigo}}*/
+}
+</script>
+<!-- Sons de teclado do Escritor: gravações do kbsim, Copyright (c) Thomas Lai, licença MIT (https://github.com/tplai/kbsim). Uma tira MP3 por linha. -->
+<script type="text/plain" id="teclas">/*{{teclas}}*/</script>
+</body>
+</html>

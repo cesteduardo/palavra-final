@@ -1,0 +1,785 @@
+janela:abertura na parede para a luz e o ar
+cadeira:assento com encosto para uma pessoa
+saudade:falta sentida de alguém, de um lugar ou de um tempo
+caderno:folhas costuradas ou grampeadas para escrever
+palavra:unidade da língua com som e sentido
+escola:casa de ensino
+relógio:aparelho que marca as horas
+almofada:saco macio que se encosta nas costas
+espelho:superfície que devolve a imagem
+tapete:tecido grosso que cobre o piso
+lençol:pano que cobre o colchão
+telhado:cobertura da casa
+tesoura:instrumento de duas lâminas para cortar
+agulha:haste fina que leva a linha no pano
+xícara:vasilha pequena com asa para o café
+colher:talher côncavo para sopas e doces
+garrafa:vasilha de gargalo estreito
+abajur:luminária com cúpula
+gravata:tira de pano que se amarra no colarinho
+pijama:roupa de dormir
+chapéu:peça que cobre a cabeça
+camisa:peça de roupa com botões na frente
+óculos:lentes numa armação para enxergar melhor
+anel:aro que se usa no dedo
+luva:agasalho das mãos
+mala:caixa com alça para levar roupa na viagem
+dinheiro:moedas e notas para comprar
+cadeado:fechadura solta que trava uma corrente
+martelo:ferramenta para bater pregos
+roda:peça redonda que gira num eixo
+avenida:rua larga, em geral arborizada
+calçada:faixa da rua reservada aos pedestres
+rua:caminho entre casas na cidade
+ônibus:veículo grande de transporte coletivo
+trem:comboio de vagões sobre trilhos
+bicicleta:veículo de duas rodas e pedais
+foguete:fogo de artifício que sobe e estoura
+bússola:instrumento que aponta o norte
+âncora:peça pesada que prende o navio ao fundo
+mapa:desenho de um território no papel
+varanda:sacada coberta na frente da casa
+estação:parada de trens ou de metrô
+garagem:lugar coberto para guardar o carro
+jardim:terreno cultivado com flores e plantas
+escada:degraus que ligam dois andares
+árvore:planta grande com tronco e copa
+raiz:parte da planta que cresce embaixo da terra
+floresta:mata densa e extensa
+semente:grão que, plantado, dá origem a uma planta
+colheita:recolhimento dos frutos da terra
+fazenda:grande propriedade rural
+enxada:ferramenta de cabo longo para capinar
+moinho:máquina que tritura grãos com pedras
+farinha:pó de cereais moídos
+fermento:substância que faz a massa crescer
+óleo:líquido gorduroso
+petróleo:líquido escuro extraído do subsolo, base da gasolina
+gás:estado da matéria sem forma nem volume próprios
+elétrico:movido por corrente ou relativo a ela
+ímã:metal que atrai o ferro
+bateria:aparelho que guarda energia para o celular
+lâmpada:peça que ilumina o quarto à noite
+vela:cilindro de cera que se acende
+fósforo:palito que se risca para acender o fogo
+toalha:pano para secar o corpo
+escova:utensílio de cerdas para os dentes ou o cabelo
+perfume:líquido cheiroso que se passa na pele
+tatuagem:desenho gravado na pele com tinta
+gol:ponto do futebol
+futebol:esporte de onze contra onze com bola nos pés
+esporte:atividade física com regras
+maratona:corrida de 42 quilômetros
+troféu:taça entregue ao vencedor
+medalha:disco de metal dado como prêmio
+campeão:vencedor de uma competição
+equipe:grupo que trabalha ou joga junto
+árbitro:quem apita a partida
+jogo:brincadeira ou disputa com regras
+labirinto:caminho cheio de voltas onde é fácil se perder
+rede:malha de fios, de pescar ou de dormir
+fio:linha fina de costurar ou de pescar
+pano:pedaço de tecido
+ouro:metal amarelo e precioso
+bronze:liga de cobre e estanho
+diamante:a pedra preciosa mais dura
+rubi:pedra preciosa vermelha
+esmeralda:pedra preciosa verde
+cristal:mineral transparente e de faces lisas
+plástico:material sintético leve e moldável
+cimento:pó cinza que endurece com água
+aço:liga dura de ferro e carbono
+concreto:mistura de cimento, areia e pedra usada em obras
+cinema:arte e sala dos filmes
+cena:parte de um filme ou de uma peça
+ator:quem interpreta um personagem
+plateia:público sentado diante do palco
+aplauso:palmas para um espetáculo
+ensaio:treino antes da apresentação
+desenho:figura traçada no papel
+cor:aspecto como azul, verde ou vermelho
+azul:da tonalidade do céu sem nuvens
+vermelho:da tonalidade do sangue
+amarelo:da tonalidade da gema do ovo
+roxo:da tonalidade da uva ou do jambo
+branco:da tonalidade da neve
+bonito:agradável de ver
+bizarro:estranho, fora do comum
+famoso:muito conhecido
+covarde:que foge diante do perigo
+gentil:que trata os outros com delicadeza
+humilde:sem arrogância, modesto
+curioso:que quer saber de tudo
+cego:que não enxerga
+antigo:que existe há muito tempo
+moderno:do tempo atual
+novo:feito há pouco tempo
+rápido:que anda ou acontece depressa
+difícil:que exige esforço
+doce:com sabor de açúcar
+amargo:com sabor de jiló
+salgado:com muito sal
+frio:de baixa temperatura
+quente:de alta temperatura
+seco:sem água nem umidade
+molhado:coberto de água
+sujo:coberto de poeira ou de manchas
+caro:de preço alto
+rico:com muito dinheiro ou bens
+ágil:que se move com facilidade
+leve:de pouco peso
+pesado:de muito peso
+valente:que enfrenta o perigo
+alface:folha verde das saladas
+alcachofra:hortaliça de que se come a base das folhas e o miolo
+açúcar:pó branco e doce tirado da cana
+algodão:fibra branca que vira tecido
+azeite:líquido dourado que tempera a salada
+azeitona:fruto da oliveira
+laranja:fruta cítrica de gomos e casca dourada
+café:bebida escura feita de grãos torrados
+chá:bebida de folhas em água quente
+chocolate:doce feito de cacau
+tomate:fruto vermelho do molho da macarronada
+abacate:fruta verde de caroço grande
+mandioca:raiz branca de que se faz a farinha
+tapioca:goma branca que vira panqueca na chapa
+abacaxi:fruta de casca espinhosa e coroa
+caju:fruta que tem a castanha do lado de fora
+maracujá:fruta azeda do suco que acalma
+jabuticaba:fruta preta que nasce grudada no tronco
+pitanga:fruta vermelha de gomos, comum em quintais
+goiaba:fruta de polpa rosada e muitas sementinhas
+guaraná:planta amazônica do refrigerante
+abóbora:fruto grande da sopa e do doce com coco
+feijão:grão que faz par com o arroz
+cenoura:raiz alaranjada do bolo e da salada
+cebola:bulbo que faz chorar quem corta
+queijo:alimento de leite coalhado
+manteiga:gordura do leite que se passa no pão
+cerveja:bebida de malte e lúpulo
+lanche:refeição rápida entre o almoço e o jantar
+bife:fatia de carne na chapa
+sanduíche:pão com recheio no meio
+sorvete:doce gelado de casquinha
+vinagre:líquido azedo da salada
+pimenta:condimento que arde
+canela:casca em pó do arroz-doce
+jantar:refeição da noite
+banquete:refeição farta para muitos convidados
+macarrão:massa em fios servida com molho
+risoto:arroz cremoso da cozinha italiana
+omelete:ovos batidos e fritos
+bacalhau:peixe salgado da ceia de Natal
+sardinha:peixe pequeno que vem na lata
+coxinha:salgado frito de frango desfiado
+pipoca:milho que estoura na panela
+paçoca:doce de amendoim que se esfarela
+pamonha:massa de milho cozida na palha
+mingau:papa quente de aveia ou de milho
+quindim:doce de gema e coco
+fubá:farinha de milho
+acarajé:bolinho de feijão frito no dendê
+cavalo:animal de montaria
+gato:animal que mia
+vaca:animal que dá leite
+boi:macho bovino do carro de lavoura
+ovelha:animal que dá lã
+cachorro:animal que late
+cão:bicho que late, na forma mais curta
+égua:fêmea que relincha
+galo:ave que canta ao amanhecer
+galinha:ave que bota ovos
+ovo:o que a galinha bota
+pena:cobertura do corpo das aves
+asa:membro com que a ave voa
+bico:boca dura das aves
+rabo:cauda do bicho
+juba:cabelo comprido do leão
+leão:felino que ruge
+lobo:animal que uiva em matilha
+urso:animal que hiberna
+onça:felino pintado das matas brasileiras
+foca:animal marinho que bate palmas no circo
+raposa:animal de rabo peludo e fama de esperta
+coelho:animal de orelhas compridas
+falcão:ave de rapina de voo veloz
+andorinha:pássaro que anuncia o verão
+cigarra:inseto que canta no verão
+formiga:inseto que carrega folhas em fila
+abelha:inseto que faz mel
+mosquito:inseto que zumbe de noite
+mariposa:borboleta noturna atraída pela luz
+serpente:réptil sem patas
+lagarto:réptil de quatro patas e cauda longa
+crocodilo:réptil de boca comprida e dentes à mostra
+elefante:o maior animal terrestre
+girafa:animal de pescoço muito comprido
+camelo:animal do deserto com corcova
+leopardo:felino pintado da África e da Ásia
+macaco:animal que pula de galho em galho
+gorila:o maior dos primatas
+papagaio:ave que imita a fala
+canário:pássaro amarelo que canta na gaiola
+pinguim:ave de fraque que não voa
+tartaruga:animal que anda com a casa nas costas
+baleia:o maior animal do mundo
+tubarão:peixe grande de dentes afiados
+golfinho:animal marinho que salta e se comunica por assobios
+lagosta:crustáceo de carne cara
+camarão:crustáceo do espeto da praia
+caranguejo:crustáceo que anda de lado
+jacaré:réptil dos rios do Pantanal
+tatu:animal de casco que se enrola
+capivara:roedor grande que vive na beira da água
+piranha:peixe de rio que ataca em cardume
+tucano:ave de bico enorme e colorido
+jiboia:cobra grande que aperta a presa
+sucuri:a maior cobra do Brasil
+lambari:peixe pequeno de rio, bom para fritar
+perereca:anfíbio que salta e gruda na parede
+marimbondo:vespa que faz casa no beiral
+ipê:árvore de flores amarelas ou roxas
+cipó:trepadeira que pende das árvores
+jequitibá:árvore gigante da mata atlântica
+caatinga:vegetação seca do Nordeste
+igarapé:braço estreito de rio na Amazônia
+peteca:brinquedo de penas que se bate com a mão
+catapora:doença de bolinhas que coçam, comum na infância
+jururu:triste, cabisbaixo
+mutirão:trabalho feito por todos, de graça
+saci:menino de uma perna só e gorro vermelho
+moleque:garoto travesso
+caçula:o filho mais novo
+cafuné:carinho feito nos cabelos
+quitanda:venda pequena de frutas e verduras
+quilombo:refúgio de escravizados fugidos
+carimbo:peça que marca com tinta um papel
+axé:energia sagrada das religiões de matriz africana
+ilha:terra cercada de água por todos os lados
+lago:porção de água parada cercada de terra
+rio:corrente de água que corre para o mar
+planalto:terreno alto e plano
+deserto:região árida, de areia ou de pedra
+vulcão:montanha que cospe lava
+terremoto:tremor do chão
+eclipse:escurecimento de um astro por outro
+estrela:astro que brilha à noite
+planeta:astro que gira em torno do Sol
+cometa:astro de cauda luminosa
+satélite:corpo que gira em torno de um planeta
+horizonte:linha onde o céu parece encostar na terra
+aurora:claridade que anuncia o nascer do sol
+crepúsculo:claridade fraca depois do pôr do sol
+outono:estação das folhas secas
+inverno:estação do frio
+primavera:estação das flores
+semana:sete dias seguidos
+domingo:dia do almoço em família
+sábado:dia entre a sexta e o domingo
+janeiro:primeiro mês do ano
+dezembro:último mês do ano
+setembro:mês em que começa a primavera no Brasil
+outubro:mês das crianças
+novembro:mês anterior a dezembro
+calendário:tabela dos dias e dos meses do ano
+minuto:sessenta segundos
+segundo:a sexagésima parte de um minuto
+século:período de cem anos
+amanhã:o dia depois de hoje
+músculo:tecido que contrai e move o corpo
+cabeça:parte do corpo com olhos, nariz e boca
+joelho:articulação que dobra a perna
+pulmão:órgão que enche de ar
+estômago:órgão que digere a comida
+cérebro:órgão do pensamento
+esqueleto:conjunto dos ossos do corpo
+lágrima:gota que escorre do olho
+sangue:líquido vermelho das veias
+boca:abertura do rosto por onde se fala e come
+olho:órgão da visão
+mão:parte do corpo com cinco dedos
+dedo:cada uma das cinco extremidades da mão
+unha:lâmina dura na ponta dos dedos
+osso:peça dura do esqueleto
+pele:camada que cobre o corpo
+veia:vaso que leva sangue ao coração
+orelha:parte do corpo que se fura para brinco
+fígado:órgão grande do lado direito da barriga
+umbigo:cicatriz no meio da barriga
+costela:osso em arco do peito
+bigode:pelos entre o nariz e a boca
+alegria:sentimento de quem está contente
+esperança:espera confiante por algo bom
+coragem:força para enfrentar o medo
+medo:sensação diante do perigo
+vergonha:sensação de quem errou em público
+paciência:virtude de quem sabe esperar
+preguiça:falta de vontade de fazer as coisas
+amizade:laço entre pessoas que se gostam
+inveja:desgosto pelo que o outro tem
+vaidade:excesso de cuidado com a própria aparência
+silêncio:ausência de som
+entusiasmo:empolgação
+nostalgia:saudade melancólica do passado
+melancolia:tristeza vaga e prolongada
+pânico:susto que contagia a multidão
+fortuna:grande quantidade de bens
+destino:lugar aonde se vai
+sucesso:bom resultado
+fracasso:mau resultado
+trabalho:ocupação de quem tem emprego
+salário:pagamento mensal de um emprego
+férias:semanas de descanso
+feriado:dia em que não se trabalha
+presente:o que se dá num aniversário
+palhaço:artista de nariz vermelho
+máscara:peça que cobre o rosto
+fantasma:assombração de lençol
+vampiro:morto que bebe sangue
+monstro:criatura assustadora
+dragão:bicho de fogo dos contos
+sereia:mulher com cauda de peixe
+gigante:homem enorme dos contos
+castelo:fortaleza de reis e torres
+espada:arma de lâmina longa
+exército:conjunto de soldados de um país
+guerra:conflito armado entre nações
+paz:estado sem conflito
+bandeira:pano com as cores de um país
+rei:governante com coroa
+palácio:residência oficial de um governante
+juiz:quem decide no tribunal
+advogado:quem defende o réu
+lei:regra votada pelo congresso
+democracia:governo do povo
+república:forma de governo com presidente eleito
+candidato:quem disputa uma eleição
+senador:parlamentar de um mandato de oito anos
+ministro:membro do governo que cuida da saúde ou da educação
+voto:escolha na eleição
+família:pais, filhos e parentes
+avô:pai do pai ou da mãe
+tio:irmão do pai ou da mãe
+casamento:cerimônia com aliança e bolo
+vizinho:quem mora ao lado
+hóspede:quem fica na casa dos outros
+inimigo:adversário que quer o mal
+professor:quem dá aulas
+mestre:quem domina um ofício e o ensina
+hospital:casa de médicos e enfermeiros
+remédio:comprimido ou xarope para curar
+vacina:dose que previne doenças
+farmácia:loja de comprimidos
+barbeiro:homem que corta o cabelo dos homens
+cozinha:cômodo das panelas
+garçom:homem que atende as mesas
+menu:lista dos pratos
+viagem:ida a outro lugar
+passaporte:documento de quem cruza fronteiras
+mochila:bolsa que se leva nas costas
+bilhete:recado curto num papel
+correio:serviço de cartas e pacotes
+selo:figurinha colada na carta
+jornal:publicação diária de notícias
+notícia:informação de um acontecimento
+gramática:livro das regras da língua
+vírgula:sinal que separa palavras
+parágrafo:trecho de texto que começa com recuo
+sílaba:parte da palavra dita de um fôlego
+adjetivo:palavra que qualifica um nome
+alfabeto:conjunto das letras de uma língua
+sinônimo:palavra de mesmo sentido
+anagrama:palavra feita com as letras de outra
+charada:adivinha em versos
+enigma:mistério difícil de decifrar
+segredo:o que não se conta a ninguém
+mistério:aquilo que ninguém consegue explicar
+mentira:o contrário da verdade
+verdade:o contrário da mentira
+erro:resposta que não está certa
+problema:questão a resolver
+pergunta:frase que termina em interrogação
+cálculo:conta de matemática
+balança:aparelho que mede o peso
+termômetro:aparelho que mede a temperatura
+máquina:aparelho com motor
+fábrica:prédio onde se produz em série
+crédito:compra para pagar depois
+dívida:o que se deve pagar
+mercado:lugar de compra e venda de alimentos
+biblioteca:casa dos livros emprestados
+poesia:arte do verso
+romance:narrativa longa em prosa
+crônica:texto curto de jornal sobre o cotidiano
+teatro:arte do palco
+comédia:peça que faz rir
+tragédia:peça de final triste
+música:arte dos sons
+orquestra:grupo de músicos com maestro
+guitarra:instrumento elétrico de seis cordas do rock
+sanfona:instrumento do forró, com fole e teclas
+flauta:instrumento de sopro feito de um tubo
+soneto:poema de quatorze versos
+metáfora:comparação sem a palavra “como”
+ironia:dizer o contrário do que se pensa
+fábula:história com animais que falam
+mito:narrativa sobre deuses e heróis
+biografia:livro sobre a vida de alguém
+autógrafo:assinatura de alguém famoso
+caligrafia:arte de escrever com letra bonita
+ortografia:modo correto de escrever as palavras
+manuscrito:texto escrito à mão
+filosofia:busca de respostas sobre a existência
+ciência:conhecimento testado com método
+história:narrativa dos acontecimentos do passado
+geografia:estudo dos lugares da Terra
+energia:força para agir
+astronauta:viajante do espaço
+telefone:aparelho de falar a distância
+telescópio:aparelho para ver as estrelas
+fotografia:imagem registrada por uma câmera
+internet:rede mundial de computadores
+robô:máquina que imita movimentos humanos
+algarismo:cada um dos dez números de 0 a 9
+álgebra:parte da matemática das letras e equações
+zero:número que representa o nada
+xadrez:jogo do rei, da rainha e dos peões
+almanaque:livro anual de calendários e curiosidades
+azulejo:ladrilho esmaltado da parede
+armazém:depósito de mercadorias
+alfândega:posto que fiscaliza o que entra no país
+aldeia:povoado pequeno
+açougue:loja de carnes
+tarefa:lição de casa
+xarope:líquido doce para a tosse
+alquimia:arte de transformar metais em ouro
+elixir:bebida milagrosa
+álcool:líquido inflamável do posto e da limpeza
+alfaiate:homem que faz ternos sob medida
+marfim:material dos dentes do elefante
+assassino:quem mata
+chegar:vir até o lugar
+gritar:falar muito alto
+perder:não encontrar mais
+ganhar:receber ou vencer
+comprar:adquirir com dinheiro
+vender:trocar por dinheiro
+roubar:tirar o que é dos outros
+pensar:usar a cabeça
+lembrar:trazer de volta à memória
+esquecer:não conseguir recordar
+aprender:passar a saber
+ensinar:dar aula
+estudar:ler com atenção para a prova
+decidir:fazer uma escolha
+escolher:preferir um entre vários
+gostar:ter prazer com algo
+trabalhar:exercer um ofício
+quebrar:partir em pedaços
+plantar:pôr a semente na terra
+apagar:fazer parar de queimar ou de brilhar
+lançar:atirar longe
+ajudar:dar uma mão
+prometer:garantir que vai fazer
+respeitar:tratar com consideração
+correr:mover-se com pressa
+dormir:ficar de olhos fechados na cama
+escrever:pôr no papel com lápis ou caneta
+ler:passar os olhos por um texto
+cair:ir ao chão
+sair:ir para fora
+voar:mover-se pelo ar
+descer:ir para baixo
+entrar:ir para dentro
+esperar:ficar até que alguém venha
+procurar:tentar achar
+amar:querer muito bem
+chorar:derramar lágrimas
+cantar:soltar a voz com melodia
+dançar:mover-se no ritmo da música
+costurar:unir panos com linha e agulha
+convidar:chamar para a festa
+perdoar:não guardar rancor
+marinheiro:homem do navio
+engenheiro:quem projeta pontes e prédios
+arquiteto:quem desenha casas
+secretário:quem cuida da agenda de um chefe
+soldado:militar sem patente
+pirata:ladrão dos mares
+bandido:quem vive de crimes
+piloto:quem conduz o avião
+capitão:comandante do navio
+maestro:quem rege a orquestra
+cliente:quem compra na loja
+patrão:dono da empresa em que se trabalha
+colega:quem estuda ou trabalha junto
+peregrino:viajante a caminho de um santuário
+igreja:templo com sino
+templo:edifício para adorar um deus
+bíblia:livro sagrado dos cristãos
+anjo:ser com asas e auréola
+demônio:espírito do mal
+inferno:lugar do castigo eterno
+céu:onde ficam as nuvens e as estrelas
+alma:espírito de uma pessoa
+espírito:alma sem corpo
+vida:o tempo entre nascer e morrer
+abismo:precipício sem fundo
+alcateia:bando de lobos
+alvará:documento de autorização de funcionamento
+alicate:ferramenta de apertar e cortar arame
+alicerce:base de uma construção
+alarde:barulho para chamar a atenção
+algema:pulseira de metal para prender
+alcunha:apelido
+almirante:a patente mais alta da marinha
+alfinete:haste fina com cabeça que prende o pano
+alfarrábio:livro velho e grosso
+enxaqueca:dor de um lado da cabeça
+açafrão:pó amarelo da paella
+recife:barreira de pedra ou de coral no mar
+azar:falta de sorte
+zênite:ponto do céu bem acima da cabeça
+fulano:alguém que não se quer nomear
+mesquinho:que não divide nada com ninguém
+furacão:tempestade de vento circular
+tabaco:planta do cigarro
+batata:raiz que se frita em palitos
+chiclete:goma de mascar
+coiote:lobo pequeno dos desertos americanos
+boicote:recusa combinada de comprar ou participar
+nicotina:substância do cigarro que vicia
+guilhotina:máquina de cortar cabeças da Revolução Francesa
+volt:unidade de tensão elétrica
+ampere:unidade de corrente elétrica
+mausoléu:túmulo grandioso
+vândalo:quem destrói bens públicos
+hermético:bem fechado, ou difícil de entender
+eco:som que volta
+narciso:flor amarela e branca do começo da primavera
+jacinto:flor perfumada em cachos
+oceano:grande extensão de água salgada
+cereal:milho, trigo ou aveia
+hipnose:sono provocado por sugestão, com um pêndulo no cinema
+morfina:remédio forte para a dor
+sirene:som de alarme da ambulância
+titânico:gigantesco
+pantera:felino negro das selvas
+quimera:sonho impossível
+esfinge:estátua com corpo de leão e cabeça humana no Egito
+pirâmide:túmulo dos faraós
+papiro:planta de que os egípcios faziam papel
+safári:viagem para ver animais na África
+chimpanzé:primata muito parecido com o homem
+canguru:animal australiano com bolsa na barriga
+bumerangue:arma de madeira que volta para quem lança
+tabu:assunto proibido
+bangalô:casa térrea de veraneio
+nirvana:estado de paz do budismo
+ioga:prática de posturas e respiração
+guru:mestre espiritual indiano
+avatar:imagem que representa alguém na internet
+tsunami:onda gigante provocada por um terremoto
+quimono:roupa tradicional japonesa
+samurai:guerreiro do Japão antigo
+origami:arte japonesa de dobrar papel
+bonsai:árvore em miniatura num vaso
+karaokê:cantoria com a letra na tela
+tofu:queijo de soja
+zen:calmo, sereno, à moda budista
+quiosque:barraca de praia
+iogurte:leite fermentado em potinho
+tulipa:flor símbolo da Holanda
+turbante:pano enrolado na cabeça
+divã:sofá do psicanalista
+caravana:grupo que viaja junto pelo deserto
+paraíso:jardim do Éden
+jasmim:flor branca de perfume forte à noite
+pistache:semente verde do sorvete italiano
+espinafre:verdura do Popeye
+mamute:elefante peludo da era do gelo
+estepe:roda reserva do carro
+czar:imperador da Rússia
+fiorde:braço de mar estreito entre montanhas da Noruega
+saga:longa história de uma família de heróis
+gueixa:artista japonesa de quimono e rosto branco
+mantra:frase repetida na meditação
+gilete:lâmina de barbear
+maiô:roupa de banho de uma peça só
+toalete:banheiro
+bidê:bacia baixa do banheiro
+ateliê:oficina do artista
+maionese:molho de ovo e óleo da salada de domingo
+champanhe:vinho espumante do Ano-Novo
+conhaque:aguardente de vinho
+damasco:fruta alaranjada, também seca
+limusine:carro comprido de luxo
+charlatão:quem vende remédio falso
+quarentena:isolamento para evitar o contágio
+macabro:que lembra a morte
+esnobe:que se acha superior
+estresse:tensão do dia a dia
+cheque:ordem de pagamento em papel
+nocaute:golpe que derruba o boxeador
+jipe:carro para estradas de terra
+gringo:estrangeiro, em geral de língua inglesa
+carnaval:festa de rua antes da quaresma
+fantasia:roupa de carnaval
+confete:papel picado do carnaval
+serpentina:tira de papel colorido que se desenrola
+sinfonia:composição longa para orquestra
+acordeão:instrumento de teclas e fole
+rima:som igual no fim de dois versos
+estrofe:grupo de versos de um poema
+paradoxo:ideia que se contradiz
+epílogo:parte final de um livro
+prólogo:parte que abre um livro ou uma peça
+epígrafe:citação no começo de um livro
+folhetim:romance publicado em capítulos no jornal
+cenário:fundo do palco
+sol:estrela do nosso sistema
+mar:imensidão de água salgada
+pão:sai quente da padaria
+lua:satélite da Terra
+uva:fruta do vinho
+mel:feito pelas abelhas
+sal:tempero que vem do mar
+ano:tem doze meses
+dez:metade de vinte
+mil:dez vezes cem
+luz:acende no interruptor
+pia:onde se lava a louça
+giz:escreve na lousa
+som:o ouvido percebe
+voz:some quando ficamos roucos
+casa:lugar onde se mora
+bola:chutada no futebol
+pato:ave que faz quá-quá
+sapo:anfíbio que coaxa
+rato:foge do gato
+bule:serve o café
+copo:usado para beber água
+faca:corta o pão
+sopa:prato que se come de colher
+bolo:leva velas no aniversário
+arte:pintura ou escultura
+neve:cai branca no inverno
+dado:cubo com números de 1 a 6
+nave:leva o astronauta
+suco:bebida de fruta espremida
+alho:espanta vampiro
+pipa:voa presa a uma linha
+sino:toca na igreja
+meia:vai dentro do sapato
+saia:roupa que cobre da cintura para baixo
+cama:móvel de dormir
+sofá:móvel da sala de estar
+mesa:tem quatro pernas e não anda
+tela:onde a imagem aparece
+foto:imagem feita com câmera
+lixo:vai para a lixeira
+onda:o surfista pega
+rosa:flor com espinhos
+sede:vontade de beber
+fome:vontade de comer
+sono:vontade de dormir
+hora:tem sessenta minutos
+três:vem depois do dois
+nove:vem antes do dez
+sete:quantidade de dias da semana
+moto:tem motor e duas rodas
+táxi:carro com taxímetro
+fogo:queima e aquece
+gelo:água congelada
+raio:risca o céu antes do trovão
+fada:tem varinha mágica
+bebê:usa fralda
+livro:tem capa e páginas
+praia:tem areia e mar
+avião:transporte que voa
+navio:transporte de alto-mar
+pente:arruma o cabelo
+porta:entrada da casa
+chave:abre a fechadura
+tênis:esporte com raquete
+cobra:réptil sem patas
+zebra:tem listras pretas e brancas
+tigre:felino com listras
+ponte:passa por cima do rio
+chuva:cai das nuvens
+nuvem:flutua no céu
+vento:balança as árvores
+noite:vem depois da tarde
+verão:estação mais quente
+lápis:escreve e pode ser apagado
+papel:folha para escrever
+carta:vai dentro do envelope
+festa:tem música e convidados
+piano:instrumento de teclas
+samba:ritmo do carnaval
+palco:onde o ator se apresenta
+circo:tem picadeiro e lona
+bruxa:voa de vassoura
+torre:peça do xadrez
+coroa:fica na cabeça do rei
+limão:fruta azeda
+manga:fruta e parte da camisa
+milho:grão que vira pipoca
+arroz:companheiro do feijão
+pizza:redonda e cortada em fatias
+leite:bebida que vem da vaca
+garfo:talher com dentes
+prato:onde se põe a comida
+fogão:tem quatro bocas e cozinha
+forno:assa o bolo
+dente:o dentista cuida
+braço:vai do ombro à mão
+nariz:serve para cheirar
+barba:cresce no queixo
+calça:roupa para as pernas
+farol:orienta os navios à noite
+norte:para onde aponta a bússola
+verde:cor da grama
+preto:cor do carvão
+vinte:o dobro de dez
+cinco:quantidade de dedos da mão
+primo:filho do tio
+irmão:filho dos mesmos pais
+banho:tomado no chuveiro
+pilha:energia do controle remoto
+vidro:material do copo e da janela
+pedra:perde para o papel e ganha da tesoura
+areia:cobre a praia
+peixe:vive na água e tem escamas
+polvo:tem oito braços
+lesma:parece um caracol sem casca
+gripe:causa febre e tosse
+régua:ajuda a traçar linhas retas
+coruja:ave que caça à noite
+banana:fruta de casca amarela
+sapato:calçado com sola e cadarço
+gaveta:abre e fecha no armário
+escudo:protege o cavaleiro
+violão:instrumento de seis cordas
+tambor:instrumento em que se bate
+trovão:barulho da tempestade
+médico:cuida dos doentes
+pintor:trabalha com tintas
+caneta:escreve com tinta
+agosto:mês depois de julho
+trinta:quantidade de dias de novembro
+cabelo:o barbeiro corta
+pérola:nasce dentro da ostra
+morango:fruta vermelha com sementes por fora
+goleiro:pode usar as mãos no futebol
+padeiro:faz pão
+esquilo:roedor que guarda nozes
+bombeiro:apaga incêndios
+chuveiro:molha na hora do banho
+girassol:flor que se vira para o sol
+montanha:elevação que se escala
+pandeiro:marca o ritmo do samba
+parafuso:entra com chave de fenda
+semáforo:tem luz verde, amarela e vermelha
+feijoada:prato de feijão-preto com carnes
