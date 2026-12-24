@@ -48,11 +48,11 @@ button:disabled{cursor:not-allowed;opacity:.5}
 [data-tela=atelie]{grid-template-columns:clamp(112px,32vw,max(360px,42vh)) minmax(0,1fr)}
 #arena{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .nome{position:absolute;left:4px;right:4px;height:26px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#nomeB{top:3px}#nomeA{top:var(--ini-a)}
-#meio{position:absolute;left:0;right:0;top:var(--fim-b);height:calc(var(--ini-a) - var(--fim-b));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-#relogio{font-size:clamp(38px,5vw,60px);line-height:.8;color:#ffe27a}
+#nomeB{top:3px}#nomeA{top:calc(var(--meio) + 5px)}
+[data-tela=luta] #palco::after{content:'';position:absolute;left:0;right:0;top:calc(var(--meio) - 2px);height:4px;background:var(--tinta)}
+#relogio{font-size:clamp(30px,5vw,46px);line-height:.8;color:#ffe27a}
 #relogio.pressa{color:#ff8a76;animation:quica .4s steps(5)}
-#app:not([data-tela=luta]) :is(.nome,#meio){display:none}
+#app:not([data-tela=luta]) .nome{display:none}
 main{grid-area:1/2/4/3;width:100%;max-width:640px;margin:0 auto;padding:0 16px;min-height:0}
 
 /* Menu: a cena ocupa a tela toda e os controles ficam por cima. --u acompanha o tamanho da janela; --chao é onde os personagens pisam (a mesma conta de arena.js). */
@@ -67,7 +67,7 @@ main{grid-area:1/2/4/3;width:100%;max-width:640px;margin:0 auto;padding:0 16px;m
 #inicio nav{grid-area:1/2;z-index:1;display:flex;gap:max(var(--vx),calc(var(--u)*2));align-self:start;padding:calc(var(--u)*2.8) calc(var(--u)*3.6) 0 0}
 #inicio nav button,#ficha header button,#voltaCamp{--cor:#101d52;--luz:#2c448f;--bas:#080f30;--cai:transparent;color:var(--creme);display:flex;gap:9px;align-items:center;padding:0 13px 0 10px;min-height:42px;line-height:1}
 /* O título: letras com banda de luz, contorno grosso e volume; FINAL em casas do jogo. */
-h1{grid-area:1/1/3/3;align-self:center;justify-self:center;font-size:calc(var(--u)*25);line-height:.7;margin-bottom:.42em;text-transform:uppercase;--e:calc(var(--u)*.72)}
+h1{grid-area:1/1/3/3;align-self:center;justify-self:center;font-size:calc(var(--u)*30);line-height:.7;margin-bottom:.12em;text-transform:uppercase;--e:calc(var(--u)*.72)}
 h1 .palavra{display:block;text-align:center;color:var(--quase);text-shadow:0 calc(-1*var(--e)) 0 var(--tinta),calc(-1*var(--e)) 0 0 var(--tinta),var(--e) 0 0 var(--tinta),0 var(--e) 0 #c4861d,0 calc(var(--e)*2) 0 #8f5a12,calc(-1*var(--e)) var(--e) 0 var(--tinta),var(--e) var(--e) 0 var(--tinta),calc(-1*var(--e)) calc(var(--e)*2) 0 var(--tinta),var(--e) calc(var(--e)*2) 0 var(--tinta),0 calc(var(--e)*3) 0 var(--tinta),0 calc(var(--e)*5) 0 #0a1030}
 h1 i{display:inline-block;position:relative;font-style:normal;padding:0 .015em}h1 i,h1 b{transform-origin:50% 90%;cursor:default}
 h1 i::after{content:attr(data-l);position:absolute;inset:0;padding:0 .015em;color:transparent;text-shadow:none;background:linear-gradient(#fffbe6 0 40%,#ffe98a 40% 54%,#ffcf3f 54% 70%,#f2a51f 70%);background-clip:text;-webkit-background-clip:text}
@@ -76,8 +76,9 @@ h1 b{display:grid;place-items:center;font-size:1.34em;width:.78em;height:.78em;f
 h1 b:is(.r0,.r1,.r2){--pe:.05em}
 /* As portas. A apontada sobe, fica dourada e a figura dela joga. A da Campanha é uma faixa logo abaixo do título. */
 .portas{grid-area:3/1/4/3;align-self:center;justify-self:center;width:min(100% - 48px,var(--u)*190);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*2.8);--z:3px}
-#portas{position:relative}#portas .larga{position:absolute;left:50%;bottom:calc(100% + var(--u)*5.3);width:calc(var(--u)*98);margin-left:calc(var(--u)*-49);padding:calc(var(--u)*.9);--z:2px}.larga canvas{width:calc(24*var(--z));height:calc(22*var(--z))}.larga span:nth-of-type(1){flex:1}.larga.esta{transform:none}.larga.esta:not(:disabled,:active):hover{transform:translateY(-2px)}
-.porta .passos{display:flex;gap:5px;margin-right:var(--u)}.passos i{width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);background:#0b174a;box-shadow:inset 0 3px 0 #081038}.passos .cheia{background:var(--quase);box-shadow:inset 0 3px 0 #ffe08a,inset 0 -3px 0 #c4861d}.passos .vez{background:#3f63c8;box-shadow:inset 0 3px 0 #7ba6fa}.esta .passos i{background:#c4861d;box-shadow:inset 0 3px 0 #a06a10}.esta .passos .cheia{background:var(--certo);box-shadow:inset 0 3px 0 #74cd7c,inset 0 -3px 0 #2b7440}.esta .passos .vez{background:var(--tinta);box-shadow:none}
+/* A Campanha é a primeira da fileira e a mais larga. As marcas são os adversários: vencido, da vez e por vir. */
+#portas{grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));width:min(100% - 56px,var(--u)*212)}
+.porta .passos{display:flex;gap:5px;margin-top:.2em}.passos i{width:calc(var(--u)*2.3);height:calc(var(--u)*2.3);background:#0b174a;box-shadow:inset 0 3px 0 #081038}.passos .cheia{background:var(--quase);box-shadow:inset 0 3px 0 #ffe08a,inset 0 -3px 0 #c4861d}.passos .vez{background:#3f63c8;box-shadow:inset 0 3px 0 #7ba6fa}.esta .passos i{background:#c4861d;box-shadow:inset 0 3px 0 #a06a10}.esta .passos .cheia{background:var(--certo);box-shadow:inset 0 3px 0 #74cd7c,inset 0 -3px 0 #2b7440}.esta .passos .vez{background:var(--tinta);box-shadow:none}
 .porta>.icone{position:absolute;right:calc(var(--u)*1.3);top:calc(var(--u)*1.3);width:28px;height:28px;box-shadow:none}
 /* Campanha: os adversários em fila no alto, o nome no meio e os três duelos embaixo. */
 #campanha header{grid-area:1/1/2/3;z-index:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:calc(var(--u)*2.8) calc(var(--u)*3.6) 0}#voltaCamp{justify-self:start}#feitos{justify-self:end;padding:5px 11px 7px;line-height:1;background:var(--tinta)}
@@ -87,20 +88,20 @@ h1 b:is(.r0,.r1,.r2){--pe:.05em}
 #nomeAdv{--e:calc(var(--u)*.6);font-size:calc(var(--u)*17);line-height:.82;text-transform:uppercase;white-space:nowrap;color:#ffd0e2;text-shadow:0 calc(-1*var(--e)) 0 var(--tinta),calc(-1*var(--e)) 0 0 var(--tinta),var(--e) 0 0 var(--tinta),0 var(--e) 0 #ef7fae,0 calc(var(--e)*2) 0 #a83a68,calc(-1*var(--e)) var(--e) 0 var(--tinta),var(--e) var(--e) 0 var(--tinta),calc(-1*var(--e)) calc(var(--e)*2) 0 var(--tinta),var(--e) calc(var(--e)*2) 0 var(--tinta),0 calc(var(--e)*3) 0 var(--tinta)}
 .porta{position:relative;--cor:#17286b;--luz:#3f5dc0;--bas:#0a133d;--p:4px;--cai:#0a1030;display:flex;gap:calc(var(--u)*2.2);align-items:center;text-align:left;padding:calc(var(--u)*1.3);color:var(--creme);transition:transform .12s steps(4)}
 .porta canvas,#qual canvas{width:calc(42*var(--z));height:calc(42*var(--z));image-rendering:pixelated;flex:none;box-shadow:0 0 0 3px var(--tinta)}
-.porta span{display:grid;gap:.22em}.porta strong{font-size:calc(var(--u)*5.6)}.porta small{font-size:1em;line-height:1;color:#b9c7f2}
+.porta span{display:grid;gap:.22em}.porta strong{font-size:min(calc(var(--u)*5.6),2.6vw)}.porta small{font-size:min(1em,2vw);line-height:1;color:#b9c7f2}
 .porta{animation:chegaPorta .34s calc(var(--i)*70ms + .1s) steps(8) backwards}@keyframes chegaPorta{from{transform:translateY(130%)}}
 .porta.esta{--cor:#ffcf3f;--luz:#fff0ae;--bas:#c4861d;color:var(--tinta);transform:translateY(calc(var(--u)*-2.4))}.porta.esta small{color:#5b3c05}.porta:focus-visible{outline:none}
 .porta.esta:not(:disabled,:active):hover{transform:translateY(calc(var(--u)*-2.4))}.porta.esta:active{transform:translateY(calc(var(--u)*-1.2))}
-@media (min-height:700px) and (min-width:1240px){.portas{--z:4px}#portas .larga{--z:3px}}@media (min-height:960px) and (min-width:1700px){.portas{--z:5px}#portas .larga{--z:4px}}
+@media (max-width:1180px){.portas{--z:2px}}@media (min-height:700px) and (min-width:1500px){.portas{--z:4px}}@media (min-height:960px) and (min-width:1700px){.portas{--z:5px}}
 
 /* Janela estreita: figura em cima do nome, e os botões do alto só com o ícone. */
-@media (max-width:759px){#inicio,#preparo{--u:min(1vh,1.1vw)}.portas{--z:2px;width:calc(100% - 24px);gap:12px}#portas .larga{flex-direction:row;text-align:left;width:100%;left:0;margin:0}.larga small,.larga .passos{display:none}#campanha header{grid-template-columns:auto 1fr;padding-inline:12px}#feitos{display:none}#trilha{gap:7px;justify-self:end}.retrato{width:34px;height:34px;--t:30px}.retrato+.retrato::before,.retrato .icone{display:none}#voltaCamp{font-size:0;gap:0}.porta{flex-direction:column;justify-content:center;text-align:center;gap:8px;padding:8px 4px;line-height:1}.porta small{display:none}.porta strong{font-size:21px}#inicio nav button{font-size:0;gap:0;padding:0 11px}h1{font-size:calc(var(--u)*24);align-self:start;padding-top:1.5em}#nivel{white-space:nowrap}#perfil{padding-left:12px}#ficha{width:calc(100% - 16px);padding-inline:10px;align-self:start;margin-top:12px}#ficha header button{padding:0 8px}.par{grid-template-columns:4.6em minmax(0,1fr);gap:6px}.trilho .op{font-size:18px;padding:0}#qual canvas{display:none}}
+@media (max-width:759px){#inicio,#preparo{--u:min(1vh,1.1vw)}.portas{--z:2px;width:calc(100% - 24px);gap:12px}#portas{grid-template-columns:repeat(4,minmax(0,1fr))}.larga .passos{display:none}#campanha header{grid-template-columns:auto 1fr;padding-inline:12px}#feitos{display:none}#trilha{gap:7px;justify-self:end}.retrato{width:34px;height:34px;--t:30px}.retrato+.retrato::before,.retrato .icone{display:none}#voltaCamp{font-size:0;gap:0}.porta{flex-direction:column;justify-content:center;text-align:center;gap:8px;padding:8px 4px;line-height:1}.porta small{display:none}.porta strong{font-size:21px}#inicio nav button{font-size:0;gap:0;padding:0 11px}h1{font-size:calc(var(--u)*24);align-self:start;padding-top:1.5em}#nivel{white-space:nowrap}#perfil{padding-left:12px}#ficha{width:calc(100% - 16px);padding-inline:10px;align-self:start;margin-top:12px}#ficha header button{padding:0 8px}.par{grid-template-columns:4.6em minmax(0,1fr);gap:6px}.trilho .op{font-size:18px;padding:0}#qual canvas{display:none}}
 
 /* Preparar: os dois frente a frente e a ficha da partida no meio. */
 #preparo{display:grid;place-items:center}
 .quem{position:absolute;bottom:0;height:calc(var(--chao) - var(--u)*6.6);width:30%;display:grid;align-content:start;justify-items:center;gap:6px;text-align:center;line-height:1}#quemEu{left:0}#quemEle{right:0}
 .quem strong{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:calc(var(--u)*6);padding:3px 6px 5px;text-shadow:0 3px 0 var(--tinta),3px 0 0 var(--tinta),-3px 0 0 var(--tinta),0 -3px 0 var(--tinta)}.quem small{font-size:1em;padding:4px 11px 6px;background:var(--tinta)}
-#ficha{width:min(100% - 32px,max(560px,var(--u)*98));max-height:calc(100% - 24px);overflow-y:auto;display:grid;gap:calc(var(--u)*2.1);padding:calc(var(--u)*2.2) calc(var(--u)*2.6) calc(var(--u)*3);background:#17286b;border:4px solid var(--tinta);box-shadow:inset 0 4px 0 #3f5dc0,inset 0 -4px 0 #0a133d,0 8px 0 #0a1030}
+#ficha{width:min(100% - 32px,max(560px,var(--u)*98));max-height:calc(100% - 24px);overflow-y:auto;display:grid;--entre:max(15px,calc(var(--u)*2.1));gap:var(--entre);padding:calc(var(--u)*2.2) calc(var(--u)*2.6) calc(var(--u)*3);background:#17286b;border:4px solid var(--tinta);box-shadow:inset 0 4px 0 #3f5dc0,inset 0 -4px 0 #0a133d,0 8px 0 #0a1030}
 #preparo:not([hidden]) #ficha{animation:sobe .24s steps(6)}
 #ficha header{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}#ficha header button{justify-self:start}#ficha header #comoJoga{justify-self:end}
 #qual{display:flex;gap:14px;align-items:center;font-size:calc(var(--u)*6.2);line-height:.9;white-space:nowrap;--z:1px}
@@ -119,10 +120,10 @@ legend{padding:0 0 6px;text-align:left}
 .op{display:grid;place-items:center;padding:0 4px;--cor:var(--fundo);--luz:#2a4a9f;--bas:#0c1c4c;color:var(--creme)}
 .op[aria-pressed=true]{--cor:var(--quase);--luz:#ffe08a;--bas:#c4861d;color:var(--tinta)}
 /* Altura fixa: trocar de adversário não empurra o Jogar. No online, a lista fica com o lugar das outras linhas. */
-#extra{min-height:max(54px,calc(var(--u)*7));display:grid;gap:9px;align-content:center;--altura:calc(var(--u)*30)}#extra .texto:focus-visible{outline-offset:1px}#ficha:has(#jogar[hidden]) #extra{min-height:calc(max(54px,var(--u)*7) + max(52px,var(--u)*9) + var(--u)*3.1)}#linhaLetras,#bonus{min-height:max(50px,calc(var(--u)*5 + 15px))}
+#extra{min-height:max(54px,calc(var(--u)*7));display:grid;gap:9px;align-content:center;--altura:calc(var(--u)*30)}#extra .texto:focus-visible{outline-offset:1px}#ficha:has(#jogar[hidden]) #extra{min-height:calc(max(54px,var(--u)*7) + max(52px,var(--u)*9) + var(--u) + var(--entre))}#linhaLetras,#bonus{min-height:max(50px,calc(var(--u)*5 + 15px))}
 #extra .par>button{justify-self:start;margin-left:3px}
 #extra .par>button.andar{justify-content:center}
-#extra.copa{min-height:calc(max(54px,var(--u)*7) + 2*max(50px,var(--u)*5 + 15px) + var(--u)*4.2)}#extra div.andar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}.fase{display:grid;gap:7px;justify-items:start;text-align:left;line-height:1}.fase strong{font-weight:400;font-size:1.3em}.fase span{color:#b9c7f2}#extra .fase .texto{padding:0}
+#extra.copa{min-height:calc(max(54px,var(--u)*7) + 2*max(50px,var(--u)*5 + 15px) + 2*var(--entre))}#extra div.andar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}.fase{display:grid;gap:7px;justify-items:start;text-align:left;line-height:1}.fase strong{font-weight:400;font-size:1.3em}.fase span{color:#b9c7f2}#extra .fase .texto{padding:0}
 #extra .chave{width:400px;height:168px;margin:0}
 #extra .campo{display:flex;gap:12px;align-items:center;text-align:left}#extra .campo input{flex:1;background:#fffaf0;cursor:text}
 .presentes{max-height:var(--altura);overflow-y:auto;display:grid;gap:12px;padding:3px}
@@ -132,7 +133,7 @@ legend{padding:0 0 6px;text-align:left}
 
 /* Partida: aviso em cima, letras grandes no meio, teclado embaixo */
 #luta{display:contents}
-#faixa{grid-area:1/2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;min-height:54px;padding:6px 10px 0}
+#faixa{grid-area:1/2;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;min-height:54px;padding:6px 10px 0}
 #faixa button{background:none;color:var(--creme);box-shadow:none;padding:0 6px}#sair{display:flex;gap:9px;align-items:center}#abreEmojis:hover canvas{animation:quica .24s steps(5)}
 #faixa canvas,#emojis canvas{display:block;width:39px;height:39px;image-rendering:pixelated}
 #aviso{text-align:center;line-height:1}
@@ -204,8 +205,9 @@ legend{padding:0 0 6px;text-align:left}
 #teclado [data-k=apaga]{text-transform:none;font-size:23px}
 #teclado .f3{grid-template-columns:minmax(0,3fr) repeat(7,minmax(0,2fr)) minmax(0,3fr);grid-auto-flow:row}
 
-/* Emojis em duas colunas na borda direita: não cobrem a pista nem as grades. */
-#emojis{grid-area:2/2;place-self:start end;position:relative;z-index:3;display:grid;grid-template-columns:repeat(2,52px);gap:4px;margin:6px 18px 0 0;padding:6px;background:var(--creme);box-shadow:0 0 0 var(--p) var(--tinta);animation:entra .2s steps(5)}
+/* Os emojis abrem na própria barra do alto, no lugar do aviso: não cobrem a pista nem as grades. */
+#faixa:has(#emojis:not([hidden])) #aviso{visibility:hidden}
+#faixa{position:relative}#emojis{position:absolute;z-index:3;right:66px;top:50%;translate:0 -50%;display:grid;grid-auto-flow:column;gap:2px;padding:0 5px;background:var(--creme);box-shadow:0 0 0 var(--p) var(--tinta);animation:entra .2s steps(5)}
 #emojis button{position:relative;display:grid;place-items:center;min-height:50px;padding:0;background:none;box-shadow:none}#emojis [data-tecla]::after{content:attr(data-tecla);position:absolute;left:1px;bottom:-1px;padding:0 3px;font-size:17px;line-height:.9;color:var(--creme);background:var(--tinta)}#emojis button:hover{transform:translateY(-4px) scale(1.12)}
 #painel{position:absolute;z-index:2;left:12px;right:12px;bottom:18px;max-width:560px;min-height:calc(100% - 26px);margin:0 auto;padding:14px 16px;display:grid;gap:8px;align-content:center;text-align:center;color:var(--creme);background:#17286b;border:4px solid var(--tinta);box-shadow:inset 0 4px 0 #3f5dc0,inset 0 -4px 0 #0a133d,0 8px 0 #0a1030;animation:sobe .32s steps(8)}
 #painel h2{font-size:42px;line-height:1;margin:-14px -16px 4px;padding:9px 12px 11px;color:#fff;background:var(--certo);box-shadow:inset 0 -4px 0 #2b7440,inset 0 4px 0 #74cd7c}#painel.perdeu h2{background:var(--forte);box-shadow:inset 0 -4px 0 #a12b22,inset 0 4px 0 #f7806a}
@@ -250,25 +252,25 @@ legend{padding:0 0 6px;text-align:left}
 
 /* Estatísticas */
 [data-tela=numeros]{grid-template-columns:clamp(112px,24vw,max(330px,40vh)) minmax(0,1fr)}
-#numeros{--ar:max(18px,(100% - 980px)/2);padding-block:14px 16px;overflow-y:auto;display:grid;gap:14px;align-content:safe center}
+#numeros{--ar:max(24px,(100% - 1060px)/2);padding-block:14px 16px;overflow-y:auto;display:grid;gap:14px;align-content:safe center}
 #numeros header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center}#quem{font-size:46px;line-height:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #progresso{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;line-height:1}
 #blocos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .bloco,.cartao{background:var(--piso);margin:3px;padding:8px 14px 10px;box-shadow:0 -3px 0 #2f55b8,0 3px 0 #14296b,-3px 0 0 var(--piso),3px 0 0 var(--piso);animation:entra .26s steps(6) backwards}
 .bloco{display:flex;flex-wrap:wrap;gap:0 9px;align-items:baseline;align-content:start;padding-inline:11px 6px;line-height:1;font-size:21px;color:#c9d4f5}.bloco span{width:100%}.bloco strong{font-weight:400;font-size:46px;color:#ffe27a}.bloco small{font-size:inherit;white-space:nowrap}
-#ultimas{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}#ultimas div{display:flex;gap:6px}#ultimas b{display:grid;place-items:center;width:30px;height:30px;margin:2px;font-weight:400;line-height:1;animation:quica .24s calc(var(--i)*35ms) steps(5) backwards}
-#jogos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cartao{display:grid;gap:7px;align-content:start;padding:11px 14px 12px}.cartao:first-child{grid-row:span 2}#jogos.curto{grid-template-columns:repeat(3,minmax(0,1fr))}.curto .cartao:first-child{grid-row:auto}
+#ultimas{grid-column:2/4;display:flex;flex-wrap:wrap;gap:9px 16px;align-items:center;align-content:center;margin:3px;padding:10px 14px 12px;background:var(--piso);box-shadow:0 -3px 0 #2f55b8,0 3px 0 #14296b,-3px 0 0 var(--piso),3px 0 0 var(--piso)}#ultimas>span{width:100%;line-height:1;color:#c9d4f5}#ultimas div{display:flex;flex-wrap:wrap;gap:6px}#ultimas b{display:grid;place-items:center;width:30px;height:30px;margin:2px;font-weight:400;line-height:1;animation:quica .24s calc(var(--i)*35ms) steps(5) backwards}
+#jogos{display:grid;grid-template:auto minmax(0,1fr)/repeat(3,minmax(0,1fr));gap:12px}.cartao:first-child{grid-row:span 2}@media (max-width:1340px){#jogos{grid-template:none/repeat(2,minmax(0,1fr))}.cartao:first-child{grid-row:span 3}#ultimas{grid-column:2}}.cartao{display:grid;gap:7px;align-content:start;padding:11px 14px 12px}
 .cartao h3{display:flex;gap:10px;align-items:center;font-size:28px;line-height:1}.cartao h3 canvas{width:34px;height:34px;image-rendering:pixelated;flex:none}.cartao h4{margin:4px 0 0;font-weight:400;font-size:inherit;line-height:1;color:#c9d4f5}
 .cartao dl{margin:0;display:grid;gap:3px}.cartao dl div{display:flex;justify-content:space-between;gap:10px;line-height:1.05}.cartao dt{color:#c9d4f5}.cartao dd{margin:0;text-align:right;white-space:nowrap}
 .barras{display:grid;gap:6px}.barras>div{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:center;line-height:.9}.barras>div>div{height:14px;background:var(--fundo)}.barras i{display:block;height:100%;background:linear-gradient(#74cd7c 3px,var(--certo) 3px 11px,#2b7440 11px);transform:scaleX(var(--v));transform-origin:0 0;animation:cresce .4s calc(var(--i)*40ms + .1s) steps(10) backwards}.barras b{font-weight:400;min-width:calc(var(--n)*.56em);text-align:right}@keyframes cresce{from{transform:scaleX(0)}}
 #notaNum{color:#c9d4f5;font-size:21px;line-height:1.15;text-wrap:pretty}
-@media (min-width:1500px) and (min-height:900px){#numeros{--ar:max(20px,(100% - 1210px)/2);gap:22px;font-size:29px}.bloco,#notaNum{font-size:26px}.bloco strong{font-size:60px}.cartao{padding:18px 20px 20px;gap:12px}.cartao dl{gap:8px}.barras{gap:10px}#quem{font-size:58px}}
-@media (max-width:1180px){#blocos{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:900px){#jogos,#jogos.curto{grid-template-columns:1fr}}
+@media (min-width:1500px) and (min-height:900px){#numeros{--ar:max(40px,(100% - 1520px)/2);gap:30px;font-size:34px}.bloco,#notaNum{font-size:29px}.bloco strong{font-size:78px}.cartao h3{font-size:42px}.cartao h3 canvas{width:51px;height:51px}.barras>div{grid-template-columns:20px minmax(0,1fr) auto}.barras>div>div{height:20px}#ultimas b{width:42px;height:42px}#numeros header button{min-height:58px}.cartao{padding:18px 20px 20px;gap:12px}.cartao dl{gap:8px}.barras{gap:10px}#quem{font-size:58px}}
+@media (max-width:1180px){#blocos{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:900px){#jogos{grid-template-columns:1fr}#ultimas{grid-column:auto}}
 
 @media (min-width:760px) and (max-width:1260px){#tabuleiro.cruz #pista{max-width:calc(100% - 270px)}}
 dialog{width:min(92vw,460px);max-height:88vh;padding:18px 20px 20px;color:var(--creme);background:#17286b;border:4px solid var(--tinta);box-shadow:inset 0 4px 0 #3f5dc0,inset 0 -4px 0 #0a133d,0 8px 0 #0a1030}
 :is(dialog,#painel) button:not(.forte,.op){--cor:#101d52;--luz:#2c448f;--bas:#080f30;--cai:transparent;color:var(--creme)}
-dialog[open]{display:grid;gap:12px;animation:sobe .28s steps(8)}
+dialog p{text-wrap:pretty}dialog[open]{display:grid;gap:12px;animation:sobe .28s steps(8)}
 dialog::backdrop{background:rgba(14,20,60,.7)}
 dialog canvas{width:80px;height:100px;image-rendering:pixelated}
 dialog h2{font-size:36px;line-height:1}
@@ -286,8 +288,8 @@ dialog .acoes{display:grid;grid-auto-flow:column;gap:var(--vx)}
 @media (max-width:360px){.op{font-size:19px}#lista{font-size:21px}}
 @media (max-width:480px){#teclado [data-k=enter],#teclado [data-k=apaga]{font-size:clamp(15px,4.8vw,19px)}#teclado div{gap:4px}main{padding:0 12px}.op,button{padding-inline:6px}.grande{font-size:32px}}
 @media (min-width:760px){.nome{font-size:28px;height:30px}[data-tela=luta] #palco{grid-area:1/1/4/2}#base{grid-area:3/2}#teclado{max-width:660px;margin:0 auto;padding-bottom:16px}#faixa{padding:12px 20px 0}}
-@media (max-height:600px){.nome{font-size:20px;height:24px}#faixa{min-height:44px;padding-block:0}#teclado{gap:9px;padding-bottom:7px}#teclado button{min-height:38px}.grande{min-height:50px}#meio{gap:4px}}
-@media (max-height:600px) and (min-width:600px){#tabuleiro.caca{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr)}#tempo{grid-column:1/-1}#tabuleiro.caca #lista{flex-direction:column;align-self:center}}
+@media (max-height:600px){.nome{font-size:20px;height:24px}#faixa{min-height:44px;padding-block:0}#teclado{gap:9px;padding-bottom:7px}#teclado button{min-height:38px}.grande{min-height:50px}}
+@media (max-height:600px) and (min-width:600px) and (max-width:999px){#tabuleiro.caca{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr)}#tempo{grid-column:1/-1}#tabuleiro.caca #lista{flex-direction:column;align-self:center}}
 @media (max-height:460px){#teclado button{min-height:34px}.quadro{gap:4px}.quadro h2{font-size:20px}}
 /* Computador: resposta ao mouse, e nas cruzadas o teclado de verdade dispensa o da tela. */
 @media (hover:hover) and (pointer:fine){
@@ -298,15 +300,41 @@ button:not(:disabled,:active):hover,.op:not(:disabled,:active):hover{transform:t
 }
 @media (min-width:1100px) and (min-height:700px){.seq{gap:4px;margin-left:12px;vertical-align:.02em}.seq i{width:15px;height:15px}body{font-size:25px}#aviso{font-size:34px}.quadro h2{font-size:28px}#painel{font-size:27px}}
 @media (hover:hover) and (pointer:fine) and (min-width:760px) and (min-height:461px){#app:has(#tabuleiro.cruz:not([hidden])) #teclado{display:none}#tabuleiro.cruz{gap:16px;margin-bottom:18px}#pista strong{font-size:clamp(34px,6.4vh,54px)}}
-/* Tela larga: a lista fica ao lado, e o tabuleiro do caça-palavras usa a altura toda. */
-@media (min-width:1000px) and (min-height:560px){#tabuleiro.caca{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);column-gap:28px;width:min(100% - 40px,100vh + 80px);margin:8px auto 18px}#tabuleiro.caca #tempo{grid-column:1/-1;max-width:none}#tabuleiro.caca #lista{flex-direction:column;flex-wrap:nowrap;align-self:center;gap:6px;font-size:clamp(24px,4vh,34px);min-width:6em}}
 /* Monitor grande: tudo cresce junto. */
-@media (min-width:1500px) and (min-height:900px){.fila b,#casas b{--k:3px}#mesa{grid-template-columns:repeat(2,minmax(0,590px));gap:44px}#teclado{max-width:860px}#teclado button{min-height:62px;font-size:34px}#teclado [data-k=enter],#teclado [data-k=apaga]{font-size:29px}
+@media (min-width:1500px) and (min-height:900px){.fila b,#casas b{--k:3px}
 :root{--vx:18px;--vy:21px}.menor{font-size:.9em}:is(nav,header,#topoAtelie,.grande,#abas) .icone{--i-z:3}#inicio nav button,#ficha header button,#voltaCamp{min-height:58px;font-size:30px;gap:12px;padding:0 18px 0 13px}.porta>.icone{width:42px;height:42px}.retrato .icone{--i-z:3}#topoAtelie :is(button,input){min-height:58px}.marcas i{width:18px;height:18px}
 #painel{max-width:700px;font-size:32px}#painel h2{font-size:54px}#aviso{font-size:42px}.quadro h2{font-size:36px}#faixa canvas{width:52px;height:52px}.nome{font-size:34px;height:34px}}
-@media (min-width:1500px) and (min-height:900px){#atelie{--ar:max(20px,(100% - 1240px)/2);gap:24px;padding-top:28px;font-size:28px}#guardados button{height:92px}#guardados canvas,#pecas canvas:not(.icone){width:96px;height:120px}#guardados canvas{height:90px}#pecas canvas.bicho:not(.icone){width:88px;height:96px}.cores .icone{--i-z:3}.grade{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}.grade .op{font-size:24px}#pecas h3{font-size:28px}#pecas{gap:18px}.cores{grid-template-columns:repeat(auto-fill,60px)}.cores .op{min-height:60px}#partes .op,#abas .op{min-height:52px}.lista small{font-size:24px}}
+@media (min-width:1500px) and (min-height:900px){#atelie{--ar:max(20px,(100% - 1240px)/2);gap:24px;padding-top:28px;font-size:28px}#guardados button{height:92px}#guardados canvas,#pecas canvas:not(.icone){width:96px;height:120px}#guardados canvas{height:90px}#pecas canvas.bicho:not(.icone){width:88px;height:96px}.cores .icone{--i-z:3}.grade{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}.grade .op{font-size:24px}#pecas h3{font-size:28px}#pecas{gap:18px}.cores{grid-template-columns:repeat(auto-fill,60px)}.cores .op{min-height:60px}#partes .op,#abas .op{min-height:52px}.lista small{font-size:24px}
+dialog{width:min(92vw,720px);padding:28px 32px 32px;font-size:33px}dialog[open]{gap:20px}dialog h2{font-size:54px}dialog ul{gap:14px}dialog li{grid-template-columns:50px 1fr;gap:18px}dialog li b{width:50px;height:50px;font-size:42px}dialog button{min-height:60px;font-size:33px}dialog .trilho .op{font-size:29px}.pausa{width:min(92vw,560px)}.pausa button{grid-template-columns:42px 1fr 42px}.pausa .icone{--i-z:3}}
 @media (max-height:460px){.portas{--z:2px}.quem{display:none}#extra,#linhaLetras,#bonus{min-height:0}#ficha{gap:4px}}
 @media (max-width:480px){#ficha .trilho{gap:0 2px;padding-inline:3px}#ficha .trilho .op{font-size:16px}}
+/* Partida no computador. Dois painéis da mesma altura: à esquerda o tabuleiro, com a altura toda; à direita, o que ajuda
+   a jogar (grade do oponente e teclado, lista de palavras, pista). Todo painel tem uma faixa de título no alto. */
+@media (min-width:1000px) and (min-height:500px){
+#luta{--bandeja:#101d57;--m:16px;--faixa:34px;--lado:clamp(370px,30vw,600px);grid-area:1/2/4/3;position:relative;overflow:hidden;max-width:none;margin:0;padding:0 var(--m) calc(var(--m) + 4px);display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) var(--lado);gap:var(--m)}
+#mesa,#tabuleiro,#base{display:contents}
+#faixa{grid-area:1/1/2/3;grid-template-columns:minmax(150px,1fr) auto minmax(150px,1fr);height:58px;min-height:0;margin:0 calc(-1*var(--m));padding:0 10px 0 14px;background:var(--placa);box-shadow:0 4px 0 var(--tinta)}#sair{justify-self:start;font-size:26px}#aviso{font-size:min(34px,2.5vw)}#relogio{grid-area:1/3;justify-self:end;margin-right:68px;font-size:48px}#abreEmojis{grid-area:1/3;justify-self:end}
+.quadro,#caixa,#pista,#lista{position:relative;align-self:stretch;margin:0;background:var(--bandeja);border:4px solid var(--tinta);box-shadow:inset 0 -4px 0 #0f1c52}
+.nome{font-size:26px;height:32px;line-height:30px}
+.quadro{grid-area:2/2;display:block;padding:calc(var(--faixa) + 12px) 14px 16px}.quadro.maior{grid-area:2/1/4/2;padding:calc(var(--faixa) + 16px) 18px 20px}.quadro.eu{order:0}
+.quadro h2,.quadro.eu h2,#lista::before,#pista span,#tempo{position:absolute;left:0;right:0;top:0;height:var(--faixa);max-width:none;margin:0;padding:0 14px;display:grid;place-content:center;font-size:26px;line-height:1}
+.quadro h2,.quadro.eu h2{display:block;justify-self:stretch;line-height:calc(var(--faixa) - 4px);box-shadow:inset 0 4px 0 var(--ele-l),inset 0 -4px 0 var(--ele-e),0 4px 0 var(--tinta)}.quadro.eu h2{box-shadow:inset 0 4px 0 var(--eu-l),inset 0 -4px 0 var(--eu-e),0 4px 0 var(--tinta)}
+.quadro .linhas{height:100%}.quadro .linhas>div{gap:var(--v,4px);--b:calc((100cqh - var(--v,4px)*(var(--n,6) - 1))/var(--n,6));--w:min(calc((100cqw - var(--v,4px)*(var(--col,5) - 1))/var(--col,5)),var(--b),156px);--t:min(var(--b),calc(var(--w)*1.36))}.quadro .fila{gap:var(--v,4px)}.quadro.maior{--v:6px}
+#caixa{grid-area:2/1/4/2;padding:calc(var(--faixa) + 14px) 16px 18px}#tempo{grid-area:2/1;align-self:start;position:relative;z-index:1;width:auto;max-width:none;margin:4px;padding:0;box-shadow:0 4px 0 var(--tinta);background:#0e1a4c;display:block}
+#tempo i{background:var(--eu);box-shadow:inset 0 4px 0 var(--eu-l),inset 0 -4px 0 var(--eu-e)}#tempo.q1 i{background:var(--ele);box-shadow:inset 0 4px 0 var(--ele-l),inset 0 -4px 0 var(--ele-e)}#tempo.pouco i{background:var(--forte);box-shadow:inset 0 4px 0 #f7806a,inset 0 -4px 0 #a12b22}#tempo::after{opacity:.3}
+#tabuleiro.caca #lista{grid-area:2/2/4/3}#tabuleiro.cruz #lista{display:grid;grid-area:3/2}#tabuleiro.cruz #pista{grid-area:2/2;max-width:none}
+#tabuleiro #lista{align-self:stretch;max-width:none;display:grid;align-content:space-evenly;justify-content:stretch;justify-items:start;gap:0;padding:calc(var(--faixa) + 8px) 22px 12px;font-size:clamp(32px,5.2vh,54px);line-height:1}#lista::before{content:attr(data-n);background:#22388a;box-shadow:inset 0 4px 0 #3f5dc0,inset 0 -4px 0 #142360,0 4px 0 var(--tinta)}
+#lista li{padding:0 10px 3px}#lista .perdida{color:#8fa3e6;text-decoration:line-through;text-decoration-thickness:3px}
+/* Nas cruzadas, a palavra que falta aparece como uma fileira de casas do tamanho dela. */
+#lista .falta{--l:round(clamp(13px,2.4vh,22px),1px);height:var(--l);width:calc(var(--n)*(var(--l) + 4px));margin:.18em 0 .18em 10px;padding:0;background:repeating-linear-gradient(90deg,#2b4cab 0 var(--l),transparent 0 calc(var(--l) + 4px))}#lista .falta.agora{background:repeating-linear-gradient(90deg,var(--creme) 0 var(--l),transparent 0 calc(var(--l) + 4px))}
+/* As casas são peças sobre a bandeja escura. */
+#casas b{--cor:#2446a6;--luz:#4a72d8;--lado:#2446a6;--bas:#15307c;--pe:3px}.fila b{--cor:#182b74}:is(.fila,#casas) b:is(.r0,.perdida){--cor:#313d74;--luz:#46538f;--lado:#313d74;--bas:#1f2954;color:#b9c4ea}.fila:not(.vez):not(.feita) b{--cor:#14246a;--luz:#2743a0;--lado:#2743a0;--bas:#2743a0;opacity:1}
+#pista{width:auto;max-width:none;padding:calc(var(--faixa) + 12px) 18px 18px;place-content:center}#pista strong{font-size:clamp(40px,7.2vh,76px);line-height:.98}#pista span{display:flex;justify-content:center;background:var(--ele);color:var(--tinta);box-shadow:inset 0 4px 0 var(--ele-l),inset 0 -4px 0 var(--ele-e),0 4px 0 var(--tinta)}#pista.minha{box-shadow:inset 0 -4px 0 #cdbb98}#pista.minha span{background:var(--eu);color:#fff;box-shadow:inset 0 4px 0 var(--eu-l),inset 0 -4px 0 var(--eu-e),0 4px 0 var(--tinta)}
+#teclado .f3{grid-template-columns:minmax(0,4fr) repeat(7,minmax(0,2fr)) minmax(0,4fr)}#base:has(#painel:not([hidden])) #teclado{display:none}
+#teclado{grid-area:3/2;max-width:none;margin:0;padding:0 0 4px;gap:10px}#teclado button{min-height:clamp(44px,7.8vh,72px);font-size:clamp(28px,4.4vh,40px)}#teclado [data-k=enter],#teclado [data-k=apaga]{font-size:min(3.6vh,calc(var(--lado)*.055))}
+#painel{grid-area:3/2;position:relative;inset:auto;margin:0;max-width:none;padding-block:12px 14px;min-height:clamp(168px,29vh,270px)}#painel:is(.ganhou,.perdeu){grid-area:auto;position:absolute;inset:0;padding-top:14px;margin:auto;width:min(94%,640px);height:fit-content;min-height:0;box-shadow:inset 0 4px 0 #3f5dc0,inset 0 -4px 0 #0a133d,0 8px 0 #0a1030,0 0 0 100vmax rgba(10,16,48,.62)}
+}
+@media (min-width:1500px) and (min-height:900px){#luta{--m:26px;--faixa:46px}#faixa{height:78px;padding:0 20px}#aviso{font-size:46px}#relogio{font-size:66px;margin-right:84px}#sair{font-size:34px}:is(.quadro,.quadro.eu) h2,#lista::before,#pista span{font-size:36px}.quadro.maior{--v:9px}.nome{font-size:36px;height:42px;line-height:40px}#painel{gap:12px}#painel .palavra{grid-template-columns:repeat(var(--col,5),minmax(0,62px))}#painel .palavra b{height:60px;font-size:48px}.segue{font-size:29px}.segue i{height:9px;width:220px}#lista li{padding-inline:14px}#emojis{right:88px}#emojis button{min-width:62px;min-height:62px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important}}
 </style>
 </head>
@@ -316,7 +344,6 @@ button:not(:disabled,:active):hover,.op:not(:disabled,:active):hover{transform:t
   <header id="palco">
     <canvas id="arena" role="img" aria-label="Os dois personagens do duelo"></canvas>
     <span class="nome" id="nomeB"></span>
-    <div id="meio"><time id="relogio"></time></div>
     <span class="nome" id="nomeA"></span>
   </header>
 
@@ -359,7 +386,9 @@ button:not(:disabled,:active):hover,.op:not(:disabled,:active):hover{transform:t
     <div id="faixa">
       <button id="sair" title="Esc">Pausa</button>
       <p id="aviso" role="status"></p>
+      <time id="relogio"></time>
       <button id="abreEmojis" aria-label="Enviar emoji" aria-expanded="false" aria-controls="emojis"></button>
+      <div id="emojis" hidden></div>
     </div>
     <div id="mesa"></div>
     <section id="tabuleiro" hidden>
@@ -368,7 +397,6 @@ button:not(:disabled,:active):hover,.op:not(:disabled,:active):hover{transform:t
       <div id="caixa"><div id="casas" aria-hidden="true"></div></div>
       <ul id="lista" aria-label="Palavras para achar"></ul>
     </section>
-    <div id="emojis" hidden></div>
     <div id="base"><div id="teclado" role="group" aria-label="Teclado"></div><section id="painel" hidden></section></div>
   </main>
 
@@ -386,8 +414,7 @@ button:not(:disabled,:active):hover,.op:not(:disabled,:active):hover{transform:t
   <main id="numeros" hidden>
     <header><h2 id="quem"></h2><button id="voltar" class="forte">Voltar</button><p id="progresso"></p></header>
     <div id="blocos"></div>
-    <div id="ultimas"></div>
-    <div id="jogos"></div>
+    <div id="jogos"><div id="ultimas"></div></div>
     <p id="notaNum"></p>
   </main>
 
@@ -3136,24 +3163,25 @@ aaaaaaaaaaab
   const pedir = () => requestAnimationFrame(quadro);
   function acordar() { if (!rodando && visivel && g) { rodando = true; antes = performance.now(); requestAnimationFrame(quadro); } }
 
-  /* Pixel sempre inteiro. Em cada bloco, de cima para baixo: nome (24 px da página), vidas, personagem. */
+  /* Pixel sempre inteiro. Na partida, a coluna tem duas metades iguais, uma por jogador: nome, vidas e personagem. */
   function medirTela() {
     const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return;
-    const chaveTela = [cena, r.width, r.height, r.left, r.top, window.devicePixelRatio].join(); if (g && chaveTela === telaVista) return acordar(); telaVista = chaveTela;
+    const chaveTela = [cena, vidaMax > 5, r.width, r.height, r.left, r.top, window.devicePixelRatio].join(); if (g && chaveTela === telaVista) return acordar(); telaVista = chaveTela;
+    const linhaNome = r.width > 340 ? 50 : r.width > 217 ? 38 : 26, vd = cena === 'luta' ? vidaMax > 5 ? 18 : 10 : 0;
     const dpr = Math.min(3, window.devicePixelRatio || 1), so = cena === 'atelie', luta = cena === 'luta', titulo = cena === 'inicio';
-    const c = titulo ? Math.min(r.width / (r.width < 760 ? 120 : 213), r.height / 98) : so ? Math.min(r.width / 42, r.height / 50) : Math.min(r.width / 31, (r.height - (r.width > 340 ? 124 : r.width > 180 ? 116 : 104)) / 120);
+    const c = titulo ? Math.min(r.width / (r.width < 760 ? 120 : 213), r.height / 98) : so ? Math.min(r.width / 42, r.height / 50) : Math.min(r.width / (r.width > 217 ? 56 : 31), (r.height / 2 - linhaNome) / (vd + 45));
     esc = Math.max(1, Math.floor(c * dpr));
     const w = Math.ceil(r.width * dpr / esc), h = Math.ceil(r.height * dpr / esc);
     if (w !== W || h !== H || !g) { W = w; H = h; cv.width = W; cv.height = H; g = cv.getContext('2d', { alpha: false }); g.imageSmoothingEnabled = false; g.fillStyle = FUNDO; g.fillRect(0, 0, W, H); }
     folga = Math.min(1, Math.max(.15, (W - 30) / 20));
-    dprAtual = dpr; caixaX = r.left; caixaY = r.top; const px = esc / dpr, nome = luta ? Math.ceil((r.width > 340 ? 36 : r.width > 180 ? 32 : 26) / px) : 0, a = L[0], b = L[1], vd = luta ? 18 : 0;
+    dprAtual = dpr; caixaX = r.left; caixaY = r.top; const px = esc / dpr, nome = luta ? Math.ceil(linhaNome / px) : 0, meio = H + 1 >> 1, a = L[0], b = L[1];
     a.x = b.x = W >> 1;
     if (so) a.pe = Math.min(H - 3, 46 + (H - 50) * .2 | 0);
-    else if (luta) { b.topoVidas = nome; b.pe = nome + vd + 40; a.pe = H - 3; a.topoVidas = a.pe - 40 - vd; }
+    else if (luta) { b.topoVidas = nome; b.pe = meio - 4; a.pe = H - 4; a.topoVidas = meio + nome; }
     else { const pe = Math.max(150, Math.min(320, r.height * .28));   // o mesmo --chao do estilo.css
       a.pe = b.pe = H - Math.round(pe / px) - 7; a.x = Math.round(Math.max(28, W * .15)); b.x = W - a.x; montarTitulo(); }
     placaB = nome + vd; placaA = a.topoVidas + vd; divisa = b.pe + 4; if (luta || so) montarCampos();
-    const e = cv.parentElement.style; e.setProperty('--fim-b', b.pe * px + 4 + 'px'); e.setProperty('--ini-a', (a.topoVidas - nome) * px + 'px');
+    cv.parentElement.style.setProperty('--meio', meio * px + 'px');
     acordar();
   }
   function posturas() {
@@ -3474,14 +3502,16 @@ function montarTabuleiro() {
   const caca = P.jogo === 'caca', q = $('casas'); tab = fabrica.fazer(P.tab); cheias = new Set(); foco = -1;
   q.style.setProperty('--c', tab.larg); q.style.setProperty('--l', tab.alt); q.className = P.jogo;
   casas = tab.g.map((L, c) => { const b = el(L ? 'b' : 'i', { textContent:caca ? L : '' }); return b; }); q.replaceChildren(...casas); Efeitos.revelar(q);
-  $('lista').replaceChildren(...(caca ? tab.pal.map(p => el('li', { textContent:p.w })) : [])); $('pista').textContent = '';
+  $('lista').replaceChildren(...tab.pal.map(p => { if (caca) return el('li', { textContent:p.w }); const i = el('li', { className:'falta', 'aria-label':`${p.L.length} letras` }); i.style.setProperty('--n', p.L.length); return i; })); $('pista').textContent = ''; contarLista();
   for (const f of P.feitas) pintarFeita(f);
 }
 /* Palavra resolvida: ganha a cor de quem achou. Nas cruzadas, a que ninguém completou aparece apagada. */
 function pintarFeita(f, nova) {
   const p = tab.pal[f.i], cs = f.cs || p.cs; cs.forEach((c, j) => { const b = casas[c]; if (P.jogo === 'cruz') { b.textContent = p.L[j]; cheias.add(c); } b.style.setProperty('--i', j); b.className = (f.ok ? 'q' + f.q : 'perdida') + (nova ? ' achada' : ''); });
-  const li = $('lista').children[f.i]; if (li) li.className = 'q' + f.q;
+  const li = $('lista').children[f.i]; if (li) { li.textContent = p.w; li.className = f.ok ? 'q' + f.q : 'perdida'; } contarLista();
 }
+/* O alto da lista diz quantas palavras já saíram deste tabuleiro. */
+const contarLista = () => { $('lista').dataset.n = `Palavras: ${P.feitas.length} de ${tab.pal.length}`; };
 
 /* Três marcas ao lado do nome: os acertos seguidos de cada um. A terceira rouba uma vida. */
 function pintarSequencia(roubou = -1) {
@@ -3492,16 +3522,16 @@ function pintarSequencia(roubou = -1) {
 /* Dica das cruzadas: seta no sentido da palavra, quantas letras e a pista em letra grande. Fica clara na vez de quem joga aqui. */
 function mostrarDica(p) {
   const s = novaTela(9, 9), g = s.getContext('2d'); if (p.h) { g.translate(0, 9); g.rotate(-Math.PI / 2); }
-  for (const [x, y, w, h] of [[3, 0, 3, 5], [0, 4, 9, 2], [1, 6, 7, 1], [2, 7, 5, 1], [3, 8, 3, 1]]) ret(g, minhaVez() ? '#a12b22' : '#ffe27a', x, y, w, h);
+  for (const [x, y, w, h] of [[3, 0, 3, 5], [0, 4, 9, 2], [1, 6, 7, 1], [2, 7, 5, 1], [3, 8, 3, 1]]) ret(g, minhaVez() ? '#ffe27a' : '#1a1424', x, y, w, h);
   const q = $('pista'); q.classList.toggle('minha', minhaVez()); q.replaceChildren(el('span', {}, s, `${p.L.length} letras`), el('strong', { textContent:maiuscula(p.d) })); q.style.animation = 'none'; void q.offsetWidth; q.style.animation = '';
 }
 
 /* Mostra de quem é a vez, dá um respiro e só então solta o relógio. */
 function anunciarVez() {
-  let novo = !tab; if (novo) montarTabuleiro(); if (P.feitas.length >= tab.pal.length || P.falhas > 1) { P.tab++; P.feitas = []; P.falhas = 0; novo = true; montarTabuleiro(); }
+  let novo = !tab; if (novo) montarTabuleiro(); if (P.feitas.length >= tab.pal.length) { P.tab++; P.feitas = []; novo = true; montarTabuleiro(); }   // o tabuleiro só muda quando todas as palavras já saíram
   P.fase = 'conta'; P.r = P.placar.length; P.vezDe = quemJoga(P.comeca, P.r); digitadas = []; recomeca = false; ancora = -1; tracar([]);
   $('nomeA').classList.toggle('vez', P.vezDe === 0); $('nomeB').classList.toggle('vez', P.vezDe === 1); Arena.vez(P.vezDe); Som.vez(minhaVez()); $('tempo').className = 'q' + P.vezDe; $('relogio').textContent = ''; dizer(textoVez()); pintarSequencia();
-  if (P.jogo === 'cruz') { const p = daVez(); mostrarDica(p); $('vivo').textContent = `${textoVez()}. ${p.L.length} letras: ${p.d}`; pintarVez(); }
+  if (P.jogo === 'cruz') { const p = daVez(); mostrarDica(p); $('lista').children[P.feitas.length]?.classList.add('agora'); $('vivo').textContent = `${textoVez()}. ${p.L.length} letras: ${p.d}`; pintarVez(); }
   if (P.guia === 2 && minhaVez()) { P.guia = 0; dizer(`Sua vez. Agora valem ${JOGOS[P.jogo].seg} segundos`); }
   depois(!novo ? 700 : P.guia ? 900 : P.jogo === 'caca' ? 3000 : 2000, comecarTurno);
 }
@@ -3527,14 +3557,14 @@ function fecharTurno(f) {
   $('tempo').classList.add('parou'); $('casas').classList.remove('livre'); tracar([]); casas.forEach(b => b.classList.remove('vez', 'cursor', 'ancora', 'oculta', 'ponta'));
   if (cruz) P.feitas.push({ i:P.feitas.length, q, ok:f ? 1 : 0 }); else if (f) P.feitas.push({ i:f.i, q, ok:1, cs:f.cs });
   if (cruz || f) pintarFeita(P.feitas.at(-1), true); if (f) { const cs = (f.cs || p.cs).map(c => casas[c]); Efeitos.faiscas(cs, .055, .05, q ? 6 : 4); }
-  /* Caça-palavras: se os dois falham em seguida, mostra onde estavam as que sobraram e troca o tabuleiro. */
-  P.falhas = f || cruz ? 0 : P.falhas + 1; const troca = P.falhas > 1; if (troca) tab.pal.forEach((p, i) => { if (!P.feitas.some(f => f.i === i)) for (const c of p.cs) if (!/q\d/.test(casas[c].className)) casas[c].className = 'perdida'; });
+  /* No fim da partida, o caça-palavras mostra onde estavam as que sobraram. */
+  if (!cruz && v.includes(0)) tab.pal.forEach((p, i) => { if (!P.feitas.some(f => f.i === i)) for (const c of p.cs) if (!/q\d/.test(casas[c].className)) casas[c].className = 'perdida'; });
   const roubou = f && v[1 - q] < antes[1 - q]; pintarSequencia(roubou ? q : -1);
   if (roubou) { dizer('Três seguidas: roubou 1 vida'); Som.acerto(); Efeitos.voar((f.cs || p.cs).map(c => casas[c]), p.L, Arena.centro(q)); Arena.golpe(q, p.L, () => { mostrarVidas(antes, v); reagir(1 - q, 'apanhei'); }); }
   else if (f) { dizer(maiuscula(p.w)); Som.acerto(); reagir(q, 'acertei'); }
   else { dizer(cruz ? `Era ${p.w}` : 'Acabou o tempo'); Som.tempo(); Arena.golpe(1 - q, p ? p.L : 'tempo', () => { mostrarVidas(antes, v); reagir(q, 'apanhei'); }); }
   $('vivo').textContent = f ? `${nome(q)} achou ${p.w}${roubou ? ` e roubou 1 vida de ${nome(1 - q)}` : ''}` : `${cruz ? `A palavra era ${p.w}. ` : ''}${nome(q)} perde 1 vida`;
-  depois(troca ? 2800 : f && !roubou ? 1000 : 2000, () => v.includes(0) ? terminar() : anunciarVez());
+  depois(f && !roubou ? 1000 : 2000, () => v.includes(0) ? terminar() : anunciarVez());
 }
 function tiqueTurno(t) {
   if (P.guia === 1 && minhaVez()) P.prazo[0] = P.prazo[1] = t + JOGOS[P.jogo].seg * 1000;
@@ -3629,7 +3659,7 @@ function desenharNumeros() {
   $('quem').textContent = perfil.n; $('progresso').replaceChildren(...marcasDeNivel(), el('span', { textContent:`${faltam(vitoriasPara(n + 1) - perfil.v)} para o nível ${n + 1}` }));
   $('blocos').replaceChildren(bloco('Partidas', e.p), bloco('Vitórias', e.v), bloco('Aproveitamento', e.p ? parteDe(e.v, e.p) : null, '', '%'), bloco('Sequência', e.s, `melhor: ${FMT.format(e.m)}`), bloco('Títulos', perfil.tt), bloco('Peças', tem, `de ${ha}`));
   $('ultimas').hidden = !u.length; $('ultimas').replaceChildren(el('span', { textContent:'Últimas partidas' }), el('div', { role:'img', 'aria-label':`${plural(v, 'vitória', 'vitórias')} e ${plural(u.length - v, 'derrota', 'derrotas')} nas últimas ${u.length}` }, ...u.map((x, i) => { const b = el('b', { className:x ? 'v' : 'd', textContent:x ? 'V' : 'D' }); b.style.setProperty('--i', i); return b; })));
-  $('jogos').className = e.j.palpite.a ? '' : 'curto'; $('jogos').replaceChildren(...Object.keys(JOGOS).map(cartaoJogo));
+  const fim = $('ultimas'); $('jogos').replaceChildren(...Object.keys(JOGOS).map(cartaoJogo), fim);
   const dia = e.desde ? new Date(e.desde).toLocaleDateString('pt-BR') : '';
   $('notaNum').textContent = (!e.p ? 'Termine uma partida para começar a contar. ' : '') + (antes > 0 ? dia ? `Contagem desde ${dia}. ${antes > 1 ? `As ${FMT.format(antes)} vitórias anteriores valem` : 'A vitória anterior vale'} para o nível. ` : `${antes > 1 ? `As ${FMT.format(antes)} vitórias que você já tinha valem` : 'A vitória que você já tinha vale'} para o nível. ` : '') + 'Partidas abandonadas e partidas em Dois aqui não entram na conta.';
 }
@@ -3745,7 +3775,7 @@ const trocarSom = b => { perfil.som = (perfil.som + 1) % 3; Som.nivel = perfil.s
 const descrever = c => `${JOGOS[c.jogo].n}${c.jogo === 'palpite' ? ` de ${c.n} letras` : ''}, ${c.v} vidas`;
 
 /* O que se faz em cada jogo, no próprio cartão. */
-const RESUMOS = { palpite:'Adivinhe a palavra', caca:`Ache em ${JOGOS.caca.seg} segundos`, cruz:`Complete em ${JOGOS.cruz.seg} segundos` };
+const RESUMOS = { palpite:'5, 6 ou 8 letras', caca:`${JOGOS.caca.seg} segundos`, cruz:`${JOGOS.cruz.seg} segundos` };
 /* A figura de cada jogo na tela de título. Ela joga sozinha quando a porta é apontada: passo a passo até o fim. */
 const casaArte = (g, x, y, n, [cor, luz, bas], letra, tinta) => { ret(g, cor, x, y, n, n); ret(g, luz, x, y, n, 1); ret(g, bas, x, y + n - 1, n, 1); if (letra) Arena.glifo(g, letra, x + (n - 5 >> 1), y + (n - 7 >> 1), tinta); };
 const TOM = { verde:['#3fa34d', '#74cd7c', '#2b7440'], ouro:['#f2b632', '#ffe08a', '#c4861d'], nada:['#3454b4', '#4d70d8', '#263f8e'], vazia:['#1a2c72', '#22388a', '#142360'], creme:['#f6ecd2', '#fffdf4', '#cdbb98'], fosca:['#7f8bbd', '#97a3d4', '#66719f'] };
@@ -3754,7 +3784,7 @@ const ARTES = {
   caca:[6, (g, q) => ['areti', 'bcose', 'luhan', 'pemod', 'gaviu'].forEach((w, j) => [...w].forEach((l, i) => { const x = 1 + i * 8, y = 1 + j * 8; if (i === j && q > i) { ret(g, q > 5 ? '#3fa34d' : '#f2b632', x, y, 8, 8); if (i && q <= 5) ret(g, '#f2b632', x - 1, y - 1, 2, 2); } Arena.glifo(g, l, x + 2, y + 1, i === j && q > i ? q > 5 ? '#fff' : CONTORNO : '#8fa8f0'); }))],
   cruz:[10, (g, q) => [['c', 0, 1, 1], ['r', 1, 1, 2], ['u', 2, 1, 3], ['z', 3, 1, 4], ['a', 3, 0, 5], ['u', 3, 2, 6], ['l', 3, 3, 7], ['e', 0, 0, 8], ['o', 0, 2, 9]].forEach(([l, x, y, n]) => casaArte(g, 1 + x * 10, 1 + y * 10, 9, q >= n ? TOM.creme : TOM.fosca, q >= n && l, CONTORNO))],
 };
-ARTES.campanha = [6, (g, q) => { ret(g, '#c8437c', 0, 0, 42, 42); const cod = BOTS[daVezNaCampanha()].a; g.drawImage(sprite(cod), -4, (q & 1 ? 1 : 2) - topoDe(cod)); }];
+ARTES.campanha = [6, (g, q) => { ret(g, '#c8437c', 0, 0, 42, 42); const cod = BOTS[daVezNaCampanha()].a; const s = sprite(cod); g.imageSmoothingEnabled = false; g.drawImage(s, (s.width >> 1) - 10, Math.max(0, topoDe(cod) - 1), 21, 21, 0, q & 1 ? 0 : 2, 42, 42); }];
 function arte(c, k, q = 99) { const g = c.getContext('2d'); ret(g, '#0e1a4c', 0, 0, 42, 42); ARTES[k][1](g, q); }
 let apontada = '', passoArte = 0; const pararArte = () => { clearInterval(passoArte); passoArte = 0; }; const portas = () => $(tela === 'campanha' ? 'duelos' : 'portas');
 function porta(k, i, resumo, abrir) {
@@ -3779,7 +3809,7 @@ const LINHAS = [
 ];
 function desenharInicio() {
   const d = $('portas'), vez = daVezNaCampanha(), n = feitos();
-  if (!d.children.length) { const c = porta('campanha', 0, '', abrirCampanha); c.classList.add('larga'); c.firstChild.width = 24; c.firstChild.height = 22; c.append(el('span', { className:'passos' }, ...BOTS.map(() => el('i')))); d.append(c, ...EM_ORDEM.map((k, i) => porta(k, i + 1, RESUMOS[k], () => preparar(k)))); }
+  if (!d.children.length) { const c = porta('campanha', 0, '', abrirCampanha); c.classList.add('larga'); c.querySelector('span').append(el('span', { className:'passos' }, ...BOTS.map(() => el('i')))); d.append(c, ...EM_ORDEM.map((k, i) => porta(k, i + 1, RESUMOS[k], () => preparar(k)))); }
   d.querySelector('.larga small').textContent = n === BOTS.length * 3 ? 'Completa' : n ? `${BOTS[vez].n}: ${vencidos(vez)} de 3 vitórias` : 'Vença os sete adversários'; [...d.querySelectorAll('.passos i')].forEach((e, i) => { e.className = perfil.camp[i] === '7' ? 'cheia' : i === vez ? 'vez' : ''; });
   apontar(perfil.porta, true); mostrarSom(); $('meuNome').textContent = perfil.n; desenharNivel();
   const c = perfil.copa; $('continua').hidden = !c; if (c) $('continua').textContent = `Continuar campeonato: ${FASES[c.f].toLowerCase()}`; if (lutaPronta) adiantarMontagem();
@@ -3831,7 +3861,7 @@ function desenharQuem() {
 const escolherEm = (f, i) => { marcar(f, i); f.querySelectorAll('.op').forEach((b, k) => { b.tabIndex = k === i ? 0 : -1; }); };
 /* Setas no menu: para cima e para baixo trocam de linha; para os lados, trocam a opção. */
 function andarNoMenu(tecla) {
-  const linhas = [...$(tela).querySelectorAll('#continua,nav,.larga,.porta:not(.larga):last-child,header,fieldset,.andar,#jogar')].map(l => l.matches('.porta:not(.larga)') ? [...l.parentNode.querySelectorAll('.porta:not(.larga)')] : l.matches('button') ? [l] : [...l.querySelectorAll('button')].filter(b => !b.matches(':disabled'))).filter(l => l.length && l[0].offsetParent);
+  const linhas = [...$(tela).querySelectorAll('#continua,nav,.porta:last-child,header,fieldset,.andar,#jogar')].map(l => l.matches('.porta') ? [...l.parentNode.children] : l.matches('button') ? [l] : [...l.querySelectorAll('button')].filter(b => !b.matches(':disabled'))).filter(l => l.length && l[0].offsetParent);
   const foco = document.activeElement, y = linhas.findIndex(l => l.includes(foco)), escolhida = l => l.find(b => b.matches('[aria-pressed=true],.esta')) || l.find(b => b.dataset.jogo === perfil.jogo) || l[0];
   if (y < 0) return escolhida(linhas.at(-1)).focus();
   const passo = /Right|Down/.test(tecla) ? 1 : -1; if (/Up|Down/.test(tecla)) return escolhida(linhas[(y + passo + linhas.length) % linhas.length]).focus();
@@ -3952,14 +3982,14 @@ function montarCasas(n) {
 
 function comecar(cfg) {
   parouEm = perdido = 0; naFila = [];
-  P = { jogo:'palpite', n:5, comeca:cfg.sem & 1, tab:0, feitas:[], falhas:0, meus:[], r:0, placar:[], g:[[[]], [[]]], d:[false, false], prazo:[0, 0], fase:'conta', ...cfg };
-  entrarNaLuta(); Arena.zerarVidas(P.v); Arena.lutador(0, P.j[0].a, true); Arena.lutador(1, P.j[1].a, true); for (const i of [0, 1]) Som.teclado(tecladoDe(i));
+  P = { jogo:'palpite', n:5, comeca:cfg.sem & 1, tab:0, feitas:[], meus:[], r:0, placar:[], g:[[[]], [[]]], d:[false, false], prazo:[0, 0], fase:'conta', ...cfg };
+  Arena.zerarVidas(P.v); entrarNaLuta(); Arena.lutador(0, P.j[0].a, true); Arena.lutador(1, P.j[1].a, true); for (const i of [0, 1]) Som.teclado(tecladoDe(i));
   dizer('Prepare-se'); depois(1100, turno() ? anunciarVez : comecarRodada);
 }
 function entrarNaLuta() {
   const T = !turno(), caca = P.jogo === 'caca'; montarLuta(); if (T) { abrirPalavras(P.n, PALAVRAS); montarCasas(P.n); } tab = null; digitadas = [];
   $('sair').style.visibility = ''; $('mesa').hidden = !T; $('tabuleiro').hidden = T; $('teclado').hidden = caca; $('tabuleiro').className = P.jogo; $('casas').replaceChildren(); $('lista').replaceChildren(); $('pista').textContent = ''; $('tempo').className = ''; teclas.enter.textContent = T ? 'Enviar' : 'Limpar'; $('nomeA').classList.remove('vez'); $('nomeB').classList.remove('vez');
-  $('nomeA').textContent = nome(0); $('nomeB').textContent = nome(1); $('painel').hidden = true; $('emojis').hidden = true; $('mesa').classList.toggle('igual', local()); grades.forEach((q, i) => { q.nome.textContent = nome(i); });
+  $('nomeA').textContent = nome(0); $('nomeB').textContent = nome(1); $('painel').hidden = true; $('emojis').hidden = true; $('mesa').classList.toggle('igual', local()); grades.forEach((q, i) => { q.nome.textContent = nome(i); q.caixa.classList.toggle('maior', !i); });
   $('relogio').textContent = ''; clearInterval(relogioId); relogioId = setInterval(tique, 200); for (const q of grades) { q.caixa.classList.remove('espera'); q.linhas.forEach(l => { l.f.hidden = false; l.f.className = 'fila'; l.cs.forEach(limparCel); }); } pintarTeclas(); irPara('luta');   // a tela só aparece pronta, para o navegador medir uma vez só
 }
 const limparCel = b => { b.textContent = ''; b.className = ''; };
@@ -3979,9 +4009,11 @@ function montarGrades() {
   grades.forEach((q, lado) => { const g = chutes(lado); q.dentro.style.setProperty('--n', n); q.dentro.className = 'chega'; setTimeout(() => { q.dentro.className = ''; }, 700); q.linhas.forEach((l, i) => { l.f.hidden = i >= n; l.f.className = 'fila'; l.f.removeAttribute('aria-label'); l.cs.forEach(limparCel); if (i < g.length) pintarFila(lado, i); }); });
   marcarVez();
 }
-/* Acende a linha em que se digita e, em “Dois aqui”, apaga a grade de quem espera. */
+/* Acende a linha em que se digita. Em “Dois aqui”, a grade grande é a de quem joga; a troca espera as letras virarem. */
+let trocaId = 0;
+function trocarGrades(a, ja) { clearTimeout(trocaId); const m = P, vai = () => { if (P !== m || grades[a].caixa.classList.contains('maior')) return; grades.forEach((q, i) => { q.caixa.classList.toggle('maior', i === a); mexer(q.caixa, i === a ? ['scale(.7)', 'scale(1.02)', 'none'] : ['scale(1.2)', 'scale(.98)', 'none'], 220); }); }; ja ? vai() : trocaId = setTimeout(vai, 950); }
 function marcarVez() {
-  const a = ativo(), i = chutes(a).length; Arena.vez(local() ? a : -1);
+  const a = ativo(), i = chutes(a).length; Arena.vez(local() ? a : -1); if (local()) trocarGrades(a, !chutes(0).length && !chutes(1).length);
   grades.forEach((q, lado) => { q.caixa.classList.toggle('espera', local() && lado !== a); q.linhas.forEach((l, k) => l.f.classList.toggle('vez', lado === a && k === i && !P.d[a])); if (lado !== a) { const l = q.linhas[chutes(lado).length]; if (l) l.cs.forEach(limparCel); } });
   pintarDigitado();
 }
@@ -4244,7 +4276,7 @@ const REGRAS = () => {
   const li = (c, l, t) => el('li', {}, el('b', { className:c, textContent:l }), el('span', { textContent:t })), ps = (...t) => t.map(x => el('p', { textContent:x })), roubo = `Com ${SEQUENCIA} acertos seguidos, você rouba 1 vida do oponente.`;
   return {
     palpite:['Palpite', () => [...ps('Descubra a palavra antes do oponente. Cada um tem a sua grade.'), el('ul', {}, li('c2', 'A', 'Letra no lugar certo.'), li('c1', 'B', 'Existe, em outro lugar.'), li('c0', 'C', 'Não existe na palavra.')), ...ps('Só um acertou: o outro perde 1 vida. Ninguém acertou: os dois perdem 1.', 'Os dois acertaram: quem usou menos tentativas ganha 1 vida. Se já estiver com todas, o outro perde 1.', `A rodada dura até 2 minutos. Depois do primeiro acerto, o outro tem ${PRESSAO} segundos. As tentativas começam em 6 e diminuem até 3.`)]],
-    caca:['Caça-palavras', () => ps(`Um de cada vez. Você tem ${JOGOS.caca.seg} segundos para achar uma palavra da lista. Se não achar, perde 1 vida.`, 'Arraste sobre a palavra ou clique na primeira e na última letra. As setas e o Enter também marcam.', 'As palavras vão em todas as direções, até de trás para a frente. Se os dois falharem em seguida, o tabuleiro muda.', roubo)],
+    caca:['Caça-palavras', () => ps(`Um de cada vez. Você tem ${JOGOS.caca.seg} segundos para achar uma palavra da lista. Se não achar, perde 1 vida.`, 'Arraste sobre a palavra ou clique na primeira e na última letra. As setas e o Enter também marcam.', 'As palavras vão em todas as direções, até de trás para a frente. O tabuleiro é o mesmo até todas serem achadas.', roubo)],
     cruz:['Cruzadas', () => ps(`Um de cada vez. Você tem ${JOGOS.cruz.seg} segundos para completar a palavra da pista. Se não completar, perde 1 vida.`, 'Pode digitar a palavra inteira ou só as letras que faltam. Ela vale assim que fica completa.', roubo)],
     geral:['Níveis', () => ps('Vitórias contra a máquina, no campeonato e online sobem o seu nível. Cada nível, até o 15, libera um mascote, roupas e, em alguns, um som de teclado.', 'Campeonato: quartas, semifinal e final contra a máquina, cada vez mais difícil. Perdeu, saiu. Os títulos liberam peças próprias.')],
     teclas:['Teclado', () => [el('dl', {}, ...[['Setas', 'andam pelo menu'], ['Enter', 'começa a partida, envia e continua'], ['Esc', 'pausa'], ['1 a 9', 'enviam emojis']].map(([k, t]) => el('div', {}, el('dt', { textContent:k }), el('dd', { textContent:t }))))]],
@@ -4354,7 +4386,7 @@ function iniciar(salvo) {
   const s = salvo?.P;
   if (s && s.jogo && s.modo !== 'online' && s.fase !== 'fim') {
     P = s; if (salvo.t) { perdido = Date.now() - salvo.t; parouEm = Date.now(); }   // o relógio volta de onde estava, parado
-    entrarNaLuta(); const v = vidasAgora(); Arena.zerarVidas(P.v); Arena.vidas(v[0], v[1], P.v); Arena.lutador(0, P.j[0].a); Arena.lutador(1, P.j[1].a);
+    Arena.zerarVidas(P.v); entrarNaLuta(); const v = vidasAgora(); Arena.vidas(v[0], v[1], P.v); Arena.lutador(0, P.j[0].a); Arena.lutador(1, P.j[1].a);
     if (v.includes(0)) { soltarRelogio(); return terminar(), ligarFora(); } if (turno()) anunciarVez();
     else if (P.fase === 'joga' && !(P.d[0] && P.d[1])) { montarGrades(); pintarTeclas(); dizer(`Rodada ${P.r + 1}`); } else { P.placar.length > P.r && P.r++; comecarRodada(); }
     if (parouEm) pausar();

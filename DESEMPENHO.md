@@ -7,14 +7,14 @@ Chromium em um contêiner sem placa de vídeo, janela de 1366×768, página vind
 
 | Cena | Média por quadro | p99 | Quadros perdidos |
 |---|---|---|---|
-| Título | 0,64 ms | 1,3 ms | 0 de 360 |
-| Título, lento | 2,57 ms | 5,7 ms | 0 de 360 |
+| Título | 0,55 ms | 1,4 ms | 0 de 360 |
+| Título, lento | 2,34 ms | 5,0 ms | 0 de 360 |
 | Palpite, 8 letras | 0,64 ms | 1,7 ms | 0 de 500 |
 | Palpite, lento | 2,61 ms | 7,6 ms | 0 de 500 |
 | Caça-palavras | 0,58 ms | 1,8 ms | 0 de 500 |
 | Caça-palavras, lento | 2,36 ms | 7,2 ms | 0 de 500 |
-| Cruzadas | 0,58 ms | 1,4 ms | 0 de 500 |
-| Cruzadas, lento | 2,41 ms | 7,2 ms | 0 de 500 |
+| Cruzadas | 0,61 ms | 1,5 ms | 0 de 500 |
+| Cruzadas, lento | 2,31 ms | 6,7 ms | 0 de 500 |
 
 O limite para 60 quadros por segundo é 16,7 ms. Os tempos são do JavaScript do laço da arena; não incluem a composição da imagem pelo navegador. Quadro perdido é um intervalo acima de 25 ms.
 
@@ -34,7 +34,7 @@ O limite para 60 quadros por segundo é 16,7 ms. Os tempos são do JavaScript do
 A abertura varia de uma medição para outra: no modo lento, de 0,4 a 0,7 s.
 
 ## Tamanho
-561 KB em um único arquivo, 222 KB com gzip. As gravações dos oito teclados são 43 KB do arquivo e 26 KB com gzip. Nenhum pedido à rede durante os testes.
+568 KB em um único arquivo, 224 KB com gzip. As gravações dos oito teclados são 43 KB do arquivo e 26 KB com gzip. Nenhum pedido à rede durante os testes.
 
 ## Como o custo é contido
 - O corpo só é redesenhado quando algum pixel mudaria de lugar.

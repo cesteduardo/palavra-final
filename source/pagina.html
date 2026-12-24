@@ -16,7 +16,6 @@
   <header id="palco">
     <canvas id="arena" role="img" aria-label="Os dois personagens do duelo"></canvas>
     <span class="nome" id="nomeB"></span>
-    <div id="meio"><time id="relogio"></time></div>
     <span class="nome" id="nomeA"></span>
   </header>
 
@@ -59,7 +58,9 @@
     <div id="faixa">
       <button id="sair" title="Esc">Pausa</button>
       <p id="aviso" role="status"></p>
+      <time id="relogio"></time>
       <button id="abreEmojis" aria-label="Enviar emoji" aria-expanded="false" aria-controls="emojis"></button>
+      <div id="emojis" hidden></div>
     </div>
     <div id="mesa"></div>
     <section id="tabuleiro" hidden>
@@ -68,7 +69,6 @@
       <div id="caixa"><div id="casas" aria-hidden="true"></div></div>
       <ul id="lista" aria-label="Palavras para achar"></ul>
     </section>
-    <div id="emojis" hidden></div>
     <div id="base"><div id="teclado" role="group" aria-label="Teclado"></div><section id="painel" hidden></section></div>
   </main>
 
@@ -86,8 +86,7 @@
   <main id="numeros" hidden>
     <header><h2 id="quem"></h2><button id="voltar" class="forte">Voltar</button><p id="progresso"></p></header>
     <div id="blocos"></div>
-    <div id="ultimas"></div>
-    <div id="jogos"></div>
+    <div id="jogos"><div id="ultimas"></div></div>
     <p id="notaNum"></p>
   </main>
 

@@ -3,7 +3,7 @@
 Duelo de palavras com três jogos, feito para o computador. `index.html` é o jogo inteiro: abre sem internet e não busca nenhum arquivo.
 
 ## Menu
-- **Título:** a Campanha e três portas, uma por jogo. A última usada já vem escolhida. Setas ou mouse trocam; Enter abre.
+- **Título:** uma fileira com a Campanha e os três jogos. O último usado já vem escolhido. Setas ou mouse trocam; Enter abre.
 - **Preparar:** contra quem, dificuldade, letras e vidas. Enter começa.
 - Campeonato em andamento aparece no título, com um botão para continuar.
 
@@ -30,7 +30,7 @@ Todos têm 5, 8 ou 10 vidas. Quem fica sem vidas perde.
 - As palavras vão nas oito direções e se cruzam. O resto da grade tem iscas: começos e finais das próprias palavras.
 - Quem não acha nenhuma palavra perde 1 vida. Marcar errado não custa nada além do tempo.
 - Três acertos seguidos roubam 1 vida: o outro perde, e quem acertou ganha, até o limite.
-- Se os dois falham em seguida, o jogo mostra onde estavam as palavras e troca o tabuleiro.
+- O tabuleiro é o mesmo até todas as palavras serem achadas. No fim da partida, o jogo mostra onde estavam as que sobraram.
 
 **Cruzadas**
 - Um turno de cada vez, 20 segundos por palavra. Dá para digitar a palavra inteira ou só as letras que faltam.

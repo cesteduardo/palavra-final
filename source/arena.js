@@ -663,24 +663,25 @@ aaaaaaaaaaab
   const pedir = () => requestAnimationFrame(quadro);
   function acordar() { if (!rodando && visivel && g) { rodando = true; antes = performance.now(); requestAnimationFrame(quadro); } }
 
-  /* Pixel sempre inteiro. Em cada bloco, de cima para baixo: nome (24 px da página), vidas, personagem. */
+  /* Pixel sempre inteiro. Na partida, a coluna tem duas metades iguais, uma por jogador: nome, vidas e personagem. */
   function medirTela() {
     const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return;
-    const chaveTela = [cena, r.width, r.height, r.left, r.top, window.devicePixelRatio].join(); if (g && chaveTela === telaVista) return acordar(); telaVista = chaveTela;
+    const chaveTela = [cena, vidaMax > 5, r.width, r.height, r.left, r.top, window.devicePixelRatio].join(); if (g && chaveTela === telaVista) return acordar(); telaVista = chaveTela;
+    const linhaNome = r.width > 340 ? 50 : r.width > 217 ? 38 : 26, vd = cena === 'luta' ? vidaMax > 5 ? 18 : 10 : 0;
     const dpr = Math.min(3, window.devicePixelRatio || 1), so = cena === 'atelie', luta = cena === 'luta', titulo = cena === 'inicio';
-    const c = titulo ? Math.min(r.width / (r.width < 760 ? 120 : 213), r.height / 98) : so ? Math.min(r.width / 42, r.height / 50) : Math.min(r.width / 31, (r.height - (r.width > 340 ? 124 : r.width > 180 ? 116 : 104)) / 120);
+    const c = titulo ? Math.min(r.width / (r.width < 760 ? 120 : 213), r.height / 98) : so ? Math.min(r.width / 42, r.height / 50) : Math.min(r.width / (r.width > 217 ? 56 : 31), (r.height / 2 - linhaNome) / (vd + 45));
     esc = Math.max(1, Math.floor(c * dpr));
     const w = Math.ceil(r.width * dpr / esc), h = Math.ceil(r.height * dpr / esc);
     if (w !== W || h !== H || !g) { W = w; H = h; cv.width = W; cv.height = H; g = cv.getContext('2d', { alpha: false }); g.imageSmoothingEnabled = false; g.fillStyle = FUNDO; g.fillRect(0, 0, W, H); }
     folga = Math.min(1, Math.max(.15, (W - 30) / 20));
-    dprAtual = dpr; caixaX = r.left; caixaY = r.top; const px = esc / dpr, nome = luta ? Math.ceil((r.width > 340 ? 36 : r.width > 180 ? 32 : 26) / px) : 0, a = L[0], b = L[1], vd = luta ? 18 : 0;
+    dprAtual = dpr; caixaX = r.left; caixaY = r.top; const px = esc / dpr, nome = luta ? Math.ceil(linhaNome / px) : 0, meio = H + 1 >> 1, a = L[0], b = L[1];
     a.x = b.x = W >> 1;
     if (so) a.pe = Math.min(H - 3, 46 + (H - 50) * .2 | 0);
-    else if (luta) { b.topoVidas = nome; b.pe = nome + vd + 40; a.pe = H - 3; a.topoVidas = a.pe - 40 - vd; }
+    else if (luta) { b.topoVidas = nome; b.pe = meio - 4; a.pe = H - 4; a.topoVidas = meio + nome; }
     else { const pe = Math.max(150, Math.min(320, r.height * .28));   // o mesmo --chao do estilo.css
       a.pe = b.pe = H - Math.round(pe / px) - 7; a.x = Math.round(Math.max(28, W * .15)); b.x = W - a.x; montarTitulo(); }
     placaB = nome + vd; placaA = a.topoVidas + vd; divisa = b.pe + 4; if (luta || so) montarCampos();
-    const e = cv.parentElement.style; e.setProperty('--fim-b', b.pe * px + 4 + 'px'); e.setProperty('--ini-a', (a.topoVidas - nome) * px + 'px');
+    cv.parentElement.style.setProperty('--meio', meio * px + 'px');
     acordar();
   }
   function posturas() {

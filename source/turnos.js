@@ -14,14 +14,16 @@ function montarTabuleiro() {
   const caca = P.jogo === 'caca', q = $('casas'); tab = fabrica.fazer(P.tab); cheias = new Set(); foco = -1;
   q.style.setProperty('--c', tab.larg); q.style.setProperty('--l', tab.alt); q.className = P.jogo;
   casas = tab.g.map((L, c) => { const b = el(L ? 'b' : 'i', { textContent:caca ? L : '' }); return b; }); q.replaceChildren(...casas); Efeitos.revelar(q);
-  $('lista').replaceChildren(...(caca ? tab.pal.map(p => el('li', { textContent:p.w })) : [])); $('pista').textContent = '';
+  $('lista').replaceChildren(...tab.pal.map(p => { if (caca) return el('li', { textContent:p.w }); const i = el('li', { className:'falta', 'aria-label':`${p.L.length} letras` }); i.style.setProperty('--n', p.L.length); return i; })); $('pista').textContent = ''; contarLista();
   for (const f of P.feitas) pintarFeita(f);
 }
 /* Palavra resolvida: ganha a cor de quem achou. Nas cruzadas, a que ninguém completou aparece apagada. */
 function pintarFeita(f, nova) {
   const p = tab.pal[f.i], cs = f.cs || p.cs; cs.forEach((c, j) => { const b = casas[c]; if (P.jogo === 'cruz') { b.textContent = p.L[j]; cheias.add(c); } b.style.setProperty('--i', j); b.className = (f.ok ? 'q' + f.q : 'perdida') + (nova ? ' achada' : ''); });
-  const li = $('lista').children[f.i]; if (li) li.className = 'q' + f.q;
+  const li = $('lista').children[f.i]; if (li) { li.textContent = p.w; li.className = f.ok ? 'q' + f.q : 'perdida'; } contarLista();
 }
+/* O alto da lista diz quantas palavras já saíram deste tabuleiro. */
+const contarLista = () => { $('lista').dataset.n = `Palavras: ${P.feitas.length} de ${tab.pal.length}`; };
 
 /* Três marcas ao lado do nome: os acertos seguidos de cada um. A terceira rouba uma vida. */
 function pintarSequencia(roubou = -1) {
@@ -32,16 +34,16 @@ function pintarSequencia(roubou = -1) {
 /* Dica das cruzadas: seta no sentido da palavra, quantas letras e a pista em letra grande. Fica clara na vez de quem joga aqui. */
 function mostrarDica(p) {
   const s = novaTela(9, 9), g = s.getContext('2d'); if (p.h) { g.translate(0, 9); g.rotate(-Math.PI / 2); }
-  for (const [x, y, w, h] of [[3, 0, 3, 5], [0, 4, 9, 2], [1, 6, 7, 1], [2, 7, 5, 1], [3, 8, 3, 1]]) ret(g, minhaVez() ? '#a12b22' : '#ffe27a', x, y, w, h);
+  for (const [x, y, w, h] of [[3, 0, 3, 5], [0, 4, 9, 2], [1, 6, 7, 1], [2, 7, 5, 1], [3, 8, 3, 1]]) ret(g, minhaVez() ? '#ffe27a' : '#1a1424', x, y, w, h);
   const q = $('pista'); q.classList.toggle('minha', minhaVez()); q.replaceChildren(el('span', {}, s, `${p.L.length} letras`), el('strong', { textContent:maiuscula(p.d) })); q.style.animation = 'none'; void q.offsetWidth; q.style.animation = '';
 }
 
 /* Mostra de quem é a vez, dá um respiro e só então solta o relógio. */
 function anunciarVez() {
-  let novo = !tab; if (novo) montarTabuleiro(); if (P.feitas.length >= tab.pal.length || P.falhas > 1) { P.tab++; P.feitas = []; P.falhas = 0; novo = true; montarTabuleiro(); }
+  let novo = !tab; if (novo) montarTabuleiro(); if (P.feitas.length >= tab.pal.length) { P.tab++; P.feitas = []; novo = true; montarTabuleiro(); }   // o tabuleiro só muda quando todas as palavras já saíram
   P.fase = 'conta'; P.r = P.placar.length; P.vezDe = quemJoga(P.comeca, P.r); digitadas = []; recomeca = false; ancora = -1; tracar([]);
   $('nomeA').classList.toggle('vez', P.vezDe === 0); $('nomeB').classList.toggle('vez', P.vezDe === 1); Arena.vez(P.vezDe); Som.vez(minhaVez()); $('tempo').className = 'q' + P.vezDe; $('relogio').textContent = ''; dizer(textoVez()); pintarSequencia();
-  if (P.jogo === 'cruz') { const p = daVez(); mostrarDica(p); $('vivo').textContent = `${textoVez()}. ${p.L.length} letras: ${p.d}`; pintarVez(); }
+  if (P.jogo === 'cruz') { const p = daVez(); mostrarDica(p); $('lista').children[P.feitas.length]?.classList.add('agora'); $('vivo').textContent = `${textoVez()}. ${p.L.length} letras: ${p.d}`; pintarVez(); }
   if (P.guia === 2 && minhaVez()) { P.guia = 0; dizer(`Sua vez. Agora valem ${JOGOS[P.jogo].seg} segundos`); }
   depois(!novo ? 700 : P.guia ? 900 : P.jogo === 'caca' ? 3000 : 2000, comecarTurno);
 }
@@ -67,14 +69,14 @@ function fecharTurno(f) {
   $('tempo').classList.add('parou'); $('casas').classList.remove('livre'); tracar([]); casas.forEach(b => b.classList.remove('vez', 'cursor', 'ancora', 'oculta', 'ponta'));
   if (cruz) P.feitas.push({ i:P.feitas.length, q, ok:f ? 1 : 0 }); else if (f) P.feitas.push({ i:f.i, q, ok:1, cs:f.cs });
   if (cruz || f) pintarFeita(P.feitas.at(-1), true); if (f) { const cs = (f.cs || p.cs).map(c => casas[c]); Efeitos.faiscas(cs, .055, .05, q ? 6 : 4); }
-  /* Caça-palavras: se os dois falham em seguida, mostra onde estavam as que sobraram e troca o tabuleiro. */
-  P.falhas = f || cruz ? 0 : P.falhas + 1; const troca = P.falhas > 1; if (troca) tab.pal.forEach((p, i) => { if (!P.feitas.some(f => f.i === i)) for (const c of p.cs) if (!/q\d/.test(casas[c].className)) casas[c].className = 'perdida'; });
+  /* No fim da partida, o caça-palavras mostra onde estavam as que sobraram. */
+  if (!cruz && v.includes(0)) tab.pal.forEach((p, i) => { if (!P.feitas.some(f => f.i === i)) for (const c of p.cs) if (!/q\d/.test(casas[c].className)) casas[c].className = 'perdida'; });
   const roubou = f && v[1 - q] < antes[1 - q]; pintarSequencia(roubou ? q : -1);
   if (roubou) { dizer('Três seguidas: roubou 1 vida'); Som.acerto(); Efeitos.voar((f.cs || p.cs).map(c => casas[c]), p.L, Arena.centro(q)); Arena.golpe(q, p.L, () => { mostrarVidas(antes, v); reagir(1 - q, 'apanhei'); }); }
   else if (f) { dizer(maiuscula(p.w)); Som.acerto(); reagir(q, 'acertei'); }
   else { dizer(cruz ? `Era ${p.w}` : 'Acabou o tempo'); Som.tempo(); Arena.golpe(1 - q, p ? p.L : 'tempo', () => { mostrarVidas(antes, v); reagir(q, 'apanhei'); }); }
   $('vivo').textContent = f ? `${nome(q)} achou ${p.w}${roubou ? ` e roubou 1 vida de ${nome(1 - q)}` : ''}` : `${cruz ? `A palavra era ${p.w}. ` : ''}${nome(q)} perde 1 vida`;
-  depois(troca ? 2800 : f && !roubou ? 1000 : 2000, () => v.includes(0) ? terminar() : anunciarVez());
+  depois(f && !roubou ? 1000 : 2000, () => v.includes(0) ? terminar() : anunciarVez());
 }
 function tiqueTurno(t) {
   if (P.guia === 1 && minhaVez()) P.prazo[0] = P.prazo[1] = t + JOGOS[P.jogo].seg * 1000;

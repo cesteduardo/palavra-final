@@ -11,7 +11,7 @@ O que já foi feito está marcado com **feito**. O resto está em ordem de prior
 | Recarregar a página perdia a partida | alta | **feito**: ela volta em pausa, com o mesmo tempo |
 | Enter depois de clicar numa opção não começava a partida | alta | **feito** |
 | Nas Cruzadas, Enter apagava o que foi digitado | alta | **feito**: agora avisa "Faltam letras" |
-| Os emojis cobriam a pista das Cruzadas | média | **feito**: abrem na borda direita |
+| Os emojis cobriam a pista das Cruzadas | média | **feito**: abrem na barra do alto |
 | As regras abriam roladas até o fim e misturavam os três jogos | média | **feito**: abas, já no jogo escolhido |
 | O menu pulava ao trocar de adversário | média | **feito**: a ficha tem altura fixa |
 | Recomeçar o campeonato e Sortear não tinham volta | média | **feito**: um pergunta antes, o outro tem Desfazer |
@@ -24,7 +24,9 @@ O que já foi feito está marcado com **feito**. O resto está em ordem de prior
 
 ## 2. Menus
 
-**Tela de título (feito).** Os dois personagens nos pedestais, o logotipo e três portas. O último jogo já vem escolhido. Ao apontar uma porta, a figura dela joga.
+**Tela de título (feito).** Os dois personagens nos pedestais, o logotipo e uma fileira com a Campanha e os três jogos. O último jogo já vem escolhido. Ao apontar um cartão, a figura dele joga.
+
+**Partida (feito).** Personagens à esquerda e dois painéis: o tabuleiro de quem joga, com a altura toda, e ao lado o que ajuda a jogar (grade do oponente e teclado, lista de palavras ou pista).
 
 **Preparar (feito).** Uma ficha no meio dos dois: contra quem, dificuldade, letras e vidas. O adversário troca no pedestal conforme a escolha. Enter duas vezes começa a partida com as últimas opções.
 

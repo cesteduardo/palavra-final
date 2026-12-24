@@ -107,7 +107,7 @@ const trocarSom = b => { perfil.som = (perfil.som + 1) % 3; Som.nivel = perfil.s
 const descrever = c => `${JOGOS[c.jogo].n}${c.jogo === 'palpite' ? ` de ${c.n} letras` : ''}, ${c.v} vidas`;
 
 /* O que se faz em cada jogo, no próprio cartão. */
-const RESUMOS = { palpite:'Adivinhe a palavra', caca:`Ache em ${JOGOS.caca.seg} segundos`, cruz:`Complete em ${JOGOS.cruz.seg} segundos` };
+const RESUMOS = { palpite:'5, 6 ou 8 letras', caca:`${JOGOS.caca.seg} segundos`, cruz:`${JOGOS.cruz.seg} segundos` };
 /* A figura de cada jogo na tela de título. Ela joga sozinha quando a porta é apontada: passo a passo até o fim. */
 const casaArte = (g, x, y, n, [cor, luz, bas], letra, tinta) => { ret(g, cor, x, y, n, n); ret(g, luz, x, y, n, 1); ret(g, bas, x, y + n - 1, n, 1); if (letra) Arena.glifo(g, letra, x + (n - 5 >> 1), y + (n - 7 >> 1), tinta); };
 const TOM = { verde:['#3fa34d', '#74cd7c', '#2b7440'], ouro:['#f2b632', '#ffe08a', '#c4861d'], nada:['#3454b4', '#4d70d8', '#263f8e'], vazia:['#1a2c72', '#22388a', '#142360'], creme:['#f6ecd2', '#fffdf4', '#cdbb98'], fosca:['#7f8bbd', '#97a3d4', '#66719f'] };
@@ -116,7 +116,7 @@ const ARTES = {
   caca:[6, (g, q) => ['areti', 'bcose', 'luhan', 'pemod', 'gaviu'].forEach((w, j) => [...w].forEach((l, i) => { const x = 1 + i * 8, y = 1 + j * 8; if (i === j && q > i) { ret(g, q > 5 ? '#3fa34d' : '#f2b632', x, y, 8, 8); if (i && q <= 5) ret(g, '#f2b632', x - 1, y - 1, 2, 2); } Arena.glifo(g, l, x + 2, y + 1, i === j && q > i ? q > 5 ? '#fff' : CONTORNO : '#8fa8f0'); }))],
   cruz:[10, (g, q) => [['c', 0, 1, 1], ['r', 1, 1, 2], ['u', 2, 1, 3], ['z', 3, 1, 4], ['a', 3, 0, 5], ['u', 3, 2, 6], ['l', 3, 3, 7], ['e', 0, 0, 8], ['o', 0, 2, 9]].forEach(([l, x, y, n]) => casaArte(g, 1 + x * 10, 1 + y * 10, 9, q >= n ? TOM.creme : TOM.fosca, q >= n && l, CONTORNO))],
 };
-ARTES.campanha = [6, (g, q) => { ret(g, '#c8437c', 0, 0, 42, 42); const cod = BOTS[daVezNaCampanha()].a; g.drawImage(sprite(cod), -4, (q & 1 ? 1 : 2) - topoDe(cod)); }];
+ARTES.campanha = [6, (g, q) => { ret(g, '#c8437c', 0, 0, 42, 42); const cod = BOTS[daVezNaCampanha()].a; const s = sprite(cod); g.imageSmoothingEnabled = false; g.drawImage(s, (s.width >> 1) - 10, Math.max(0, topoDe(cod) - 1), 21, 21, 0, q & 1 ? 0 : 2, 42, 42); }];
 function arte(c, k, q = 99) { const g = c.getContext('2d'); ret(g, '#0e1a4c', 0, 0, 42, 42); ARTES[k][1](g, q); }
 let apontada = '', passoArte = 0; const pararArte = () => { clearInterval(passoArte); passoArte = 0; }; const portas = () => $(tela === 'campanha' ? 'duelos' : 'portas');
 function porta(k, i, resumo, abrir) {
@@ -141,7 +141,7 @@ const LINHAS = [
 ];
 function desenharInicio() {
   const d = $('portas'), vez = daVezNaCampanha(), n = feitos();
-  if (!d.children.length) { const c = porta('campanha', 0, '', abrirCampanha); c.classList.add('larga'); c.firstChild.width = 24; c.firstChild.height = 22; c.append(el('span', { className:'passos' }, ...BOTS.map(() => el('i')))); d.append(c, ...EM_ORDEM.map((k, i) => porta(k, i + 1, RESUMOS[k], () => preparar(k)))); }
+  if (!d.children.length) { const c = porta('campanha', 0, '', abrirCampanha); c.classList.add('larga'); c.querySelector('span').append(el('span', { className:'passos' }, ...BOTS.map(() => el('i')))); d.append(c, ...EM_ORDEM.map((k, i) => porta(k, i + 1, RESUMOS[k], () => preparar(k)))); }
   d.querySelector('.larga small').textContent = n === BOTS.length * 3 ? 'Completa' : n ? `${BOTS[vez].n}: ${vencidos(vez)} de 3 vitórias` : 'Vença os sete adversários'; [...d.querySelectorAll('.passos i')].forEach((e, i) => { e.className = perfil.camp[i] === '7' ? 'cheia' : i === vez ? 'vez' : ''; });
   apontar(perfil.porta, true); mostrarSom(); $('meuNome').textContent = perfil.n; desenharNivel();
   const c = perfil.copa; $('continua').hidden = !c; if (c) $('continua').textContent = `Continuar campeonato: ${FASES[c.f].toLowerCase()}`; if (lutaPronta) adiantarMontagem();
@@ -193,7 +193,7 @@ function desenharQuem() {
 const escolherEm = (f, i) => { marcar(f, i); f.querySelectorAll('.op').forEach((b, k) => { b.tabIndex = k === i ? 0 : -1; }); };
 /* Setas no menu: para cima e para baixo trocam de linha; para os lados, trocam a opção. */
 function andarNoMenu(tecla) {
-  const linhas = [...$(tela).querySelectorAll('#continua,nav,.larga,.porta:not(.larga):last-child,header,fieldset,.andar,#jogar')].map(l => l.matches('.porta:not(.larga)') ? [...l.parentNode.querySelectorAll('.porta:not(.larga)')] : l.matches('button') ? [l] : [...l.querySelectorAll('button')].filter(b => !b.matches(':disabled'))).filter(l => l.length && l[0].offsetParent);
+  const linhas = [...$(tela).querySelectorAll('#continua,nav,.porta:last-child,header,fieldset,.andar,#jogar')].map(l => l.matches('.porta') ? [...l.parentNode.children] : l.matches('button') ? [l] : [...l.querySelectorAll('button')].filter(b => !b.matches(':disabled'))).filter(l => l.length && l[0].offsetParent);
   const foco = document.activeElement, y = linhas.findIndex(l => l.includes(foco)), escolhida = l => l.find(b => b.matches('[aria-pressed=true],.esta')) || l.find(b => b.dataset.jogo === perfil.jogo) || l[0];
   if (y < 0) return escolhida(linhas.at(-1)).focus();
   const passo = /Right|Down/.test(tecla) ? 1 : -1; if (/Up|Down/.test(tecla)) return escolhida(linhas[(y + passo + linhas.length) % linhas.length]).focus();
@@ -314,14 +314,14 @@ function montarCasas(n) {
 
 function comecar(cfg) {
   parouEm = perdido = 0; naFila = [];
-  P = { jogo:'palpite', n:5, comeca:cfg.sem & 1, tab:0, feitas:[], falhas:0, meus:[], r:0, placar:[], g:[[[]], [[]]], d:[false, false], prazo:[0, 0], fase:'conta', ...cfg };
-  entrarNaLuta(); Arena.zerarVidas(P.v); Arena.lutador(0, P.j[0].a, true); Arena.lutador(1, P.j[1].a, true); for (const i of [0, 1]) Som.teclado(tecladoDe(i));
+  P = { jogo:'palpite', n:5, comeca:cfg.sem & 1, tab:0, feitas:[], meus:[], r:0, placar:[], g:[[[]], [[]]], d:[false, false], prazo:[0, 0], fase:'conta', ...cfg };
+  Arena.zerarVidas(P.v); entrarNaLuta(); Arena.lutador(0, P.j[0].a, true); Arena.lutador(1, P.j[1].a, true); for (const i of [0, 1]) Som.teclado(tecladoDe(i));
   dizer('Prepare-se'); depois(1100, turno() ? anunciarVez : comecarRodada);
 }
 function entrarNaLuta() {
   const T = !turno(), caca = P.jogo === 'caca'; montarLuta(); if (T) { abrirPalavras(P.n, PALAVRAS); montarCasas(P.n); } tab = null; digitadas = [];
   $('sair').style.visibility = ''; $('mesa').hidden = !T; $('tabuleiro').hidden = T; $('teclado').hidden = caca; $('tabuleiro').className = P.jogo; $('casas').replaceChildren(); $('lista').replaceChildren(); $('pista').textContent = ''; $('tempo').className = ''; teclas.enter.textContent = T ? 'Enviar' : 'Limpar'; $('nomeA').classList.remove('vez'); $('nomeB').classList.remove('vez');
-  $('nomeA').textContent = nome(0); $('nomeB').textContent = nome(1); $('painel').hidden = true; $('emojis').hidden = true; $('mesa').classList.toggle('igual', local()); grades.forEach((q, i) => { q.nome.textContent = nome(i); });
+  $('nomeA').textContent = nome(0); $('nomeB').textContent = nome(1); $('painel').hidden = true; $('emojis').hidden = true; $('mesa').classList.toggle('igual', local()); grades.forEach((q, i) => { q.nome.textContent = nome(i); q.caixa.classList.toggle('maior', !i); });
   $('relogio').textContent = ''; clearInterval(relogioId); relogioId = setInterval(tique, 200); for (const q of grades) { q.caixa.classList.remove('espera'); q.linhas.forEach(l => { l.f.hidden = false; l.f.className = 'fila'; l.cs.forEach(limparCel); }); } pintarTeclas(); irPara('luta');   // a tela só aparece pronta, para o navegador medir uma vez só
 }
 const limparCel = b => { b.textContent = ''; b.className = ''; };
@@ -341,9 +341,11 @@ function montarGrades() {
   grades.forEach((q, lado) => { const g = chutes(lado); q.dentro.style.setProperty('--n', n); q.dentro.className = 'chega'; setTimeout(() => { q.dentro.className = ''; }, 700); q.linhas.forEach((l, i) => { l.f.hidden = i >= n; l.f.className = 'fila'; l.f.removeAttribute('aria-label'); l.cs.forEach(limparCel); if (i < g.length) pintarFila(lado, i); }); });
   marcarVez();
 }
-/* Acende a linha em que se digita e, em “Dois aqui”, apaga a grade de quem espera. */
+/* Acende a linha em que se digita. Em “Dois aqui”, a grade grande é a de quem joga; a troca espera as letras virarem. */
+let trocaId = 0;
+function trocarGrades(a, ja) { clearTimeout(trocaId); const m = P, vai = () => { if (P !== m || grades[a].caixa.classList.contains('maior')) return; grades.forEach((q, i) => { q.caixa.classList.toggle('maior', i === a); mexer(q.caixa, i === a ? ['scale(.7)', 'scale(1.02)', 'none'] : ['scale(1.2)', 'scale(.98)', 'none'], 220); }); }; ja ? vai() : trocaId = setTimeout(vai, 950); }
 function marcarVez() {
-  const a = ativo(), i = chutes(a).length; Arena.vez(local() ? a : -1);
+  const a = ativo(), i = chutes(a).length; Arena.vez(local() ? a : -1); if (local()) trocarGrades(a, !chutes(0).length && !chutes(1).length);
   grades.forEach((q, lado) => { q.caixa.classList.toggle('espera', local() && lado !== a); q.linhas.forEach((l, k) => l.f.classList.toggle('vez', lado === a && k === i && !P.d[a])); if (lado !== a) { const l = q.linhas[chutes(lado).length]; if (l) l.cs.forEach(limparCel); } });
   pintarDigitado();
 }
@@ -606,7 +608,7 @@ const REGRAS = () => {
   const li = (c, l, t) => el('li', {}, el('b', { className:c, textContent:l }), el('span', { textContent:t })), ps = (...t) => t.map(x => el('p', { textContent:x })), roubo = `Com ${SEQUENCIA} acertos seguidos, você rouba 1 vida do oponente.`;
   return {
     palpite:['Palpite', () => [...ps('Descubra a palavra antes do oponente. Cada um tem a sua grade.'), el('ul', {}, li('c2', 'A', 'Letra no lugar certo.'), li('c1', 'B', 'Existe, em outro lugar.'), li('c0', 'C', 'Não existe na palavra.')), ...ps('Só um acertou: o outro perde 1 vida. Ninguém acertou: os dois perdem 1.', 'Os dois acertaram: quem usou menos tentativas ganha 1 vida. Se já estiver com todas, o outro perde 1.', `A rodada dura até 2 minutos. Depois do primeiro acerto, o outro tem ${PRESSAO} segundos. As tentativas começam em 6 e diminuem até 3.`)]],
-    caca:['Caça-palavras', () => ps(`Um de cada vez. Você tem ${JOGOS.caca.seg} segundos para achar uma palavra da lista. Se não achar, perde 1 vida.`, 'Arraste sobre a palavra ou clique na primeira e na última letra. As setas e o Enter também marcam.', 'As palavras vão em todas as direções, até de trás para a frente. Se os dois falharem em seguida, o tabuleiro muda.', roubo)],
+    caca:['Caça-palavras', () => ps(`Um de cada vez. Você tem ${JOGOS.caca.seg} segundos para achar uma palavra da lista. Se não achar, perde 1 vida.`, 'Arraste sobre a palavra ou clique na primeira e na última letra. As setas e o Enter também marcam.', 'As palavras vão em todas as direções, até de trás para a frente. O tabuleiro é o mesmo até todas serem achadas.', roubo)],
     cruz:['Cruzadas', () => ps(`Um de cada vez. Você tem ${JOGOS.cruz.seg} segundos para completar a palavra da pista. Se não completar, perde 1 vida.`, 'Pode digitar a palavra inteira ou só as letras que faltam. Ela vale assim que fica completa.', roubo)],
     geral:['Níveis', () => ps('Vitórias contra a máquina, no campeonato e online sobem o seu nível. Cada nível, até o 15, libera um mascote, roupas e, em alguns, um som de teclado.', 'Campeonato: quartas, semifinal e final contra a máquina, cada vez mais difícil. Perdeu, saiu. Os títulos liberam peças próprias.')],
     teclas:['Teclado', () => [el('dl', {}, ...[['Setas', 'andam pelo menu'], ['Enter', 'começa a partida, envia e continua'], ['Esc', 'pausa'], ['1 a 9', 'enviam emojis']].map(([k, t]) => el('div', {}, el('dt', { textContent:k }), el('dd', { textContent:t }))))]],
@@ -716,7 +718,7 @@ function iniciar(salvo) {
   const s = salvo?.P;
   if (s && s.jogo && s.modo !== 'online' && s.fase !== 'fim') {
     P = s; if (salvo.t) { perdido = Date.now() - salvo.t; parouEm = Date.now(); }   // o relógio volta de onde estava, parado
-    entrarNaLuta(); const v = vidasAgora(); Arena.zerarVidas(P.v); Arena.vidas(v[0], v[1], P.v); Arena.lutador(0, P.j[0].a); Arena.lutador(1, P.j[1].a);
+    Arena.zerarVidas(P.v); entrarNaLuta(); const v = vidasAgora(); Arena.vidas(v[0], v[1], P.v); Arena.lutador(0, P.j[0].a); Arena.lutador(1, P.j[1].a);
     if (v.includes(0)) { soltarRelogio(); return terminar(), ligarFora(); } if (turno()) anunciarVez();
     else if (P.fase === 'joga' && !(P.d[0] && P.d[1])) { montarGrades(); pintarTeclas(); dizer(`Rodada ${P.r + 1}`); } else { P.placar.length > P.r && P.r++; comecarRodada(); }
     if (parouEm) pausar();

@@ -23,7 +23,7 @@ function desenharNumeros() {
   $('quem').textContent = perfil.n; $('progresso').replaceChildren(...marcasDeNivel(), el('span', { textContent:`${faltam(vitoriasPara(n + 1) - perfil.v)} para o nível ${n + 1}` }));
   $('blocos').replaceChildren(bloco('Partidas', e.p), bloco('Vitórias', e.v), bloco('Aproveitamento', e.p ? parteDe(e.v, e.p) : null, '', '%'), bloco('Sequência', e.s, `melhor: ${FMT.format(e.m)}`), bloco('Títulos', perfil.tt), bloco('Peças', tem, `de ${ha}`));
   $('ultimas').hidden = !u.length; $('ultimas').replaceChildren(el('span', { textContent:'Últimas partidas' }), el('div', { role:'img', 'aria-label':`${plural(v, 'vitória', 'vitórias')} e ${plural(u.length - v, 'derrota', 'derrotas')} nas últimas ${u.length}` }, ...u.map((x, i) => { const b = el('b', { className:x ? 'v' : 'd', textContent:x ? 'V' : 'D' }); b.style.setProperty('--i', i); return b; })));
-  $('jogos').className = e.j.palpite.a ? '' : 'curto'; $('jogos').replaceChildren(...Object.keys(JOGOS).map(cartaoJogo));
+  const fim = $('ultimas'); $('jogos').replaceChildren(...Object.keys(JOGOS).map(cartaoJogo), fim);
   const dia = e.desde ? new Date(e.desde).toLocaleDateString('pt-BR') : '';
   $('notaNum').textContent = (!e.p ? 'Termine uma partida para começar a contar. ' : '') + (antes > 0 ? dia ? `Contagem desde ${dia}. ${antes > 1 ? `As ${FMT.format(antes)} vitórias anteriores valem` : 'A vitória anterior vale'} para o nível. ` : `${antes > 1 ? `As ${FMT.format(antes)} vitórias que você já tinha valem` : 'A vitória que você já tinha vale'} para o nível. ` : '') + 'Partidas abandonadas e partidas em Dois aqui não entram na conta.';
 }
