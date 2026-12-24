@@ -62,6 +62,10 @@ A tela Personagem tem quatro abas: Corpo, Roupa, Mascote e Jeito.
 - **Movimento:** cada articulação persegue a pose com uma mola. Quadril, tronco, cabeça, mãos, cabelo e capa chegam em tempos diferentes. O corpo passa pouco do ponto, para a pose ser lida; cabelo, capa e o que vai nas costas balançam mais. Um pixel só muda quando a mola passa dele com folga, para a junta não piscar entre dois.
 - **Parado:** um fôlego a cada dois ou três segundos, de um pixel. Um gesto de espera a cada três a sete segundos. A cabeça quase não tomba, porque tombar entorta o cabelo.
 - **Achatar e esticar:** no pulo e no pouso, o quadril e o tronco mudam de altura. O desenho nunca é ampliado, então os pixels ficam todos do mesmo tamanho. O corpo deixa rastro só no golpe, no voo de quem apanha e na queda da entrada.
+- **Malabarismo:** três letras nas cores do Palpite passam de uma mão para a outra em cascata; a mão sobe a cada arremesso e os olhos acompanham. As letras aparecem e somem numa nuvenzinha, como o livro de quem lê.
+- **Por um fio:** o medo, a dança de quem está quase ganhando e a bufada vêm em ondas, com pausas para respirar, em vez de repetir sem parar.
+- **Mascote:** respira, pisca, abana o rabo e dá pulinhos sem hora marcada; antes do pulo ele se encolhe. A corrida em volta do dono vem a cada dez a vinte segundos.
+- **Olhar:** quem muda o olhar de lugar costuma piscar no caminho.
 - **Na personalização:** ao escolher pele, olhos, boca ou rosto, o personagem dá um pulinho e fica de frente, parado. Roupa, cabelo e calçado têm um gesto que mostra a peça, e clicar várias cores em seguida não reinicia o gesto.
 - **Golpes:** letras, tinta, estrela, raio e coração são lançados. Bigorna, torta, peixada e livrada vão na mão: o personagem salta até o oponente, bate e volta rolando.
 - **Tipo físico:** comum, baixo, alto, magro, forte ou redondo. O peso muda a velocidade dos gestos.

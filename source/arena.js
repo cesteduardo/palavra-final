@@ -65,7 +65,8 @@ const Arena = (() => {
 
   // ---------- lutadores: números fixos, reaproveitados para sempre
   const novo = lado => ({ lado, cod: '0', on: false, acao: 0, t: 0, dur: 0, x: 0, dx: 0, dy: 0, solo: 0, sx: 1, sy: 1, q: 0, quarto: 0, esp: false, tonto: 0, pisca: 2 + lado, bafo: 0, postura: '', prox: 0, balao: 0, emoji: 0, jeito: TEMPERAMENTOS[0], nj: 0, festa: 0, golpe: 0, voz: 0, bicho: 0, solto: false, meio: false, fase: lado * 1.7, pe: 0, topoVidas: 0, digita: 0, mao: 0, gesto: null, gestoT: 0, fimGesto: 0, espera: 1.5 + lado * 1.4, agenda: 0, agendada: 0, mancha: 0, tipoMancha: 0, temMascote: false,
-    pressa: 1, pressaG: 1, objetoG: 0, quaseBateu: false, posou: false, ex: new Float32Array(CANAIS), item: -1, objeto: 0, peso: 0, trocaPeso: 2, entrada: 0, junto: false, ox: 0, oy: 0, ot: 1, passada: 0, falou: 0, bx: 0, corre: 0, corridaT: 6 + lado * 4 });
+    pressa: 1, pressaG: 1, objetoG: 0, quaseBateu: false, posou: false, ex: new Float32Array(CANAIS), item: -1, objeto: 0, peso: 0, trocaPeso: 2, entrada: 0, junto: false, ox: 0, oy: 0, ot: 1, passada: 0, falou: 0, bx: 0, corre: 0, corridaT: 6 + lado * 4,
+    malas: 'pal', emSurto: false, surtoT: 1 + lado, surto0: 1, bufou: false, ultPisca: 0, mEv: 0, mT: 0, mT0: 1, mProx: 1.2 + lado * 1.7 });
   const L = [novo(0), novo(1)];
   const PARADO = 0, PALPITE = 1, ATACA = 2, APANHA = 3, FESTA = 4, DERROTA = 5, CURA = 6, NAO = 7, ENTRA = 8, CHOCA = 9;
   const REAGE = { ri: 10, pisa: 11, treme: 12, chora: 13, provoca: 14, flutua: 15, desmaia: 16, suspira: 17, gira: 18 };
@@ -82,17 +83,18 @@ const Arena = (() => {
     palpite: [.12, Q.agacha, .4, Q.salta, .5, Q.aterra, .62, Q.volta], choca: [.06, Q.choqueA, .12, Q.choqueB], depois: [.75, Q.senta, .95, Q.sentaB, 1.15, Q.senta, 1.3, Q.sentaB, 1.6, Q.levanta],
     cura: [.12, Q.agacha, .42, Q.noAr, .54, Q.viva2, .86, Q.noAr, 1.05, Q.viva2], nao: alterna(Q.naoE, Q.naoD, .085), corre: [.07, Q.correA, .14, Q.correB, .21, Q.correC, .28, Q.correD],
     ri: alterna(Q.riA, Q.riB, .1), pisa: [.2, Q.pisaA, .36, Q.pisaB], treme: alterna(Q.tremeA, Q.tremeB, .06), chora: alterna(Q.choraA, Q.choraB, .16), provoca: alterna(Q.provocaA, Q.provocaB, .17), medita: alterna(Q.medita, Q.meditaB, .7), suspira: [.45, Q.suspiraA, 1.3, Q.suspiraB],
-    bufa: alterna(Q.bufaA, Q.bufaB, .28), prende: [.7, Q.prendeB, .95, Q.prendeA], murcha: alterna(Q.murcha, Q.suspiraB, .8), guarda: alterna(Q.guardaA, Q.guardaB, .18),
+    bufa: alterna(Q.bufaA, Q.bufaB, .28), bufaLenta: alterna(Q.bufaA, Q.bufaB, .46), prende: [.7, Q.prendeB, .95, Q.prendeA], murcha: alterna(Q.murcha, Q.suspiraB, .8), guarda: alterna(Q.guardaA, Q.guardaB, .18),
     danca: [.17, Q.dancaE, .34, Q.dancaD, .51, Q.dancaE, .68, Q.dancaD, .8, Q.palmaA, .92, Q.palmaB, 1.04, Q.palmaA, 1.16, Q.palmaB, 1.36, Q.forca1, 1.56, Q.dancaM],
     lua: alterna(Q.luaA, Q.luaB, .15), forca: alterna(Q.forca1, Q.forca2, .34), caido: [.9, Q.caido, 1.05, Q.caidoB, 1.2, Q.caido, 1.35, Q.caidoB, 3, Q.caido],
     pezinho: alterna(Q.pezinho, Q.parado0, .15), coca: alterna(Q.cocaA, Q.cocaB, .1), cima: [.8, Q.olhaC], baixo: [.8, Q.olhaB], atras: [.9, Q.olhaT], boceja: [.4, Q.alongaE, 1.3, Q.boceja], drama: [.9, Q.drama],
     joga: alterna(Q.teclaA, Q.teclaB, .16), soco: [.11, Q.jabA, .22, Q.guardaA, .33, Q.jabB, .46, Q.guardaB], poli: alterna(Q.poliA, Q.poliB, .2), le: [2, Q.le, 2.2, Q.olhaB, 2.4, Q.le], roi: [.5, Q.roi, .56, Q.tremeA], alonga: alterna(Q.alongaE, Q.alongaD, .55), chama: alterna(Q.chamaA, Q.chamaB, .16), palma: alterna(Q.palmaA, Q.palmaB, .11), pensa: [1.6, Q.pensa], aponta: [1, Q.aponta],
     posa: [1.3, Q.neutro],                                   // de frente e quieto, com o rosto escolhido, sem a cara do temperamento por cima
+    mala: alterna(Q.malaA, Q.malaB, .2),                     // a mão sobe no tempo de cada arremesso do malabarismo (TAU)
   };
-  /* Gestos de quem espera, por temperamento: [trilha, duração, pressa, objeto]. Objetos: 1 malabares, 2 livro, 3 pulinhos. */
+  /* Gestos de quem espera, por temperamento: [trilha, duração, pressa, objeto]. Objetos: 1 malabarismo com letras, 2 livro, 3 pulinhos. */
   const GESTOS = [
-    [[TR.joga, 2.4, 2, 1], [TR.ri, .8, 2.4], [TR.danca, 1.56, 1.9], [TR.coca, .8, 2.4]], [[TR.soco, 1.38, 2.6], [TR.pezinho, 1.2, 2], [TR.bufa, 1.12, 1.6]], [[TR.roi, 1.6, 1.8], [TR.atras, .9, 1.3], [TR.treme, .5, 3.2]], [[TR.forca, 1.36, 1.6], [TR.chama, 1, 2], [TR.palma, .88, 2.4]],
-    [[TR.alonga, 2.2, 1.2], [TR.le, 2.4, 1.2, 2], [TR.boceja, 1.3, 1.2]], [[TR.drama, 1, 1.4], [TR.suspira, 1.3, 1.2], [TR.joga, 1.9, 2, 1]], [[TR.pezinho, 1.3, 2], [TR.le, 2.4, 1.2, 2], [TR.suspira, 1.3, 1.2]], [[TR.poli, 1.6, 2.1, 3], [TR.soco, 1.38, 2.6], [TR.alonga, 1.1, 1.6]],
+    [[TR.mala, 2.8, 2, 1], [TR.ri, .8, 2.4], [TR.danca, 1.56, 1.9], [TR.coca, .8, 2.4]], [[TR.soco, 1.38, 2.6], [TR.pezinho, 1.2, 2], [TR.bufa, 1.12, 1.6]], [[TR.roi, 1.6, 1.8], [TR.atras, .9, 1.3], [TR.treme, .5, 3.2]], [[TR.forca, 1.36, 1.6], [TR.chama, 1, 2], [TR.palma, .88, 2.4]],
+    [[TR.alonga, 2.2, 1.2], [TR.le, 2.4, 1.2, 2], [TR.boceja, 1.3, 1.2]], [[TR.drama, 1, 1.4], [TR.suspira, 1.3, 1.2], [TR.mala, 2.4, 2, 1]], [[TR.pezinho, 1.3, 2], [TR.le, 2.4, 1.2, 2], [TR.suspira, 1.3, 1.2]], [[TR.poli, 1.6, 2.1, 3], [TR.soco, 1.38, 2.6], [TR.alonga, 1.1, 1.6]],
   ];
   const PENSA = [TR.pensa, 1.6, 1.3], OLHA = [[TR.cima, .8, 1.4], [TR.baixo, .8, 1.4]];
   /* Respiração de cada temperamento: ritmo (radianos por segundo), fôlego, balanço do corpo e pulinho.
@@ -104,7 +106,7 @@ const Arena = (() => {
   // ---------- molas: cada articulação persegue a pose, passa do ponto e volta. Mãos, cabeça e cabelo chegam depois do quadril.
   /* O corpo passa pouco do ponto, para a pose ser lida; cabelo, capa e o que vai nas costas (10, 11, 21) continuam soltos. */
   const OM = Float32Array.of(30, 30, 27, 24, 24, 17, 46, 46, 46, 46, 13, 17, 28, 36, 36, 25, 25, 36, 36, 25, 25, 15), AM = Float32Array.of(.7, .62, .6, .56, .56, .52, .85, .85, .85, .85, .22, .32, .7, .7, .7, .56, .56, .7, .7, .56, .56, .4), MEIO = Uint8Array.of(0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
-  const NG = 6, corpo = () => { const cv = novaTela(CW, CH); return { cv, g: cv.getContext('2d'), p: new Float32Array(CANAIS), v: new Float32Array(CANAIS), alvo: new Float32Array(CANAIS), ult: new Int16Array(CANAIS).fill(999), b: null, marca: -1, vx: 0, vy: 0, dx: 0, dy: 0, esq: 0, vesq: 0, hx: 0, hy: 0, mx: 0, my: 0, nx: 0, ny: 0, gx: new Float32Array(NG), gy: new Float32Array(NG), rx: new Float32Array(NG), ry: new Float32Array(NG), corte: true,
+  const NG = 6, corpo = () => { const cv = novaTela(CW, CH); return { cv, g: cv.getContext('2d'), p: new Float32Array(CANAIS), v: new Float32Array(CANAIS), alvo: new Float32Array(CANAIS), ult: new Int16Array(CANAIS).fill(999), b: null, marca: -1, vx: 0, vy: 0, dx: 0, dy: 0, esq: 0, vesq: 0, hx: 0, hy: 0, mx: 0, my: 0, nx: 0, ny: 0, gx: new Float32Array(NG), gy: new Float32Array(NG), rx: new Float32Array(NG), ry: new Float32Array(NG), corte: true, obj: 0, onde: new Float32Array(6),
     e: { vivo: true, y: 0, t: 0, i: 0, c: [0, 0], g: 0, p: [0, 0], q: [0, 0], v: 0, w: 0, asa: 1, r: '', curva: 0, b: [0, 0, 0, 0], a: [0, 0, 0, 0], olhar: [0, 0], pisca: false } }; };
   const R = [corpo(), corpo()], traje = [null, null], masc = [null, null];
   const lim = (v, m) => v > m ? m : v < -m ? -m : v;
@@ -402,7 +404,7 @@ aaaaaaaaaaab
   const quica = t => Math.abs(Math.sin(t)), arco = (t, a, b) => t <= a || t >= b ? 0 : Math.sin((t - a) / (b - a) * 3.1416), suave = q => q <= 0 ? 0 : q >= 1 ? 1 : q * q * (3 - 2 * q);
   const passo = f => { if (cena !== 'inicio') Som.passo(); if (!calmo) solta(f.x + f.dx - 6, f.pe - 1, az(-24, -6), az(-12, -4), .3, POEIRA, 0); };
   function mover(f, dt) {
-    f.t += dt; f.pisca -= dt; if (f.pisca < -.12) f.pisca = Math.random() < .2 ? .14 : 2.2 + Math.random() * 3; if (f.tonto > 0) f.tonto -= dt; if (f.mancha > 0) { f.mancha -= dt; if (Math.random() < dt * 5 && !calmo) solta(f.x + az(-5, 5), f.pe - 20, 0, 12, .5, f.tipoMancha === 1 ? GOTA : FUMACA, 60); }
+    f.t += dt; f.pisca -= dt; if (f.pisca < -.12) { f.pisca = Math.random() < .2 ? .14 : 2.2 + Math.random() * 3; f.ultPisca = T; } if (f.tonto > 0) f.tonto -= dt; if (f.mancha > 0) { f.mancha -= dt; if (Math.random() < dt * 5 && !calmo) solta(f.x + az(-5, 5), f.pe - 20, 0, 12, .5, f.tipoMancha === 1 ? GOTA : FUMACA, 60); }
     const t = f.t; let q; f.dx = 0; f.dy = 0; f.solo = 0; f.sx = 1; f.sy = 1; f.item = -1; f.objeto = 0; f.pressa = PRESSA[f.acao]; f.ex.fill(0); R[f.lado].e.pisca = f.pisca < 0;
     if (calmo) { f.q = QUIETO[f.acao]; f.quarto = f.acao === DERROTA || f.acao === 16 ? 3 : 0; }
     else switch (f.acao) {
@@ -494,24 +496,32 @@ aaaaaaaaaaab
     if (cena === 'luta') { const a = L[1 - f.lado].acao; x = 1; y = f.digita > 0 ? 1 : a && a !== ENTRA ? f.lado ? 1 : -1 : 0; if (y && !f.digita) x = 0; }
     else if (mouseX >= 0) { const k = esc / dprAtual, a = mouseX - caixaX - f.x * k, b = mouseY - caixaY - (f.pe - 20) * k, m = Math.abs(a) + Math.abs(b); if (m > 30) { x = Math.abs(a) > m * .3 ? Math.sign(a) : 0; y = Math.abs(b) > m * .3 ? Math.sign(b) : 0; } }
     /* Para olhar de lado a cabeça se desloca um pixel e mal tomba. */
-    if (cena === 'inicio' && f.lado) x = -x; o[0] = x; o[1] = y; if (f.acao === PARADO && !calmo) { f.ex[3] += x * .6; f.ex[5] += x * .3; f.ex[4] += y * .5; }
+    if (cena === 'inicio' && f.lado) x = -x;
+    /* Quem muda o olhar de lugar costuma piscar no caminho. */
+    if ((x !== o[0] || y !== o[1]) && !calmo && f.pisca > .25 && T - f.ultPisca > 1.4 && Math.random() < .7) f.pisca = .01;
+    o[0] = x; o[1] = y; if (f.acao === PARADO && !calmo) { f.ex[3] += x * .6; f.ex[5] += x * .3; f.ex[4] += y * .5; }
   }
 
+  /* Liga e desliga um surto: dura cerca de 'dura' segundos e volta depois de cerca de 'folga'. surto0 guarda quanto durou, para a trilha começar do início. */
+  function surto(f, dt, dura, folga) { if ((f.surtoT -= dt) <= 0) { f.emSurto = !f.emSurto; f.surtoT = f.surto0 = f.emSurto ? dura * (.85 + Math.random() * .3) : folga * (.7 + Math.random() * .6); } return f.emSurto; }
   /* Parado também conta a partida: a postura muda quando alguém está por um fio. */
   function parado(f, dt) {
     const v = T + f.fase, ex = f.ex, [fr, ar, bal, pulo] = RITMO[f.nj];
     if (f.digita > 0) { f.digita -= dt; f.q = f.mao ? Q.teclaA : Q.teclaB; f.pressa = 2.4; f.ex[2] = f.mao ? .8 : -.4; return; }
     switch (f.postura) {
-      case 'treme': f.q = roda(TR.treme, v); f.pressa = 3; pinga(f, dt, .4, LAGRIMA); return;
-      case 'bufa': f.q = roda(TR.bufa, v); f.pressa = 1.6; f.bafo -= dt; if (f.bafo <= 0) { f.bafo = .56; solta(f.x - 9, f.pe - 26, -26, -16, .5, FUMACA, 0); solta(f.x + 9, f.pe - 26, 26, -16, .5, FUMACA, 0); } return;
+      /* Medo vem em ondas: treme um pouco, segura o susto respirando curto, treme de novo. */
+      case 'treme': if (surto(f, dt, .7, 1.8)) { f.q = roda(TR.treme, f.surto0 - f.surtoT); f.pressa = 3; pinga(f, dt, .3, LAGRIMA); } else { f.q = Q.tremeA; f.pressa = 1.6; ex[1] = -Math.sin(v * 5.5); ex[16] = ex[20] = Math.sin(v * 5.5 - 1) * .8; } return;
+      /* Bufa no ritmo da respiração: a fumaça sai quando ele solta o ar. */
+      case 'bufa': { f.q = roda(TR.bufaLenta, v); f.pressa = 1.4; const solta2 = v % .92 >= .46; if (solta2 && !f.bufou) { solta(f.x - 9, f.pe - 26, -26, -16, .5, FUMACA, 0); solta(f.x + 9, f.pe - 26, 26, -16, .5, FUMACA, 0); } f.bufou = solta2; return; }
       case 'sereno': f.q = roda(TR.medita, v); f.dy = -5 + Math.sin(v * 1.8) * 3; return;
       case 'prende': f.q = roda(TR.prende, v); return;
-      case 'danca': f.q = roda(TR.danca, v); f.pressa = 1.9; f.dx = Math.sin(v * 9.2) * 5; f.dy = -quica(v * 9.2) * 4; return;
+      /* Quase ganhando: dança um compasso, para e respira, dança de novo. */
+      case 'danca': if (surto(f, dt, 1.56, 2.4)) { const u = f.surto0 - f.surtoT; f.q = roda(TR.danca, u); f.pressa = 1.9; f.dx = Math.sin(u * 9.2) * 4; f.dy = -quica(u * 9.2) * 4; return; } break;
       case 'murcha': f.q = roda(TR.murcha, v); return;
-      case 'pronto': f.q = roda(TR.guarda, v); f.pressa = 1.9; f.dy = -quica(v * 8.7) * 3; f.dx = Math.sin(v * 3) * 5; return;
+      case 'pronto': f.q = roda(TR.guarda, v); f.pressa = 1.9; f.dy = -quica(v * 8.7) * 2.5; f.dx = Math.sin(v * 2.4) * 2.5; return;
     }
-    if (f.gesto) { f.gestoT += dt; if (f.gestoT < f.fimGesto) { f.q = roda(f.gesto, f.gestoT); f.pressa = f.pressaG || 1.6; f.objeto = f.objetoG || 0; if (f.objeto === 3) f.dy = -quica(f.gestoT * 7.85) * 8; else if (f.objeto === 4) { f.dy = -arco(f.gestoT, .04, .34) * 6; f.objeto = 0; } return; } f.gesto = null; }
-    else if ((f.espera -= dt) <= 0) { f.espera = 3 + Math.random() * 4; const n = Math.random(), g = vez === f.lado && n < .55 ? PENSA : n < .2 ? OLHA[f.lado] : GESTOS[f.nj][Math.random() * GESTOS[f.nj].length | 0]; f.gestoT = 0; f.gesto = g[0]; f.fimGesto = g[1]; f.pressaG = g[2]; f.objetoG = g[3] || 0; }
+    if (f.gesto) { f.gestoT += dt; if (f.gestoT < f.fimGesto) { f.q = roda(f.gesto, f.gesto === TR.mala ? Math.min(f.gestoT, TAU * (lances(f) + 1) - .01) : f.gestoT); f.pressa = f.pressaG || 1.6; f.objeto = f.objetoG || 0; if (f.objeto === 3) f.dy = -quica(f.gestoT * 7.85) * 8; else if (f.objeto === 4) { f.dy = -arco(f.gestoT, .04, .34) * 6; f.objeto = 0; } return; } f.gesto = null; }
+    else if ((f.espera -= dt) <= 0) { f.espera = 3 + Math.random() * 4; const n = Math.random(), g = vez === f.lado && n < .55 ? PENSA : n < .2 ? OLHA[f.lado] : GESTOS[f.nj][Math.random() * GESTOS[f.nj].length | 0]; f.gestoT = 0; f.gesto = g[0]; f.fimGesto = g[1]; f.pressaG = g[2]; f.objetoG = g[3] || 0; if (f.objetoG === 1) f.malas = tresLetras(); }
     /* Respira, balança e troca o peso de uma perna para a outra. A cabeça e as mãos seguem com atraso. */
     if ((f.trocaPeso -= dt) <= 0) { f.trocaPeso = 2.8 + Math.random() * 3.5; f.peso = f.peso ? 0 : Math.random() < .5 ? 1 : -1; }
     /* Um pixel de fôlego no tronco; cabeça e mãos vão junto, um pouco depois. A cabeça quase não tomba: tombar entorta o cabelo. */
@@ -530,7 +540,7 @@ aaaaaaaaaaab
     }
   }
   /* De vez em quando o mascote dá uma corrida em volta do dono. */
-  function mascoteCorre(f, dt) { if (!f.temMascote || calmo) { f.bx = 0; return; } if (f.corre > 0) { f.corre = Math.max(0, f.corre - dt); if (f.acao) f.corre = Math.min(f.corre, .3); const q = 1 - f.corre / 1.5; f.bx = -Math.sin(Math.min(1, q) * 3.14) * Math.min(38, W - 24); } else { f.bx = 0; if (f.acao === PARADO && (f.corridaT -= dt) <= 0) { f.corridaT = 6 + Math.random() * 7; f.corre = 1.5; } } }
+  function mascoteCorre(f, dt) { if (!f.temMascote || calmo) { f.bx = 0; return; } if (f.corre > 0) { f.corre = Math.max(0, f.corre - dt); if (f.acao) f.corre = Math.min(f.corre, .3); const q = 1 - f.corre / 1.5; f.bx = -Math.sin(Math.min(1, q) * 3.14) * Math.min(38, W - 24); } else { f.bx = 0; if (f.acao === PARADO && (f.corridaT -= dt) <= 0) { f.corridaT = 10 + Math.random() * 10; f.corre = 1.5; } } }
 
   // ---------- desenho
   function carimbar(f, r, x, y) {
@@ -559,12 +569,39 @@ aaaaaaaaaaab
     const { rx: ax, ry: ay } = r; for (let k = NG - 1; k > 0; k--) { ax[k] = ax[k - 1]; ay[k] = ay[k - 1]; } ax[0] = r.mx; ay[0] = r.my;
     if (!calmo && !f.quarto && (f.acao === ATACA || f.gesto === TR.soco) && Math.abs(ax[0] - ax[3]) + Math.abs(ay[0] - ay[3]) > 9) { g.fillStyle = '#fff6dc'; for (let k = 0; k < 4; k++) { const n = 6, l = 4 - k; for (let u = 0; u < n; u++) g.fillRect(x + (ax[k] + (ax[k + 1] - ax[k]) * u / n - CW / 2) * lado - (l >> 1) | 0, y + ay[k] + (ay[k + 1] - ay[k]) * u / n - CH + 1 | 0, l, l); } }
     if (f.item >= 0 && f.item !== 5 && !f.quarto && !atras) coisa(f.item, mx + 4 * lado, my - 3);
-    if (f.objeto === 1) for (let k = 0; k < 3; k++) { const q = (T * 1.25 + k / 3) % 1; g.drawImage(FX.bloco[k], x - 8 + Math.cos(q * 6.283) * 12 + 4 | 0, y - 26 - Math.sin(q * 3.1416) * 19 | 0); }
-    else if (f.objeto === 2) g.drawImage(FX.golpe[8], x + 1 | 0, y - 17 | 0);
+    if (f.objeto === 1) malabares(f, r, x, y, lado);
+    else if (f.objeto === 2) { g.drawImage(FX.golpe[8], x + 1 | 0, y - 17 | 0); r.onde[0] = x + 7; r.onde[1] = y - 12; }
+    /* O que vai na mão aparece e some numa nuvenzinha, como mágica de desenho animado, em vez de piscar. */
+    if (f.objeto !== r.obj) { const o = f.objeto === 1 || f.objeto === 2 ? f.objeto : r.obj; if ((o === 1 || o === 2) && !calmo) { if (f.objeto === 1) malabares(f, r, x, y, lado); for (let k = 0; k < (o === 1 ? 3 : 1); k++) for (let n = 0; n < 2; n++) solta(r.onde[k * 2] + az(-3, 3), r.onde[k * 2 + 1] + az(-3, 2), az(-16, 16), az(-18, -4), az(.18, .28), VAPOR, 0); } r.obj = f.objeto; }
     const hx = (r.hx - CW / 2) * lado, hy = r.hy - CH + 1;
     if (f.mancha > 0 && !f.quarto && f.sx === 1) { const b = FX.mancha[f.tipoMancha]; g.drawImage(b, (x + hx | 0) - 6 + (f.mancha < .8 ? 1 : 0), (y + hy | 0) - 4 + (f.mancha < .8 ? 3 : 0)); }
     if (f.temMascote) desenharMascote(f, i, largo ? f.x + 15 : W - 11);
     if (f.tonto > 0 && (f.t > .75 && !f.quarto || f.acao === DERROTA && f.t > 1 || calmo)) for (let k = 0; k < 3; k++) { const a = T * 7 + k * 2.09, cai = f.quarto === 3, sx = cai ? x - 10 : x + hx, sy = cai ? f.pe - 21 : y + hy - 12; g.drawImage(FX.estrela[k & 1], sx + Math.cos(a) * (cai ? 9 : 11) - 4 | 0, sy + Math.sin(a) * 3 | 0); }
+  }
+  /* Malabarismo em cascata com três letras do jogo. Os arremessos se alternam entre as mãos a cada TAU segundos, a partir do segundo
+     TAU do gesto; cada letra voa de uma mão para a outra num arco e fica um instante na mão antes de subir de novo. Começa com
+     duas letras na mão da frente e uma na de trás; perto do fim os arremessos param e as letras assentam nas mãos.
+     A letra fica dentro da mão, não em cima dela: segurada na altura da barriga, ela não tampa o rosto.
+     Na tela de título o oponente é desenhado espelhado: a letra vai espelhada de antemão, para chegar à tela do lado certo. */
+  const TAU = .2, VOO = 3 * TAU - .12, ALTO = 24, PLACA = [['#3fa34d', '#74cd7c', '#2b7440', '#ffffff'], ['#f2b632', '#ffdf86', '#c4861d', CONTORNO], ['#fff6dc', '#ffffff', '#d9c79c', CONTORNO]], placas = new Map();
+  const lances = f => Math.floor((f.fimGesto - TAU - .45) / TAU);
+  const tresLetras = () => { let s = ''; while (s.length < 3) { const c = String.fromCharCode(97 + Math.random() * 26 | 0); if (!s.includes(c)) s += c; } return s; };
+  function placa(ch, i, virar) {
+    const chave = ch + i + (virar ? '<' : ''); let c = placas.get(chave); if (c) return c;
+    c = novaTela(9, 11); const k = c.getContext('2d', { willReadFrequently: true }), [cor, luz, base, letra] = PLACA[i];
+    k.fillStyle = cor; k.fillRect(1, 1, 7, 9); k.fillStyle = luz; k.fillRect(1, 1, 7, 1); k.fillStyle = base; k.fillRect(1, 9, 7, 1); glifo(k, ch, 2, 2, letra); contornar(k, 9, 11);
+    if (virar) { const d = novaTela(9, 11), m = d.getContext('2d'); m.setTransform(-1, 0, 0, 1, 9, 0); m.drawImage(c, 0, 0); c = d; }
+    placas.set(chave, c); return c;
+  }
+  function malabares(f, r, x, y, lado) {
+    const t = f.gestoT - TAU, fim = lances(f), virar = g.canvas === espelho, mao = [[x + (r.mx - CW / 2) * lado, y + r.my - CH + 1], [x + (r.nx - CW / 2) * lado, y + r.ny - CH + 1]], cheia = [0, 0];
+    for (let k = 0; k < 3; k++) {
+      let n = -1; for (let m = k; m < fim && TAU * m <= t; m += 3) n = m;
+      let px, py, h = k & 1;
+      if (n >= 0) { const u = (t - TAU * n) / VOO, de = n & 1; h = de ^ 1; if (u < 1) { const [ax, ay] = mao[de], [bx, by] = mao[h]; px = ax + (bx - ax) * u; py = ay + (by - ay) * u - 4 * ALTO * u * (1 - u); } }
+      if (px === undefined) { const s = cheia[h]++; px = mao[h][0] - s * 3 * lado; py = mao[h][1] - s * 2; }
+      g.drawImage(placa(f.malas[k], k, virar), px - 4 | 0, py - 6 | 0); r.onde[k * 2] = px; r.onde[k * 2 + 1] = py - 1;
+    }
   }
   /* O que está na mão, centrado nela. */
   function coisa(n, x, y) { const b = n === 0 ? letra(palavra[0] || 'a') : FX.golpe[n]; if (b) g.drawImage(b, x - b.width / 2 | 0, y - b.height / 2 | 0); }
@@ -578,7 +615,12 @@ aaaaaaaaaaab
     else if (a === APANHA || a === CHOCA || a === 12) { n = 5; dx = (v * 24 | 0) & 1; }
     else if (a === DERROTA) n = f.t < .6 ? 5 : v % 2 < 1 ? 1 : 3;
     else if (a === ATACA && f.t > .3) { const q = quica(v * 10); n = 4; dy = -q * 7; }
-    else { const q = v % 6; n = q > 4.2 && q < 5.6 ? ((q * 9 | 0) & 1 ? 2 : 0) : q > 2 && q < 2.13 ? 3 : v % 1.5 < .75 ? 0 : 1; if (q > 3 && q < 3.4) { n = 4; dy = -arco(q, 3, 3.4) * 6; } }
+    else {                                                   // à toa: respira e, de vez em quando, pisca, abana o rabo ou dá um pulinho, sem hora marcada
+      if (!f.mEv && (f.mProx -= passoT) <= 0) { const s = Math.random(); f.mEv = s < .45 ? 3 : s < .82 ? 2 : 4; f.mT = f.mT0 = f.mEv === 3 ? .13 : f.mEv === 2 ? .8 + Math.random() * .7 : .46; }
+      if (f.mEv && (f.mT -= passoT) <= 0) { f.mEv = 0; f.mProx = 1.4 + Math.random() * 3.6; }
+      const q = f.mEv ? 1 - f.mT / f.mT0 : 0; n = f.mEv === 3 ? 3 : f.mEv === 2 ? ((q * f.mT0 * 9 | 0) & 1 ? 2 : 0) : f.mEv === 4 ? q < .17 || q > .9 ? 5 : 4 : v % 1.5 < .75 ? 0 : 1;
+      if (f.mEv === 4) dy = -arco(q, .17, .9) * 6;
+    }
     const px0 = mx + dx | 0; sombra(px0, f.pe, 14 + dy * .5 | 0); if (vira) g.setTransform(-1, 0, 0, 1, px0 * 2, 0); g.drawImage(masc[i], n * MW, 0, MW, MH, px0 - 10, f.pe + 1 - MH + dy | 0, MW, MH); if (vira) g.setTransform(1, 0, 0, 1, 0, 0);
   }
   function desenharBalao(f, i) {

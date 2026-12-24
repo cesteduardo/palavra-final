@@ -147,6 +147,8 @@ const POSES = {
   correA:{ y:1, i:3, b:[3, 2, 6, -1], a:[-3, 1, -6, 3], p:[-3, -2], q:[4, 0], v:-3, w:1, asa:2, r:'foco' }, correB:{ t:-1, i:3, b:[1, 3, 3, 4], a:[-1, 3, -2, 5], p:[1, -3], q:[0, 0], v:-2, r:'foco' },
   correC:{ y:1, i:3, b:[-2, 2, -5, 3], a:[3, 2, 7, -1], fa:1, p:[4, 0], q:[-4, -2], v:-3, w:1, asa:2, r:'foco' }, correD:{ t:-1, i:3, b:[0, 3, 0, 5], a:[1, 3, 2, 4], fa:1, p:[0, 0], q:[0, -3], v:-2, r:'foco' },
   freia:{ y:2, i:-3, b:[3, 0, 7, -2], a:[-3, 1, -6, -2], p:[4, 0], q:[1, 0], v:3, w:-1, asa:3, r:'susto' },
+  // malabarismo com letras: as duas mãos na frente da barriga, uma sobe quando a outra desce, olhos nas letras
+  malaA:{ b:[2, 5, 6, 7], a:[1, 5, 5, 4], fa:1, p:[1, 0], q:[-1, 0], r:'cima' }, malaB:{ b:[2, 4, 6, 4], a:[1, 5, 5, 7], fa:1, p:[1, 0], q:[-1, 0], r:'cima' },
 };
 const NOMES = Object.keys(POSES), Q = Object.fromEntries(NOMES.map((n, i) => [n, i]));
 
