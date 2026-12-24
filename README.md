@@ -59,7 +59,10 @@ Contam as partidas terminadas contra a máquina, no campeonato e online. Partida
 
 ## Personagens
 A tela Personagem tem quatro abas: Corpo, Roupa, Mascote e Jeito.
-- **Movimento:** cada articulação persegue a pose com uma mola. Quadril, tronco, cabeça, mãos, cabelo e capa chegam em tempos diferentes, passam do ponto e voltam.
+- **Movimento:** cada articulação persegue a pose com uma mola. Quadril, tronco, cabeça, mãos, cabelo e capa chegam em tempos diferentes. O corpo passa pouco do ponto, para a pose ser lida; cabelo, capa e o que vai nas costas balançam mais. Um pixel só muda quando a mola passa dele com folga, para a junta não piscar entre dois.
+- **Parado:** um fôlego a cada dois ou três segundos, de um pixel. Um gesto de espera a cada três a sete segundos. A cabeça quase não tomba, porque tombar entorta o cabelo.
+- **Achatar e esticar:** no pulo e no pouso, o quadril e o tronco mudam de altura. O desenho nunca é ampliado, então os pixels ficam todos do mesmo tamanho. O corpo deixa rastro só no golpe, no voo de quem apanha e na queda da entrada.
+- **Na personalização:** ao escolher pele, olhos, boca ou rosto, o personagem dá um pulinho e fica de frente, parado. Roupa, cabelo e calçado têm um gesto que mostra a peça, e clicar várias cores em seguida não reinicia o gesto.
 - **Golpes:** letras, tinta, estrela, raio e coração são lançados. Bigorna, torta, peixada e livrada vão na mão: o personagem salta até o oponente, bate e volta rolando.
 - **Tipo físico:** comum, baixo, alto, magro, forte ou redondo. O peso muda a velocidade dos gestos.
 - **Temperamento:** muda a respiração, os gestos de espera, a entrada em cena e as reações.

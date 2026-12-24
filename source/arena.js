@@ -87,6 +87,7 @@ const Arena = (() => {
     lua: alterna(Q.luaA, Q.luaB, .15), forca: alterna(Q.forca1, Q.forca2, .34), caido: [.9, Q.caido, 1.05, Q.caidoB, 1.2, Q.caido, 1.35, Q.caidoB, 3, Q.caido],
     pezinho: alterna(Q.pezinho, Q.parado0, .15), coca: alterna(Q.cocaA, Q.cocaB, .1), cima: [.8, Q.olhaC], baixo: [.8, Q.olhaB], atras: [.9, Q.olhaT], boceja: [.4, Q.alongaE, 1.3, Q.boceja], drama: [.9, Q.drama],
     joga: alterna(Q.teclaA, Q.teclaB, .16), soco: [.11, Q.jabA, .22, Q.guardaA, .33, Q.jabB, .46, Q.guardaB], poli: alterna(Q.poliA, Q.poliB, .2), le: [2, Q.le, 2.2, Q.olhaB, 2.4, Q.le], roi: [.5, Q.roi, .56, Q.tremeA], alonga: alterna(Q.alongaE, Q.alongaD, .55), chama: alterna(Q.chamaA, Q.chamaB, .16), palma: alterna(Q.palmaA, Q.palmaB, .11), pensa: [1.6, Q.pensa], aponta: [1, Q.aponta],
+    posa: [1.3, Q.neutro],                                   // de frente e quieto, com o rosto escolhido, sem a cara do temperamento por cima
   };
   /* Gestos de quem espera, por temperamento: [trilha, duração, pressa, objeto]. Objetos: 1 malabares, 2 livro, 3 pulinhos. */
   const GESTOS = [
@@ -94,13 +95,15 @@ const Arena = (() => {
     [[TR.alonga, 2.2, 1.2], [TR.le, 2.4, 1.2, 2], [TR.boceja, 1.3, 1.2]], [[TR.drama, 1, 1.4], [TR.suspira, 1.3, 1.2], [TR.joga, 1.9, 2, 1]], [[TR.pezinho, 1.3, 2], [TR.le, 2.4, 1.2, 2], [TR.suspira, 1.3, 1.2]], [[TR.poli, 1.6, 2.1, 3], [TR.soco, 1.38, 2.6], [TR.alonga, 1.1, 1.6]],
   ];
   const PENSA = [TR.pensa, 1.6, 1.3], OLHA = [[TR.cima, .8, 1.4], [TR.baixo, .8, 1.4]];
-  /* Respiração de cada temperamento: ritmo, fôlego, balanço do corpo e pulinho. */
-  const RITMO = [[5.2, 1.3, 2.4, 1.6], [6, 1.5, 1.3, 0], [8.4, 1, 1, 0], [3.8, 1.4, 2.2, 0], [2.2, 1.5, 1.4, 0], [4.2, 1.5, 2.7, 0], [3, 1.3, 1.2, 0], [9, .8, 1.3, 3.4]];
+  /* Respiração de cada temperamento: ritmo (radianos por segundo), fôlego, balanço do corpo e pulinho.
+     Um fôlego a cada dois ou três segundos; o aflito respira mais curto e o boxeador continua na ponta dos pés. */
+  const RITMO = [[2.9, 1.1, 1.1, .7], [3.1, 1.2, .7, 0], [4.8, .9, .6, 0], [2.4, 1.1, 1, 0], [1.5, 1.3, .7, 0], [2.6, 1.2, 1.3, 0], [2, 1, .6, 0], [6.6, .8, .7, 2.2]];
   /* Com movimento reduzido, cada ação é uma pose só. */
   const QUIETO = [Q.parado0, Q.salta, Q.lanca2, Q.senta, Q.viva1, Q.caido, Q.viva1, Q.naoE, Q.parado0, Q.choqueB, Q.riA, Q.pisaB, Q.tremeA, Q.choraA, Q.provocaA, Q.medita, Q.caido, Q.suspiraB, Q.viva1];
 
   // ---------- molas: cada articulação persegue a pose, passa do ponto e volta. Mãos, cabeça e cabelo chegam depois do quadril.
-  const OM = Float32Array.of(30, 30, 27, 24, 24, 17, 46, 46, 46, 46, 13, 17, 28, 36, 36, 25, 25, 36, 36, 25, 25, 15), AM = Float32Array.of(.55, .45, .48, .42, .42, .32, .8, .8, .8, .8, .22, .32, .7, .6, .6, .4, .4, .6, .6, .4, .4, .26), MEIO = Uint8Array.of(0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
+  /* O corpo passa pouco do ponto, para a pose ser lida; cabelo, capa e o que vai nas costas (10, 11, 21) continuam soltos. */
+  const OM = Float32Array.of(30, 30, 27, 24, 24, 17, 46, 46, 46, 46, 13, 17, 28, 36, 36, 25, 25, 36, 36, 25, 25, 15), AM = Float32Array.of(.7, .62, .6, .56, .56, .52, .85, .85, .85, .85, .22, .32, .7, .7, .7, .56, .56, .7, .7, .56, .56, .4), MEIO = Uint8Array.of(0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
   const NG = 6, corpo = () => { const cv = novaTela(CW, CH); return { cv, g: cv.getContext('2d'), p: new Float32Array(CANAIS), v: new Float32Array(CANAIS), alvo: new Float32Array(CANAIS), ult: new Int16Array(CANAIS).fill(999), b: null, marca: -1, vx: 0, vy: 0, dx: 0, dy: 0, esq: 0, vesq: 0, hx: 0, hy: 0, mx: 0, my: 0, nx: 0, ny: 0, gx: new Float32Array(NG), gy: new Float32Array(NG), rx: new Float32Array(NG), ry: new Float32Array(NG), corte: true,
     e: { vivo: true, y: 0, t: 0, i: 0, c: [0, 0], g: 0, p: [0, 0], q: [0, 0], v: 0, w: 0, asa: 1, r: '', curva: 0, b: [0, 0, 0, 0], a: [0, 0, 0, 0], olhar: [0, 0], pisca: false } }; };
   const R = [corpo(), corpo()], traje = [null, null], masc = [null, null];
@@ -121,9 +124,13 @@ const Arena = (() => {
     }
     r.dx = f.dx; r.dy = f.dy;
     /* Só redesenha quando algum pixel mudaria de lugar. */
-    let mudou = r.b !== b; r.b = b; for (let k = 0; k < CANAIS; k++) { const z = MEIO[k] ? Math.round(p[k] * 2) : Math.round(p[k]); if (ult[k] !== z) { ult[k] = z; mudou = true; } }
-    const e = r.e, marca = e.olhar[0] * 9 + e.olhar[1] * 3 + (e.pisca ? 40 : 0); if (marca !== r.marca) { r.marca = marca; mudou = true; } if (!mudou) return;
-    e.y = ult[0]; e.t = ult[1]; e.i = ult[2] / 2; e.c[0] = ult[3]; e.c[1] = ult[4]; e.g = ult[5] / 2; e.p[0] = ult[6]; e.p[1] = Math.min(1, ult[7]); e.q[0] = ult[8]; e.q[1] = Math.min(1, ult[9]); e.v = lim(ult[10] / 2, 6); e.w = ult[11]; e.asa = ult[12]; for (let k = 0; k < 4; k++) { e.b[k] = ult[13 + k]; e.a[k] = ult[17 + k]; } e.curva = lim(ult[21] / 2, 3);
+    /* Um pixel só muda quando a mola passa dele com folga: sem isso, a junta que assenta perto da metade pisca entre dois. */
+    let mudou = r.b !== b; r.b = b; for (let k = 0; k < CANAIS; k++) { const z = MEIO[k] ? p[k] * 2 : p[k]; if (Math.abs(z - ult[k]) > .68) { ult[k] = Math.round(z); mudou = true; } }
+    /* Achatar e esticar mexem no corpo, não na imagem: o quadril desce e o tronco encurta, ou o contrário. Ampliar o desenho deixaria pixels de tamanhos diferentes. */
+    const q = r.esq, sy = q < 0 ? Math.min(3, Math.round(-q * 11)) : -Math.min(1, Math.round(q * 6)), st = q < 0 ? Math.min(2, Math.round(-q * 6)) : -Math.min(2, Math.round(q * 9));
+    const e = r.e, marca = e.olhar[0] * 9 + e.olhar[1] * 3 + (e.pisca ? 40 : 0) + sy * 100 + st * 1000; if (marca !== r.marca) { r.marca = marca; mudou = true; } if (!mudou) return;
+    /* A pose agachada já achata: o pouso não afunda mais que ela. */
+    e.y = sy > 0 ? Math.max(ult[0], Math.min(ult[0] + sy, 4)) : ult[0] + sy; e.t = st > 0 ? Math.max(ult[1], Math.min(ult[1] + st, 2)) : ult[1] + st; e.i = ult[2] / 2; e.c[0] = ult[3]; e.c[1] = ult[4]; e.g = lim(ult[5] / 2, 1.5); e.p[0] = ult[6]; e.p[1] = Math.min(1, ult[7]); e.q[0] = ult[8]; e.q[1] = Math.min(1, ult[9]); e.v = lim(ult[10] / 2, 6); e.w = ult[11]; e.asa = ult[12]; for (let k = 0; k < 4; k++) { e.b[k] = ult[13 + k]; e.a[k] = ult[17 + k]; } e.curva = lim(ult[21] / 2, 3);
     e.r = b.r; e.fa = b.fa; e.punho = b.punho; e.tras = b.tras; e.cruza = b.cruza; e.osso = b.osso; e.branco = b.branco; e.semCostas = b.semCostas;
     r.g.putImageData(posar(traje[i], e).imagem(), 0, 0); r.hx = cabecaDe[0]; r.hy = cabecaDe[1]; r.mx = maoDe[0]; r.my = maoDe[1]; r.nx = maoDe[2]; r.ny = maoDe[3];
   }
@@ -359,8 +366,8 @@ aaaaaaaaaaab
     const f = L[i]; if (!f.on) return;
     /* Trocou de ação longe do lugar: volta num salto, sem teleporte. */
     f.ox = f.dx; f.oy = f.dy; f.ot = Math.abs(f.dx) + Math.abs(f.dy) > 2 && !calmo ? 0 : 1;
-    f.acao = a; f.t = 0; f.dur = a === ATACA ? DURGOLPE[f.golpe] : DUR[a]; f.solto = f.meio = false; f.quarto = 0; f.esp = false; f.gesto = null; f.digita = 0; f.espera = 1.2 + Math.random() * 2.4; f.junto = false;
-    if (a === APANHA || a === CHOCA) f.tonto = 2.1; if (a === ENTRA) { f.entrada = f.nj === 4 ? 2 : f.nj === 1 || f.nj === 2 || f.nj === 7 || f.nj === 3 ? 1 : 0; f.ot = 1; R[i].corte = true; } if (a !== ENTRA && a !== ATACA) falar(f, HUMOR[a]);
+    f.acao = a; f.t = 0; f.dur = a === ATACA ? DURGOLPE[f.golpe] : DUR[a]; f.solto = f.meio = false; f.quarto = 0; f.esp = false; f.gesto = null; f.digita = 0; f.espera = 2.5 + Math.random() * 3; f.junto = false;
+    if (a === APANHA || a === CHOCA) f.tonto = 2.1; if (a === ENTRA) { f.entrada = f.nj === 4 ? 2 : f.nj === 1 || f.nj === 2 || f.nj === 7 || f.nj === 3 ? 1 : 0; f.ot = 1; R[i].corte = R[i].novo = true; } if (a !== ENTRA && a !== ATACA) falar(f, HUMOR[a]);
     acordar();
   }
 
@@ -395,7 +402,7 @@ aaaaaaaaaaab
   const quica = t => Math.abs(Math.sin(t)), arco = (t, a, b) => t <= a || t >= b ? 0 : Math.sin((t - a) / (b - a) * 3.1416), suave = q => q <= 0 ? 0 : q >= 1 ? 1 : q * q * (3 - 2 * q);
   const passo = f => { if (cena !== 'inicio') Som.passo(); if (!calmo) solta(f.x + f.dx - 6, f.pe - 1, az(-24, -6), az(-12, -4), .3, POEIRA, 0); };
   function mover(f, dt) {
-    f.t += dt; f.pisca -= dt; if (f.pisca < -.12) f.pisca = Math.random() < .25 ? .1 : 1 + Math.random() * 2.6; if (f.tonto > 0) f.tonto -= dt; if (f.mancha > 0) { f.mancha -= dt; if (Math.random() < dt * 5 && !calmo) solta(f.x + az(-5, 5), f.pe - 20, 0, 12, .5, f.tipoMancha === 1 ? GOTA : FUMACA, 60); }
+    f.t += dt; f.pisca -= dt; if (f.pisca < -.12) f.pisca = Math.random() < .2 ? .14 : 2.2 + Math.random() * 3; if (f.tonto > 0) f.tonto -= dt; if (f.mancha > 0) { f.mancha -= dt; if (Math.random() < dt * 5 && !calmo) solta(f.x + az(-5, 5), f.pe - 20, 0, 12, .5, f.tipoMancha === 1 ? GOTA : FUMACA, 60); }
     const t = f.t; let q; f.dx = 0; f.dy = 0; f.solo = 0; f.sx = 1; f.sy = 1; f.item = -1; f.objeto = 0; f.pressa = PRESSA[f.acao]; f.ex.fill(0); R[f.lado].e.pisca = f.pisca < 0;
     if (calmo) { f.q = QUIETO[f.acao]; f.quarto = f.acao === DERROTA || f.acao === 16 ? 3 : 0; }
     else switch (f.acao) {
@@ -486,7 +493,8 @@ aaaaaaaaaaab
     const o = R[f.lado].e.olhar; let x = 0, y = 0;
     if (cena === 'luta') { const a = L[1 - f.lado].acao; x = 1; y = f.digita > 0 ? 1 : a && a !== ENTRA ? f.lado ? 1 : -1 : 0; if (y && !f.digita) x = 0; }
     else if (mouseX >= 0) { const k = esc / dprAtual, a = mouseX - caixaX - f.x * k, b = mouseY - caixaY - (f.pe - 20) * k, m = Math.abs(a) + Math.abs(b); if (m > 30) { x = Math.abs(a) > m * .3 ? Math.sign(a) : 0; y = Math.abs(b) > m * .3 ? Math.sign(b) : 0; } }
-    if (cena === 'inicio' && f.lado) x = -x; o[0] = x; o[1] = y; if (f.acao === PARADO && !calmo) { f.ex[5] += x * .7; f.ex[4] += y * .5; }
+    /* Para olhar de lado a cabeça se desloca um pixel e mal tomba. */
+    if (cena === 'inicio' && f.lado) x = -x; o[0] = x; o[1] = y; if (f.acao === PARADO && !calmo) { f.ex[3] += x * .6; f.ex[5] += x * .3; f.ex[4] += y * .5; }
   }
 
   /* Parado também conta a partida: a postura muda quando alguém está por um fio. */
@@ -502,11 +510,12 @@ aaaaaaaaaaab
       case 'murcha': f.q = roda(TR.murcha, v); return;
       case 'pronto': f.q = roda(TR.guarda, v); f.pressa = 1.9; f.dy = -quica(v * 8.7) * 3; f.dx = Math.sin(v * 3) * 5; return;
     }
-    if (f.gesto) { f.gestoT += dt; if (f.gestoT < f.fimGesto) { f.q = roda(f.gesto, f.gestoT); f.pressa = f.pressaG || 1.6; f.objeto = f.objetoG || 0; if (f.objeto === 3) f.dy = -quica(f.gestoT * 7.85) * 8; return; } f.gesto = null; }
-    else if ((f.espera -= dt) <= 0) { f.espera = 1 + Math.random() * 2.2; const n = Math.random(), g = vez === f.lado && n < .55 ? PENSA : n < .2 ? OLHA[f.lado] : GESTOS[f.nj][Math.random() * GESTOS[f.nj].length | 0]; f.gestoT = 0; f.gesto = g[0]; f.fimGesto = g[1]; f.pressaG = g[2]; f.objetoG = g[3] || 0; }
+    if (f.gesto) { f.gestoT += dt; if (f.gestoT < f.fimGesto) { f.q = roda(f.gesto, f.gestoT); f.pressa = f.pressaG || 1.6; f.objeto = f.objetoG || 0; if (f.objeto === 3) f.dy = -quica(f.gestoT * 7.85) * 8; else if (f.objeto === 4) { f.dy = -arco(f.gestoT, .04, .34) * 6; f.objeto = 0; } return; } f.gesto = null; }
+    else if ((f.espera -= dt) <= 0) { f.espera = 3 + Math.random() * 4; const n = Math.random(), g = vez === f.lado && n < .55 ? PENSA : n < .2 ? OLHA[f.lado] : GESTOS[f.nj][Math.random() * GESTOS[f.nj].length | 0]; f.gestoT = 0; f.gesto = g[0]; f.fimGesto = g[1]; f.pressaG = g[2]; f.objetoG = g[3] || 0; }
     /* Respira, balança e troca o peso de uma perna para a outra. A cabeça e as mãos seguem com atraso. */
-    if ((f.trocaPeso -= dt) <= 0) { f.trocaPeso = 1.6 + Math.random() * 2.6; f.peso = f.peso ? 0 : Math.random() < .5 ? 1 : -1; }
-    f.q = Q.parado0; ex[1] = -Math.sin(v * fr) * ar; ex[0] = Math.max(0, Math.sin(v * fr + 2.6)) * .9; ex[2] = Math.sin(v * fr * .5) * bal + f.peso * 1.6; ex[3] = Math.sin(v * fr * .5 - .9) * .7; ex[4] = Math.sin(v * fr - .8) * .8; ex[5] = -f.peso * 1.1; ex[16] = Math.sin(v * fr - 1.2) * 1.3; ex[20] = Math.sin(v * fr - 1.7) * 1.3; ex[15] = Math.sin(v * fr * .5 - 1) * 1.1; ex[19] = Math.sin(v * fr * .5 - 1.4) * 1.1; ex[12] = Math.sin(v * fr * 1.6); ex[10] = Math.sin(v * 1.3) * .8; if (f.peso > 0) ex[6] = 1; else if (f.peso) ex[8] = -1;
+    if ((f.trocaPeso -= dt) <= 0) { f.trocaPeso = 2.8 + Math.random() * 3.5; f.peso = f.peso ? 0 : Math.random() < .5 ? 1 : -1; }
+    /* Um pixel de fôlego no tronco; cabeça e mãos vão junto, um pouco depois. A cabeça quase não tomba: tombar entorta o cabelo. */
+    f.q = Q.parado0; ex[1] = -Math.sin(v * fr) * ar; ex[0] = Math.max(0, Math.sin(v * fr + 2.6)) * .8; ex[2] = Math.sin(v * fr * .5) * bal + f.peso * 1.2; ex[3] = Math.sin(v * fr * .5 - .9) * .5; ex[4] = Math.sin(v * fr - .8) * .8; ex[5] = -f.peso * .6; ex[16] = Math.sin(v * fr - 1.2) * 1.1; ex[20] = Math.sin(v * fr - 1.7) * 1.1; ex[15] = Math.sin(v * fr * .5 - 1) * .8; ex[19] = Math.sin(v * fr * .5 - 1.4) * .8; ex[12] = Math.sin(v * fr * 1.6); ex[10] = Math.sin(v * 1.3) * .8; if (f.peso > 0) ex[6] = 1; else if (f.peso) ex[8] = -1;
     if (pulo) f.dy = -quica(v * fr * .5) * pulo;
   }
   function festejar(f, t) {
@@ -528,7 +537,7 @@ aaaaaaaaaaab
     if (f.quarto) {                                          // quartos de volta exatos: o pixel continua inteiro
       const n = f.quarto, cs = n === 2 ? -1 : 0, sn = n === 1 ? 1 : n === 3 ? -1 : 0, voo = f.acao !== DERROTA && f.acao !== 16; g.setTransform(cs, sn, -sn, cs, x | 0, (voo ? y - 16 : y - 9) | 0); g.drawImage(r.cv, -CW / 2, voo ? -36 : -33); g.setTransform(1, 0, 0, 1, 0, 0); return;
     }
-    const e = r.esq, sx = f.sx * (1 - e * .7), sy = f.sy * (1 + e), w = Math.round(CW * sx), h = Math.round(CH * sy);
+    const sx = f.sx, sy = f.sy, w = Math.round(CW * sx), h = Math.round(CH * sy);
     if (f.esp) g.setTransform(-1, 0, 0, 1, (x | 0) * 2, 0);
     if (w === CW && h === CH) g.drawImage(r.cv, (x | 0) - CW / 2, (y | 0) - CH + 1); else g.drawImage(r.cv, (x | 0) - (w >> 1), (y | 0) + 1 - h, w, h);
     if (f.esp) g.setTransform(1, 0, 0, 1, 0, 0);
@@ -538,8 +547,10 @@ aaaaaaaaaaab
     if (!f.on) return; const r = R[i], largo = W >= 54, cx = (f.temMascote ? f.x - (largo ? 7 : 6) : f.x) | 0, x = cx + f.dx * folga, y = f.pe + f.dy, lado = f.esp ? -1 : 1;
     if (vez === i && cena === 'luta') { const e = calmo ? 0 : (T * 3 | 0) & 1; g.fillStyle = '#ffe27a'; g.fillRect(cx - 13 - e, f.pe - 1, 26 + e * 2, 3); g.fillRect(cx - 10, f.pe - 2, 20, 5); g.fillStyle = CAMPO_DE[i][1]; g.fillRect(cx - 11, f.pe, 22, 1); }
     const altura = f.dy - f.solo; sombra((cx + f.dx * folga * .9) | 0, f.pe + f.solo | 0, f.quarto === 3 && altura > -4 ? 30 : Math.max(8, 20 + altura * .5 | 0) + (f.sx > 1.3 ? 8 : 0));
-    /* Rápido demais para o olho: o corpo deixa dois rastros. */
-    const { gx, gy } = r; if (!calmo && Math.abs(r.vx) + Math.abs(r.vy) > 95 && f.acao) { g.globalAlpha = .16; carimbar(f, r, gx[5], gy[5]); g.globalAlpha = .32; carimbar(f, r, gx[2], gy[2]); g.globalAlpha = 1; } for (let k = NG - 1; k > 0; k--) { gx[k] = gx[k - 1]; gy[k] = gy[k - 1]; } gx[0] = x; gy[0] = y;
+    /* Rápido demais para o olho: o corpo deixa dois rastros. Só no arremesso, no voo e na queda do alto; num pulinho eles borram o desenho.
+       Quem acaba de entrar começa sem histórico, para o rastro não nascer onde ele estava antes. */
+    const { gx, gy } = r; if (r.novo) { r.novo = false; gx.fill(x); gy.fill(y); }
+    if (!calmo && f.acao && (Math.abs(r.vx) > 150 || Math.abs(r.vy) > 300 && (f.acao === ENTRA || f.acao === ATACA))) { g.globalAlpha = .16; carimbar(f, r, gx[5], gy[5]); g.globalAlpha = .32; carimbar(f, r, gx[2], gy[2]); g.globalAlpha = 1; } for (let k = NG - 1; k > 0; k--) { gx[k] = gx[k - 1]; gy[k] = gy[k - 1]; } gx[0] = x; gy[0] = y;
     const mx = x + (r.mx - CW / 2) * lado, my = y + r.my - CH + 1;
     if (f.item === 5 && !f.quarto) coisa(5, x + lado * (f.q === Q.desce ? 17 : 2), f.q === Q.desce ? y - 8 : y + Math.min(r.my, r.ny) - CH - 5);
     const atras = f.item >= 0 && f.item !== 5 && (f.q === Q.arma2 || f.q === Q.arma1 || f.esp); if (atras && !f.quarto) coisa(f.item, mx - 4 * lado, my - 6);
@@ -567,7 +578,7 @@ aaaaaaaaaaab
     else if (a === APANHA || a === CHOCA || a === 12) { n = 5; dx = (v * 24 | 0) & 1; }
     else if (a === DERROTA) n = f.t < .6 ? 5 : v % 2 < 1 ? 1 : 3;
     else if (a === ATACA && f.t > .3) { const q = quica(v * 10); n = 4; dy = -q * 7; }
-    else { const q = v % 6; n = q > 4.2 && q < 5.6 ? ((q * 9 | 0) & 1 ? 2 : 0) : q > 2 && q < 2.13 ? 3 : v % 1 < .5 ? 0 : 1; if (q > 3 && q < 3.4) { n = 4; dy = -arco(q, 3, 3.4) * 6; } }
+    else { const q = v % 6; n = q > 4.2 && q < 5.6 ? ((q * 9 | 0) & 1 ? 2 : 0) : q > 2 && q < 2.13 ? 3 : v % 1.5 < .75 ? 0 : 1; if (q > 3 && q < 3.4) { n = 4; dy = -arco(q, 3, 3.4) * 6; } }
     const px0 = mx + dx | 0; sombra(px0, f.pe, 14 + dy * .5 | 0); if (vira) g.setTransform(-1, 0, 0, 1, px0 * 2, 0); g.drawImage(masc[i], n * MW, 0, MW, MH, px0 - 10, f.pe + 1 - MH + dy | 0, MW, MH); if (vira) g.setTransform(1, 0, 0, 1, 0, 0);
   }
   function desenharBalao(f, i) {
@@ -688,7 +699,7 @@ aaaaaaaaaaab
       document.addEventListener('visibilitychange', () => { visivel = !document.hidden; acordar(); });
       medirTela();
     },
-    cena(n) { cena = n; L[1].on = n !== 'atelie' && L[1].cod !== '0'; vez = -1; cenaT = 4; for (const f of L) { f.acao = PARADO; f.tonto = 0; f.quarto = 0; f.esp = false; f.gesto = null; f.postura = ''; f.prox = 0; f.balao = 0; f.mancha = 0; f.agenda = 0; f.digita = 0; f.ot = 1; f.junto = f.quaseBateu = f.posou = false; f.corre = 0; } tk.fill(-1); pt.set(pd); powT = 0; choqueT = 0; aoBater = null; if (n !== 'luta') vidaMax = 0; medirTela(); }, glifo,
+    cena(n) { cena = n; L[1].on = n !== 'atelie' && L[1].cod !== '0'; vez = -1; cenaT = 4; for (const f of L) { f.acao = PARADO; f.tonto = 0; f.quarto = 0; f.esp = false; f.gesto = null; f.postura = ''; f.prox = 0; f.balao = 0; f.mancha = 0; f.agenda = 0; f.digita = 0; f.ot = 1; f.junto = f.quaseBateu = f.posou = false; f.corre = 0; } tk.fill(-1); pt.set(pd); powT = 0; choqueT = 0; aoBater = null; R[0].novo = R[1].novo = true; if (n !== 'luta') vidaMax = 0; medirTela(); }, glifo,
     lutador(i, cod, entrar) {
       const f = L[i], a = lerAvatar(cod); f.cod = cod; f.on = true; vestirLutador(i, cod);
       f.golpe = a[CAMPO.golpe]; f.festa = a[CAMPO.festa]; f.nj = a[CAMPO.jeito]; f.jeito = TEMPERAMENTOS[f.nj]; f.voz = a[CAMPO.voz]; f.bicho = a[CAMPO.mascote]; if (entrar) agir(i, ENTRA); acordar();
@@ -713,7 +724,14 @@ aaaaaaaaaaab
     castigo(fim) { aoBater = fim; relampago(0); setTimeout(() => L[1].on && cena === 'luta' && relampago(1), 260); },
     demonstrar(festa) { palavra = 'letra'; agir(0, festa ? FESTA : ATACA); if (festa) { const f = L[0], n = ++vezFesta; setTimeout(() => { if (n === vezFesta && cena === 'atelie' && f.acao === FESTA) { f.acao = PARADO; f.quarto = 0; f.esp = false; } }, 2400); } },
     /* Peça nova: um gesto que mostra onde ela está. */
-    mostrarPeca(id) { const f = L[0], k = { cabelo:TR.coca, chapeu:TR.coca, corChapeu:TR.coca, corCabelo:TR.coca, baixo:TR.pezinho, corBaixo:TR.pezinho, pes:TR.pezinho, corPes:TR.pezinho, topo:TR.forca, corTopo:TR.forca, costas:TR.poli, corCostas:TR.poli, corpo:TR.forca, mascote:TR.aponta }[id]; if (calmo) return; if (id === 'mascote' && f.bicho) { Som.mascote(f.bicho); f.corre = 1.5; } if (id === 'voz') { f.falou = -9; falar(f, 'oi'); agir(0, REAGE.provoca); return; } if (k) { f.acao = PARADO; f.quarto = 0; f.gesto = k; f.gestoT = 0; f.fimGesto = 1; f.pressaG = 2; f.objetoG = 0; f.digita = 0; } else agir(0, REAGE.gira); acordar(); },
+    /* Rosto e pele: um pulinho e fica de frente, parado, para a escolha ser vista. Girar mostraria as costas.
+       Clicar de novo enquanto o gesto ainda está no ar só o estica: trocar de cor em sequência não reinicia o movimento. */
+    mostrarPeca(id) {
+      const f = L[0], rosto = id === 'pele' || id === 'olhos' || id === 'boca' || id === 'rosto', k = rosto ? TR.posa : { cabelo:TR.coca, chapeu:TR.coca, corChapeu:TR.coca, corCabelo:TR.coca, baixo:TR.pezinho, corBaixo:TR.pezinho, pes:TR.pezinho, corPes:TR.pezinho, topo:TR.forca, corTopo:TR.forca, costas:TR.poli, corCostas:TR.poli, corpo:TR.forca, mascote:TR.aponta }[id];
+      if (calmo) return; if (id === 'mascote' && f.bicho) { Som.mascote(f.bicho); f.corre = 1.5; } if (id === 'voz') { f.falou = -9; falar(f, 'oi'); agir(0, REAGE.provoca); return; }
+      if (k && f.acao === PARADO && f.gesto === k && f.gestoT < f.fimGesto) { f.fimGesto = f.gestoT + (rosto ? 1.3 : 1); return acordar(); }
+      if (k) { f.acao = PARADO; f.quarto = 0; f.gesto = k; f.gestoT = 0; f.fimGesto = rosto ? 1.3 : 1; f.pressaG = 2; f.objetoG = rosto ? 4 : 0; f.digita = 0; f.espera = 3 + Math.random() * 2; } else agir(0, REAGE.gira); acordar();
+    },
     /* Figura do golpe para a tela de personalização. */
     icone(i) { return i === 0 ? letra('a') : FX.golpe[i] || (FX.icoRaio ??= doMapa(`
 ....yyy
