@@ -102,7 +102,7 @@ function icone(nome) {
   for (let y = -1; y <= m.length; y++) for (let x = -1; x <= larg; x++) { if (tem(x, y)) ret(g, TINTAS[m[y][x]], x + x0, y + y0, 1, 1); else if (tem(x - 1, y) || tem(x + 1, y) || tem(x, y - 1) || tem(x, y + 1)) ret(g, '#1a1424', x + x0, y + y0, 1, 1); }
   c.className = 'icone'; c.style.setProperty('--n', n); return c;
 }
-const SONS = ['Sem som', 'Som baixo', 'Som alto'], mostrarSom = (b = $('som')) => b.replaceChildren(icone('som' + perfil.som), SONS[perfil.som]);
+const SONS = ['Sem som', 'Som baixo', 'Som alto'], mostrarSom = (b = $('som')) => { b.replaceChildren(icone('som' + perfil.som), SONS[perfil.som]); b.title = SONS[perfil.som]; };
 const trocarSom = b => { perfil.som = (perfil.som + 1) % 3; Som.nivel = perfil.som; Som.abrir(); mostrarSom(b); Som.acerto(); salvar(); };
 const descrever = c => `${JOGOS[c.jogo].n}${c.jogo === 'palpite' ? ` de ${c.n} letras` : ''}, ${c.v} vidas`;
 
@@ -120,7 +120,7 @@ ARTES.campanha = [6, (g, q) => { ret(g, '#c8437c', 0, 0, 42, 42); const cod = BO
 function arte(c, k, q = 99) { const g = c.getContext('2d'); ret(g, '#0e1a4c', 0, 0, 42, 42); ARTES[k][1](g, q); }
 let apontada = '', passoArte = 0; const pararArte = () => { clearInterval(passoArte); passoArte = 0; }; const portas = () => $(tela === 'campanha' ? 'duelos' : 'portas');
 function porta(k, i, resumo, abrir) {
-  const b = el('button', { className:'porta', type:'button', onclick:abrir, onpointerenter:() => apontar(k), onfocus:() => apontar(k) }, novaTela(42, 42), el('span', {}, el('strong', { textContent:JOGOS[k]?.n || 'Campanha' }), el('small', { textContent:resumo })));
+  const b = el('button', { className:'porta', type:'button', onclick:abrir, onpointerenter:() => apontar(k), onfocus:() => apontar(k) }, novaTela(42, 42), el('span', {}, el('strong', { textContent:JOGOS[k]?.n || 'Campanha' }), el('small', { textContent:resumo }), ...(k === 'campanha' ? [] : [el('em')])));
   b.dataset.jogo = k; b.style.setProperty('--i', i); return b;
 }
 /* Uma porta de cada vez, pelo mouse ou pelas setas. É ela que o Enter abre. */
@@ -141,9 +141,10 @@ const LINHAS = [
 ];
 function desenharInicio() {
   const d = $('portas'), vez = daVezNaCampanha(), n = feitos();
-  if (!d.children.length) { const c = porta('campanha', 0, '', abrirCampanha); c.classList.add('larga'); c.querySelector('span').append(el('span', { className:'passos' }, ...BOTS.map(() => el('i')))); d.append(c, ...EM_ORDEM.map((k, i) => porta(k, i + 1, RESUMOS[k], () => preparar(k)))); }
-  d.querySelector('.larga small').textContent = n === BOTS.length * 3 ? 'Completa' : n ? `${BOTS[vez].n}: ${vencidos(vez)} de 3 vitórias` : 'Vença os sete adversários'; [...d.querySelectorAll('.passos i')].forEach((e, i) => { e.className = perfil.camp[i] === '7' ? 'cheia' : i === vez ? 'vez' : ''; });
-  apontar(perfil.porta, true); mostrarSom(); $('meuNome').textContent = perfil.n; desenharNivel();
+  if (!d.children.length) { const c = porta('campanha', 0, '', abrirCampanha); c.classList.add('larga'); c.querySelector('span').append(el('p', { className:'passos' }, ...BOTS.map(() => el('i')))); d.append(c, ...EM_ORDEM.map((k, i) => porta(k, i + 1, RESUMOS[k], () => preparar(k)))); }
+  d.querySelector('.larga small').textContent = n === BOTS.length * 3 ? 'Completa' : n ? `${BOTS[vez].n}: ${vencidos(vez)}\u00a0de\u00a03` : 'Vença os sete adversários'; [...d.querySelectorAll('.passos i')].forEach((e, i) => { e.className = perfil.camp[i] === '7' ? 'cheia' : i === vez ? 'vez' : ''; });
+  for (const b of d.querySelectorAll('.porta:not(.larga)')) { const v = perfil.e.j[b.dataset.jogo].v; b.querySelector('em').textContent = v ? plural(v, 'vitória', 'vitórias') : ''; }
+  apontar(perfil.porta, true); mostrarSom(); acertarHora(); $('meuNome').textContent = perfil.n; desenharNivel();
   const c = perfil.copa; $('continua').hidden = !c; if (c) $('continua').textContent = `Continuar campeonato: ${FASES[c.f].toLowerCase()}`; if (lutaPronta) adiantarMontagem();
 }
 /* Campeonato em andamento é de um jogo só: quem abre outro jogo cai em Máquina, e o campeonato fica guardado. */
@@ -163,13 +164,15 @@ function desenharCampanha() {
   $('feitos').textContent = `${feitos()} de ${BOTS.length * 3} vitórias`; $('qualAdv').textContent = `Adversário ${advers + 1} de ${BOTS.length}`; $('nomeAdv').textContent = b.n;
   $('falta').textContent = !faltam.length ? 'Vencido nos três jogos' : faltam.length === 3 ? 'Vença os três jogos para passar' : `Falta vencer: ${faltam.map(k => JOGOS[k].n).join(' e ')}`;
   if (!d.children.length) d.append(...EM_ORDEM.map((k, i) => porta(k, i, '', () => jogarCampanha(k))));
-  [...d.children].forEach((e, i) => { const k = EM_ORDEM[i], ok = venceuNo(advers, k); e.classList.toggle('feita', !!ok); e.querySelector('small').textContent = `${k === 'palpite' ? `${letras} letras, ` : ''}${vidas} vidas`; e.querySelector('.icone')?.remove(); if (ok) e.append(icone('certo')); });
+  [...d.children].forEach((e, i) => { const k = EM_ORDEM[i], ok = venceuNo(advers, k); e.classList.toggle('feita', !!ok); e.querySelector('small').textContent = `${k === 'palpite' ? `${letras} letras, ` : ''}${vidas} vidas`; e.querySelector('em').textContent = ok ? 'Vencido' : ''; e.querySelector('.icone')?.remove(); if (ok) e.append(icone('certo')); });
   apontar(faltam[0] || 'palpite', true); if (lutaPronta) adiantarMontagem();
 }
 /* Onde começa a cabeça (ou o chapéu) na figura: cada tipo físico tem uma altura. */
 const topos = new Map(), topoDe = cod => { if (!topos.has(cod)) { const s = sprite(cod), d = s.getContext('2d').getImageData(0, 0, s.width, s.height).data; let i = 3; while (i < d.length && !d[i]) i += 4; topos.set(cod, (i >> 2) / s.width | 0); } return topos.get(cod); };
 /* Rosto num quadrado. Quem ainda não foi enfrentado aparece só em silhueta. */
 function retrato(cod, escuro) { const c = novaTela(20, 20), g = c.getContext('2d'); g.drawImage(sprite(cod), -6, 2 - topoDe(cod)); if (escuro) { g.globalCompositeOperation = 'source-in'; ret(g, '#0a133d', 0, 0, 20, 20); } return c; }
+/* Só o rosto, para a barra de título de cada grade. */
+const cabeca = cod => { const c = novaTela(14, 14), s = sprite(cod); c.getContext('2d').drawImage(s, 7 - (s.width >> 1), -5 - topoDe(cod)); return c; };
 function jogarCampanha(k) { const [n, v] = NA_CAMPANHA[advers]; Som.abrir(); contraMaquina(advers, { jogo:k, n, v, camp:advers }); }
 /* Nenhuma linha muda de lugar. No campeonato em andamento, a chave ocupa o lugar das regras, que já estão decididas. */
 function desenharPreparo() {
@@ -193,12 +196,15 @@ function desenharQuem() {
 const escolherEm = (f, i) => { marcar(f, i); f.querySelectorAll('.op').forEach((b, k) => { b.tabIndex = k === i ? 0 : -1; }); };
 /* Setas no menu: para cima e para baixo trocam de linha; para os lados, trocam a opção. */
 function andarNoMenu(tecla) {
-  const linhas = [...$(tela).querySelectorAll('#continua,nav,.porta:last-child,header,fieldset,.andar,#jogar')].map(l => l.matches('.porta') ? [...l.parentNode.children] : l.matches('button') ? [l] : [...l.querySelectorAll('button')].filter(b => !b.matches(':disabled'))).filter(l => l.length && l[0].offsetParent);
+  const linhas = [...$(tela).querySelectorAll('#continua,.porta:last-child,#barra,header,fieldset,.andar,#jogar')].map(l => l.matches('.porta') ? [...l.parentNode.children] : l.matches('button') ? [l] : [...l.querySelectorAll('button')].filter(b => !b.matches(':disabled'))).filter(l => l.length && l[0].offsetParent);
   const foco = document.activeElement, y = linhas.findIndex(l => l.includes(foco)), escolhida = l => l.find(b => b.matches('[aria-pressed=true],.esta')) || l.find(b => b.dataset.jogo === perfil.jogo) || l[0];
-  if (y < 0) return escolhida(linhas.at(-1)).focus();
+  if (y < 0) return (linhas.flat().find(b => b.matches('.esta')) || escolhida(linhas.at(-1))).focus();
   const passo = /Right|Down/.test(tecla) ? 1 : -1; if (/Up|Down/.test(tecla)) return escolhida(linhas[(y + passo + linhas.length) % linhas.length]).focus();
   const l = linhas[y], b = l[(l.indexOf(foco) + passo + l.length) % l.length]; b.focus(); if (b.classList.contains('op')) b.click();
 }
+/* As horas, na barra do pé. */
+function acertarHora() { const h = new Date(); $('hora').textContent = [h.getHours(), h.getMinutes()].map(n => String(n).padStart(2, '0')).join(':'); }
+setInterval(() => { if (tela === 'inicio' && !document.hidden) acertarHora(); }, 10000);
 /* Nível e quantas vitórias já contam para o próximo. */
 function marcasDeNivel() {
   const n = nivelCom(perfil.v), b = el('span', { className:'marcas' }); for (let i = vitoriasPara(n); i < vitoriasPara(n + 1); i++) b.append(el('i', { className:i < perfil.v ? 'cheia' : '' }));
@@ -321,7 +327,7 @@ function comecar(cfg) {
 function entrarNaLuta() {
   const T = !turno(), caca = P.jogo === 'caca'; montarLuta(); if (T) { abrirPalavras(P.n, PALAVRAS); montarCasas(P.n); } tab = null; digitadas = [];
   $('sair').style.visibility = ''; $('mesa').hidden = !T; $('tabuleiro').hidden = T; $('teclado').hidden = caca; $('tabuleiro').className = P.jogo; $('casas').replaceChildren(); $('lista').replaceChildren(); $('pista').textContent = ''; $('tempo').className = ''; teclas.enter.textContent = T ? 'Enviar' : 'Limpar'; $('nomeA').classList.remove('vez'); $('nomeB').classList.remove('vez');
-  $('nomeA').textContent = nome(0); $('nomeB').textContent = nome(1); $('painel').hidden = true; $('emojis').hidden = true; $('mesa').classList.toggle('igual', local()); grades.forEach((q, i) => { q.nome.textContent = nome(i); q.caixa.classList.toggle('maior', !i); });
+  $('nomeA').textContent = nome(0); $('nomeB').textContent = nome(1); $('painel').hidden = true; $('emojis').hidden = true; $('mesa').classList.toggle('igual', local()); grades.forEach((q, i) => { q.nome.replaceChildren(cabeca(P.j[i].a), nome(i)); q.caixa.classList.toggle('maior', !i); });
   $('relogio').textContent = ''; clearInterval(relogioId); relogioId = setInterval(tique, 200); for (const q of grades) { q.caixa.classList.remove('espera'); q.linhas.forEach(l => { l.f.hidden = false; l.f.className = 'fila'; l.cs.forEach(limparCel); }); } pintarTeclas(); irPara('luta');   // a tela só aparece pronta, para o navegador medir uma vez só
 }
 const limparCel = b => { b.textContent = ''; b.className = ''; };
@@ -587,7 +593,7 @@ function vigiarRival(t) {
 }
 
 // ---------- janela
-function abrirJanela(titulo, conteudo, tipo = '') { const j = $('janela'); j.className = tipo; j.replaceChildren(el('h2', { id:'janelaTitulo', textContent:titulo }), ...conteudo); if (!j.open) j.showModal(); else j.querySelector('.forte,button')?.focus(); j.scrollTop = 0; }
+function abrirJanela(titulo, conteudo, tipo = '') { const j = $('janela'); j.className = tipo; j.replaceChildren(el('h2', { id:'janelaTitulo', textContent:titulo }), ...conteudo, el('button', { className:'x', textContent:'×', title:'Fechar (Esc)', 'aria-label':'Fechar', onclick:fecharJanela })); if (!j.open) j.showModal(); j.querySelector('.forte,button').focus(); j.scrollTop = 0; }
 function fecharJanela() { chamada = null; if ($('janela').open) $('janela').close(); }
 /* O que apaga alguma coisa pergunta antes, e o botão diz o que faz. */
 function confirmar(titulo, texto, fazer, acao) { abrirJanela(titulo, [el('p', { textContent:texto }), el('div', { className:'acoes' }, el('button', { textContent:'Voltar', onclick:fecharJanela }), el('button', { className:'forte', textContent:fazer, onclick:() => { fecharJanela(); acao(); } }))]); }
@@ -686,7 +692,7 @@ function demonstrar(id, i) { if (id === 'tecl') Som.ouvir(i); else if (id === 'f
 function fecharAtelie() { const n = $('campoNome').value; if (alvo === 'p2') perfil.p2.n = limparNome(n, 'Jogador 2'); else perfil.n = limparNome(n, 'Você'); salvar(); apresentar(); extraAtual = ''; irPara(alvo === 'p2' ? 'preparo' : 'inicio'); }
 
 // ---------- ligações
-$('jogar').onclick = jogar; $('personalizar').onclick = () => abrirAtelie('eu'); $('ajuda').onclick = () => regras(perfil.jogo); $('comoJoga').onclick = () => regras($('qual').dataset.jogo); $('volta').onclick = $('voltaCamp').onclick = () => irPara('inicio'); $('continua').onclick = () => { perfil.contra = 'copa'; salvar(); irPara('preparo'); }; $('verNumeros').onclick = abrirNumeros; $('voltar').onclick = fecharNumeros; $('pronto').onclick = fecharAtelie;
+$('jogar').onclick = jogar; $('personalizar').onclick = () => abrirAtelie('eu'); $('ajuda').onclick = () => regras(perfil.jogo); $('comoJoga').onclick = () => regras($('qual').dataset.jogo); $('volta').onclick = $('voltaCamp').onclick = () => irPara('inicio'); $('continua').onclick = () => { perfil.contra = 'copa'; salvar(); irPara('preparo'); }; $('verNumeros').onclick = abrirNumeros; $('voltar').onclick = fecharNumeros; $('pronto').onclick = $('fechaAtelie').onclick = fecharAtelie;
 $('som').onclick = () => trocarSom($('som'));
 $('desfazer').onclick = () => { if (!passado.length) return; trocar(passado.pop(), true); $('desfazer').disabled = !passado.length; desenharPecas(); Som.apaga(); salvar(); };
 $('sortear').onclick = () => { trocar(avatarAoAcaso((k, i) => liberada(perfil, k, i))); Arena.mostrarPeca('tudo'); desenharPecas(); Som.titulo(); salvar(); };
@@ -694,7 +700,7 @@ $('emojis').addEventListener('pointerdown', e => e.stopPropagation());
 $('abreEmojis').onclick = e => { abrirEmojis($('emojis').hidden); if (e.detail) e.currentTarget.blur(); };   // com o mouse, devolve o Enter às letras
 $('painel').onclick = adiantar;
 addEventListener('pointerdown', Som.abrir, { once:true, capture:true }); addEventListener('keydown', Som.abrir, { once:true, capture:true });
-addEventListener('click', e => { const b = e.target.closest?.('nav button,.grande,.porta,#campanha header button:not(.op),#ficha header button,#painel button,#voltar,#sair,#pronto,dialog button'); if (b && b.id !== 'som') Som.botao(); });
+addEventListener('click', e => { const b = e.target.closest?.('nav button,.x,.grande,.porta,#campanha header button:not(.op),#ficha header button,#painel button,#voltar,#sair,#pronto,dialog button'); if (b && b.id !== 'som') Som.botao(); });
 $('sair').onclick = e => { if (e.detail) $('sair').blur(); pausar(); };
 /* Saiu da aba no meio da partida: pausa sozinho, menos no online. */
 document.addEventListener('visibilitychange', () => { if (document.hidden && P && P.fase !== 'fim' && P.modo !== 'online' && !parouEm) pausar(); });
@@ -722,7 +728,7 @@ document.addEventListener('keydown', e => {
 });
 
 function iniciar(salvo) {
-  Som.nivel = perfil.som; Titulo.montar($('titulo')); for (const [id, n] of [['personalizar', 'camisa'], ['verNumeros', 'barras'], ['ajuda', 'livro'], ['comoJoga', 'livro'], ['volta', 'volta'], ['voltaCamp', 'volta'], ['jogar', 'jogar'], ['sair', 'pausa'], ['sortear', 'dado'], ['desfazer', 'desfazer'], ['pronto', 'tique'], ['voltar', 'volta']]) $(id).prepend(icone(n)); Arena.iniciar($('arena'));
+  Som.nivel = perfil.som; Titulo.montar($('titulo')); for (const [id, n] of [['personalizar', 'camisa'], ['verNumeros', 'barras'], ['ajuda', 'livro'], ['voltaCamp', 'volta'], ['jogar', 'jogar'], ['sair', 'pausa'], ['sortear', 'dado'], ['desfazer', 'desfazer'], ['pronto', 'tique']]) $(id).prepend(icone(n)); Arena.iniciar($('arena'));
   if (!salvo?.P) try { salvo = JSON.parse(sessionStorage.getItem(GUARDADA)); sessionStorage.removeItem(GUARDADA); } catch {}
   const s = salvo?.P;
   if (s && s.jogo && s.modo !== 'online' && s.fase !== 'fim') {
@@ -732,13 +738,14 @@ function iniciar(salvo) {
     else if (P.fase === 'joga' && !(P.d[0] && P.d[1])) { montarGrades(); pintarTeclas(); dizer(`Rodada ${P.r + 1}`); } else { P.placar.length > P.r && P.r++; comecarRodada(); }
     if (parouEm) pausar();
   }
-  else irPara('inicio');
+  else { irPara('inicio'); Arena.lutador(0, meuAvatar(), true); mostrarRival(true); }   // na abertura, os dois entram em cena
   ligarFora();
 }
-function ligarFora() { adiantarMontagem(); Sala.ligar(aoMudarSala); ligarConta(); }
+/* A partida é montada de antemão, mas só depois que a abertura termina de se mexer. Quem clicar antes não espera: ela é montada na hora. */
+function ligarFora() { setTimeout(adiantarMontagem, 1600); Sala.ligar(aoMudarSala); ligarConta(); }
 /* Recarregar a página no meio de uma partida não a perde: ela volta em pausa. Fechar a aba encerra. */
 const GUARDADA = CHAVE + '-partida', emAndamento = () => P && P.modo !== 'online' && P.fase !== 'fim' ? { P, t:agora() } : null;
 addEventListener('pagehide', () => { try { const s = emAndamento(); s ? sessionStorage.setItem(GUARDADA, JSON.stringify(s)) : sessionStorage.removeItem(GUARDADA); } catch {} });
 const quente = window.claude?.hot; quente?.snapshot?.(() => emAndamento() || { P:null });
-let comecou = false; const abrirJogo = d => { if (!comecou) { comecou = true; iniciar(d ?? quente?.data); } };
+let comecou = false; const abrirJogo = d => { if (!comecou) { comecou = true; $('app').classList.remove('cedo'); iniciar(d ?? quente?.data); } };
 if (quente?.ready) { quente.ready(abrirJogo); setTimeout(abrirJogo, 1500); } else abrirJogo();

@@ -7,6 +7,11 @@ Duelo de palavras com três jogos, feito para o computador. `index.html` é o jo
 - **Preparar:** contra quem, dificuldade, letras e vidas. Enter começa.
 - Campeonato em andamento aparece no título, com um botão para continuar.
 
+- **Barra de baixo:** Personagem, Estatísticas, Regras, nível, som e hora.
+- **Regras:** duas colunas, uma aba por assunto, sem rolagem no computador.
+
+O visual lembra as janelas de computador dos anos 90: barra de título, relevo de dois lados, mostrador de números e rolagem quadrada. Tudo foi desenhado para este jogo; não há ícone, logotipo nem fonte de nenhum sistema.
+
 ## Campanha
 Sete adversários, do mais fácil ao mais difícil: Dona Vírgula, Tia Reticência, Seu Trema, Zé Crase, Prof. Cedilha, Conde Aspas e Dr. Hífen. Vença cada um nos três jogos para abrir o seguinte. As vidas e o número de letras aumentam ao longo do caminho. O avanço fica salvo, e dá para voltar a quem já foi vencido.
 

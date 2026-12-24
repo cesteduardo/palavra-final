@@ -11,7 +11,7 @@
 <style>/*{{estilo}}*/</style>
 </head>
 <body>
-<div id="app" data-tela="inicio">
+<div id="app" class="cedo" data-tela="inicio">
 
   <header id="palco">
     <canvas id="arena" role="img" aria-label="Os dois personagens do duelo"></canvas>
@@ -21,15 +21,13 @@
 
   <!-- Tela de título: escolhe o jogo. -->
   <main id="inicio">
-    <section id="perfil" aria-label="Seu progresso"><strong id="meuNome"></strong><p id="nivel"></p><button id="continua" hidden></button></section>
-    <nav>
-      <button id="personalizar">Personagem</button>
-      <button id="verNumeros">Estatísticas</button>
-      <button id="ajuda">Regras</button>
-      <button id="som">Som</button>
-    </nav>
+    <button id="continua" hidden></button>
     <h1 id="titulo" aria-label="Palavra Final"></h1>
     <div id="portas" class="portas" role="group" aria-label="Escolha o jogo"></div>
+    <footer id="barra">
+      <nav><button id="personalizar">Personagem</button><button id="verNumeros">Estatísticas</button><button id="ajuda">Regras</button></nav>
+      <section id="perfil" aria-label="Seu progresso"><strong id="meuNome"></strong><p id="nivel"></p><button id="som">Som</button><time id="hora"></time></section>
+    </footer>
   </main>
 
   <!-- Campanha: sete adversários, três jogos contra cada um. -->
@@ -44,7 +42,7 @@
     <p id="quemEu" class="quem"></p>
     <p id="quemEle" class="quem"></p>
     <section id="ficha">
-      <header><button id="volta" title="Esc">Voltar</button><h2 id="qual"></h2><button id="comoJoga">Regras</button></header>
+      <header><h2 id="qual"></h2><button id="comoJoga" class="x" title="Regras" aria-label="Regras">?</button><button id="volta" class="x" title="Voltar (Esc)" aria-label="Voltar">×</button></header>
       <div class="par"><span aria-hidden="true">Contra</span><fieldset id="contra" class="trilho"><legend class="oculto">Contra</legend></fieldset></div>
       <div id="extra"></div>
       <div class="par" id="linhaLetras"><span aria-hidden="true">Letras</span><fieldset id="letras" class="trilho"><legend class="oculto">Letras</legend></fieldset></div>
@@ -73,18 +71,21 @@
   </main>
 
   <main id="atelie" hidden>
+    <header class="titulo"><h2>Personagem</h2><button id="fechaAtelie" class="x" title="Pronto (Esc)" aria-label="Pronto">×</button></header>
     <div id="topoAtelie">
       <label for="campoNome">Nome</label><input id="campoNome" maxlength="14" autocomplete="off" spellcheck="false">
       <button id="sortear">Sortear</button><button id="desfazer" disabled>Desfazer</button><button id="pronto" class="forte">Pronto</button>
     </div>
     <div id="guardados" role="group" aria-label="Personagens guardados"></div>
-    <div id="abas" class="trilho" role="group" aria-label="Partes do personagem"></div>
-    <div id="partes" role="group" aria-label="Detalhes"></div>
-    <div id="pecas"></div>
+    <div id="folhas">
+      <div id="abas" role="group" aria-label="Partes do personagem"></div>
+      <div id="folha" class="folha"><div id="partes" role="group" aria-label="Detalhes"></div><div id="pecas"></div></div>
+    </div>
   </main>
 
   <main id="numeros" hidden>
-    <header><h2 id="quem"></h2><button id="voltar" class="forte">Voltar</button><p id="progresso"></p></header>
+    <header class="titulo"><h2 id="quem"></h2><button id="voltar" class="x" title="Voltar (Esc)" aria-label="Voltar">×</button></header>
+    <p id="progresso"></p>
     <div id="blocos"></div>
     <div id="jogos"><div id="ultimas"></div></div>
     <p id="notaNum"></p>

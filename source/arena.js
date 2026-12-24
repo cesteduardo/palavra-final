@@ -4,7 +4,7 @@
    redesenhado (corpo.js) quando algum pixel mudaria de lugar.                            */
 
 const Arena = (() => {
-  const FUNDO = '#132561';
+  const FUNDO = '#c6cadf';
   /* Cada jogador tem a sua cor: o campo onde pisa, a sombra, o clarão da pancada e o campo de quem espera a vez. */
   const CAMPO_DE = [['#2f62d3', '#1e449c', '#7ba6fa', '#1f4497'], ['#c8437c', '#8a2a5a', '#f58db4', '#7c2c58']]; let divisa = 0, placaA = 0, placaB = 0;
   /* Fundo chapado: uma faixa escura para nome e vidas, um campo de cor para cada um. */
@@ -611,7 +611,7 @@ aaaaaaaaaaab
   function desenharMascote(f, i, mx) {
     let n = 0, dy = 0, dx = 0, vira = false; const v = T + f.fase * 3, a = f.acao;
     if (calmo) n = a === FESTA ? 4 : a === DERROTA ? 5 : 0;
-    else if (a === ENTRA) { const q = Math.max(0, 1 - f.t / .8); if (q > 0) { n = 6 + ((f.t * 14 | 0) & 1); dx = q * (W - mx + 16); dy = -((f.t * 14 | 0) & 1) * 2; vira = true; } }
+    else if (a === ENTRA) { const q = Math.max(0, 1 - f.t / .8); if (q > 0) { n = 6 + ((f.t * 14 | 0) & 1); const fora = cena === 'inicio'; dx = fora ? -q * (mx + 16) : q * (W - mx + 16); dy = -((f.t * 14 | 0) & 1) * 2; vira = !fora; } }
     else if (f.corre > 0) { n = 6 + ((v * 15 | 0) & 1); dx = f.bx; dy = -quica(v * 15) * 4; vira = f.corre > .75; }
     else if (a === FESTA || a === CURA || a === 18) { const q = quica(v * 8); dy = -q * 11; n = q > .35 ? 4 : 5; }
     else if (a === APANHA || a === CHOCA || a === 12) { n = 5; dx = (v * 24 | 0) & 1; }
@@ -722,7 +722,7 @@ aaaaaaaaaaab
     a.x = b.x = W >> 1;
     if (so) a.pe = Math.min(H - 3, 46 + (H - 50) * .2 | 0);
     else if (luta) { b.topoVidas = nome; b.pe = meio - 4; a.pe = H - 4; a.topoVidas = meio + nome; }
-    else { const pe = Math.max(150, Math.min(320, r.height * .28));   // o mesmo --chao do estilo.css
+    else { const pe = Math.max(170, Math.min(380, r.height * .35));   // o mesmo --chao do estilo.css
       a.pe = b.pe = H - Math.round(pe / px) - 7; a.x = Math.round(Math.max(28, W * .15)); b.x = W - a.x; montarTitulo(); }
     placaB = nome + vd; placaA = a.topoVidas + vd; divisa = b.pe + 4; if (luta || so) montarCampos();
     cv.parentElement.style.setProperty('--meio', meio * px + 'px');

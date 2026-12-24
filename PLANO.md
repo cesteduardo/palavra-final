@@ -12,7 +12,7 @@ O que já foi feito está marcado com **feito**. O resto está em ordem de prior
 | Enter depois de clicar numa opção não começava a partida | alta | **feito** |
 | Nas Cruzadas, Enter apagava o que foi digitado | alta | **feito**: agora avisa "Faltam letras" |
 | Os emojis cobriam a pista das Cruzadas | média | **feito**: abrem na barra do alto |
-| As regras abriam roladas até o fim e misturavam os três jogos | média | **feito**: abas, já no jogo escolhido |
+| As regras abriam roladas até o fim e misturavam os três jogos | média | **feito**: abas, já no jogo escolhido; duas colunas, sem rolagem no computador |
 | O menu pulava ao trocar de adversário | média | **feito**: a ficha tem altura fixa |
 | Recomeçar o campeonato e Sortear não tinham volta | média | **feito**: um pergunta antes, o outro tem Desfazer |
 | O resultado da rodada não dizia como continuar | média | **feito** |
@@ -29,6 +29,8 @@ O que já foi feito está marcado com **feito**. O resto está em ordem de prior
 **Partida (feito).** Personagens à esquerda e dois painéis: o tabuleiro de quem joga, com a altura toda, e ao lado o que ajuda a jogar (grade do oponente e teclado, lista de palavras ou pista).
 
 **Preparar (feito).** Uma ficha no meio dos dois: contra quem, dificuldade, letras e vidas. O adversário troca no pedestal conforme a escolha. Enter duas vezes começa a partida com as últimas opções.
+
+**Janelas dos anos 90 (feito).** Barra de título, relevo de dois lados, abas de pasta, mostrador de números e barra de baixo com nível, som e hora. Desenho próprio, sem nada copiado de outro sistema.
 
 **Mesmo estilo em tudo (feito).** Azul é você, rosa é o oponente, dourado é o que está escolhido e vermelho é a ação principal. Pausa, regras, resultado, partida, personagem e estatísticas usam as mesmas janelas e os mesmos raios.
 
@@ -50,6 +52,7 @@ O que já foi feito está marcado com **feito**. O resto está em ordem de prior
 - O som só é ligado no primeiro clique.
 - O relógio tem pausa de verdade: prazos, jogadas da máquina e passagens de turno esperam juntos.
 - O caça-palavras às vezes saía com menos de seis direções. Agora o montador confere e refaz.
+- A abertura ficou mais curta e as animações deixaram de andar em degraus.
 - Dois testes novos: `acaso.cjs`, que clica e digita ao acaso em todas as telas, e `carga.cjs`, que mede abertura e cliques.
 
 **Medido e descartado**
@@ -102,4 +105,5 @@ Pedido: melhorar o som de cada animal, de cada comemoração e de cada ataque. H
   - Comemorações: pulo 540276; giro 445963; dança 147597, 219267, 368607; mortal 585257 e 364690; deslize 187343; gigante 497092.
 
 **Depois**
-- Personalização: rodar `testes/jogo.test.cjs` com as mudanças acima. Nesta máquina, quatro casos de layout e contagem já falhavam antes (menu pelo teclado, corações iguais às vidas, campanha em 1280×600, estatísticas).
+- **Feito em 24/12/2026:** `testes/jogo.test.cjs` rodado com as mudanças acima e com o visual novo. Todos os casos passam, inclusive os quatro que falhavam.
+- Editar sempre em `source/` e montar com `node source/build.mjs`. O `index.html` é gerado; mudança feita nele se perde.

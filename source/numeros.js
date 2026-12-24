@@ -20,7 +20,7 @@ function cartaoJogo(k) {
 }
 function desenharNumeros() {
   const e = perfil.e, n = nivelCom(perfil.v), [tem, ha] = colecao(perfil), antes = perfil.v - e.v, u = [...e.u].map(Number), v = u.filter(Boolean).length;
-  $('quem').textContent = perfil.n; $('progresso').replaceChildren(...marcasDeNivel(), el('span', { textContent:`${faltam(vitoriasPara(n + 1) - perfil.v)} para o nível ${n + 1}` }));
+  $('quem').textContent = `Estatísticas de ${perfil.n}`; $('progresso').replaceChildren(...marcasDeNivel(), el('span', { textContent:`${faltam(vitoriasPara(n + 1) - perfil.v)} para o nível ${n + 1}` }));
   $('blocos').replaceChildren(bloco('Partidas', e.p), bloco('Vitórias', e.v), bloco('Aproveitamento', e.p ? parteDe(e.v, e.p) : null, '', '%'), bloco('Sequência', e.s, `melhor: ${FMT.format(e.m)}`), bloco('Títulos', perfil.tt), bloco('Peças', tem, `de ${ha}`));
   $('ultimas').hidden = !u.length; $('ultimas').replaceChildren(el('span', { textContent:'Últimas partidas' }), el('div', { role:'img', 'aria-label':`${plural(v, 'vitória', 'vitórias')} e ${plural(u.length - v, 'derrota', 'derrotas')} nas últimas ${u.length}` }, ...u.map((x, i) => { const b = el('b', { className:x ? 'v' : 'd', textContent:x ? 'V' : 'D' }); b.style.setProperty('--i', i); return b; })));
   const fim = $('ultimas'); $('jogos').replaceChildren(...Object.keys(JOGOS).map(cartaoJogo), fim);

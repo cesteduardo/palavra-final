@@ -5,22 +5,22 @@
 const Titulo = (() => {
   const CERTA = 'final', TENTATIVAS = ['fatal', 'sinal', 'funil', 'linha', 'canal', 'feira', 'filha', 'local', 'lapis'], quieto = matchMedia('(prefers-reduced-motion:reduce)');
   let letras = [], casas = [], leva = 0, relogio = 0, ultima = -1, aberto = false;
-  const mover = (e, q, ms, atraso = 0) => e.animate(q, { duration:ms, delay:atraso, fill:'backwards' });
+  const mover = (e, q, ms, atraso = 0) => e.animate(q.map(k => ({ easing:'ease-in-out', ...k })), { duration:ms, delay:atraso, fill:'backwards' });
   const pulo = (e, atraso, alto = 22) => mover(e, [{ transform:'none' }, { transform:'scale(1.12,.8)', offset:.18 }, { transform:`translateY(-${alto}%) scale(.92,1.12)`, offset:.48 }, { transform:'scale(1.1,.86)', offset:.8 }, { transform:'none' }], 420, atraso);
   const espera = (ms, n) => new Promise(r => setTimeout(() => n === leva && r(), ms));
   const vestir = (b, l, v) => { b.textContent = l; b.className = v < 0 ? 'vazia' : 'r' + v; };
   /* Vira a casa: fecha, troca letra e cor no meio, abre. */
   function virar(b, l, v, atraso) { const n = leva; mover(b, [{ transform:'none' }, { transform:'scaleY(.05)', offset:.46 }, { transform:'scaleY(.05)', offset:.54 }, { transform:'scaleY(1.14)', offset:.82 }, { transform:'none' }], 320, atraso); setTimeout(() => { if (n === leva) vestir(b, l, v); }, atraso + 160); }
   const mostrar = (w, atraso = 80) => { const v = avaliar(w, CERTA); casas.forEach((b, i) => virar(b, w[i], v[i], i * atraso)); };
-  const digitar = async (w, n) => { for (let i = 0; i < 5; i++) { vestir(casas[i], w[i], -1); mover(casas[i], [{ transform:'scale(.7)' }, { transform:'scale(1.14,1.08)', offset:.5 }, { transform:'none' }], 150); await espera(75, n); } };
+  const digitar = async (w, n) => { for (let i = 0; i < 5; i++) { vestir(casas[i], w[i], -1); mover(casas[i], [{ transform:'scale(.7)' }, { transform:'scale(1.14,1.08)', offset:.5 }, { transform:'none' }], 150); await espera(55, n); } };
   async function acertar(n) { mostrar(CERTA, 70); await espera(620, n); casas.forEach((b, i) => pulo(b, i * 55, 26)); Efeitos.faiscas(casas, .055, .12, 0); }
   const pronto = () => casas.forEach((b, i) => vestir(b, CERTA[i], 2));
 
   async function abertura(n) {
     casas.forEach(b => vestir(b, '', -1));
-    letras.forEach((e, i) => mover(e, [{ transform:'translateY(-170%) scale(.9,1.2)', opacity:0 }, { transform:'translateY(-120%) scale(.9,1.2)', opacity:1, offset:.1 }, { transform:'none', offset:.52 }, { transform:'scale(1.22,.62)', offset:.62 }, { transform:'translateY(-12%) scale(.94,1.1)', offset:.8 }, { transform:'none' }], 460, i * 60));
-    casas.forEach((b, i) => mover(b, [{ transform:'scale(0)' }, { transform:'scale(1.12)', offset:.7 }, { transform:'none' }], 200, 520 + i * 45));
-    await espera(1000, n); await digitar('farol', n); await espera(180, n); mostrar('farol'); await espera(1050, n); await acertar(n);
+    letras.forEach((e, i) => mover(e, [{ transform:'translateY(-170%) scale(.9,1.2)', opacity:0, easing:'ease-in' }, { transform:'translateY(-110%) scale(.9,1.2)', opacity:1, offset:.14, easing:'ease-in' }, { transform:'none', offset:.52, easing:'ease-out' }, { transform:'scale(1.2,.66)', offset:.64, easing:'ease-in-out' }, { transform:'translateY(-10%) scale(.95,1.08)', offset:.82, easing:'ease-in-out' }, { transform:'none' }], 480, i * 42));
+    casas.forEach((b, i) => mover(b, [{ transform:'scale(0)' }, { transform:'scale(1.12)', offset:.7 }, { transform:'none' }], 220, 380 + i * 40));
+    await espera(720, n); await digitar('farol', n); await espera(90, n); mostrar('farol', 60); await espera(820, n); await acertar(n);
   }
   async function brincar(n) {
     if (Math.random() < .35) { [...letras, ...casas].forEach((e, i) => pulo(e, i * 45, 16)); return; }
