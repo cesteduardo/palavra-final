@@ -29,6 +29,7 @@ O que se perde: o arquivo único que abre sem internet. A versão web do Godot f
 | `jogo.js`, `turnos.js`, `numeros.js`, `pagina.html`, `estilo.css` | telas com nós de interface e um tema no estilo do XP; fonte Jersey 10 (OFL) |
 | `sala.js` (online do claude.ai) | salas da Steam (GodotSteam) ou um servidor pequeno por WebSocket; a mesma conferência de jogadas de hoje |
 | `localStorage` | `user://perfil.json` no mesmo formato, com importação do perfil da versão web por um código de exportação |
+| `textos/*.json` (ver `PLANO-TRADUCAO.md`) | arquivos de tradução do Godot gerados por script a partir das mesmas chaves; listas de palavras e pistas de cada língua junto |
 
 ## Como provar que funciona igual
 

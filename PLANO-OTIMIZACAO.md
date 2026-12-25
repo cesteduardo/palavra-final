@@ -43,7 +43,7 @@ Pronto quando: a revisão automática de cortes não acha nada nos cinco tamanho
 1. **Música** própria ou CC0, com volume separado dos efeitos.
 2. **Opções**: volume de música e de efeitos, tela cheia, movimento reduzido, alto contraste.
 3. **Acessibilidade**: modo para daltônicos no Palpite (o verde e o amarelo ganham também um símbolo) e tamanho de letra.
-4. **Inglês.** Interface em português e inglês. O jogo em inglês precisa de outra lista de palavras e de outras pistas; medir o custo antes.
+4. **Inglês.** Decidido: o jogo sai em português e inglês. O caminho está em `PLANO-TRADUCAO.md`; a preparação do código (Fase A de lá) pode começar junto com a Fase 1 daqui.
 5. **Onde vender.** Steam no computador (pelo Godot, ver `PLANO-GODOT.md`, ou empacotando a versão web) e itch.io como primeiro teste. Decidir antes da Fase 3.
 6. **Online.** Hoje o duelo online só funciona dentro do claude.ai. Para vender, precisa de um servidor próprio ou das salas da Steam.
 7. **Conquistas.** Níveis, títulos e estatísticas já existem; mapear para conquistas da loja.

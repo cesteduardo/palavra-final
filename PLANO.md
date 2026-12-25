@@ -111,3 +111,4 @@ Pedido: melhorar o som de cada animal, de cada comemoração e de cada ataque. H
 ## Próximos planos (25/12/2026)
 - `PLANO-OTIMIZACAO.md`: estilo, visual e alto desempenho, em três fases, com as medidas de hoje e as metas. O objetivo é vender o jogo.
 - `PLANO-GODOT.md`: porte para o Godot depois das otimizações, funcionando da mesma maneira. Só plano por enquanto.
+- `PLANO-TRADUCAO.md`: o jogo também em inglês (decidido em 25/12). Textos fora do código, interface em inglês, listas de palavras e pistas próprias do inglês, e conferência com pseudotradução.
