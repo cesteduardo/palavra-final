@@ -107,8 +107,8 @@ background:linear-gradient(var(--xp-l) 0 3px,#2f7ff6 3px 24%,#1767ed 24% 56%,#0d
 .porta canvas,#qual canvas{width:calc(42*var(--z));height:calc(42*var(--z));image-rendering:pixelated;flex:none}.porta canvas{grid-area:2/1/4/2;margin-left:4px;border:3px solid;border-color:var(--xp-sombra) #fff #fff var(--xp-sombra);box-sizing:content-box}
 .porta small{grid-area:2/2;font-size:1em;line-height:1}.porta em{grid-area:3/2;align-self:end;padding-bottom:3px;font-style:normal;line-height:1;color:var(--fraco)}.porta .passos{grid-area:3/2;align-self:end;margin-bottom:5px}
 .porta{animation:chegaPorta .42s calc(var(--i)*55ms + .12s) cubic-bezier(.2,1.25,.4,1) backwards}@keyframes chegaPorta{from{transform:translateY(130%)}}
-/* O jogo escolhido sobe e a barra dele fica com o verde do botão Iniciar. */
-.porta.esta{--xp:#1f8f1c;--xp-e:#0f4f0e;transform:translateY(calc(var(--u)*-1.7));background:#f7f5ea}.porta.esta strong{background:linear-gradient(#8fe07c 0 3px,#4cbb41 3px 24%,#36a530 24% 56%,#2a9426 56% calc(100% - 4px),#145f12 calc(100% - 4px))}.porta:focus-visible{outline:none}
+/* O jogo escolhido sobe e a barra dele fica dourada, como tudo que está escolhido no jogo; o texto escuro garante a leitura no dourado. */
+.porta.esta{--xp:#c4861d;--xp-e:#7a520f;transform:translateY(calc(var(--u)*-1.7));background:#fffdf4}.porta.esta strong{color:var(--tinta);text-shadow:1px 1px 0 #fff3b8;background:linear-gradient(#fff3b8 0 3px,#ffe07a 3px 24%,#ffcf3f 24% 56%,#f2b632 56% calc(100% - 4px),#b9801a calc(100% - 4px))}.porta:focus-visible{outline:none}
 .porta:active:not(:disabled){transform:translateY(0);box-shadow:inset 3px 3px 0 var(--xp-sombra),inset -3px -3px 0 #fff,2px 3px 0 rgba(6,12,44,.5)}
 .porta canvas.icone{position:absolute;right:9px;top:8px;width:28px;height:28px;margin:0;border:0}
 /* Campanha: os adversários em fila no alto, o nome no meio e os três duelos embaixo. */
@@ -289,7 +289,7 @@ legend{padding:0 0 6px;text-align:left}
 #efeitos{position:fixed;left:0;top:0;z-index:9;pointer-events:none;image-rendering:pixelated}
 
 /* Estatísticas */
-#numeros{--ar:max(18px,(100% - 1080px)/2);overflow-y:auto;display:grid;gap:13px;align-content:start;padding-bottom:14px}
+#numeros{--ar:max(18px,(100% - 1080px)/2);overflow-y:auto;display:grid;gap:13px;grid-template-rows:auto auto auto minmax(auto,1fr) auto;padding-bottom:14px}   /* os cartões dos jogos crescem até o pé da janela, sem ficar menores que o conteúdo */
 #progresso{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;line-height:1;padding-top:5px}#progresso span:not(.marcas){color:var(--fraco)}
 /* Números em visores acesos. */
 #blocos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
@@ -388,6 +388,11 @@ dialog{width:min(92vw,720px);padding-bottom:28px;font-size:33px}dialog[open]{gap
 #palco.lado::after{left:calc(50% - 2px);right:auto;top:0;bottom:0;width:4px;height:auto}
 #palco.lado #nomeA{top:5px;left:5px;right:calc(50% + 5px)}#palco.lado #nomeB{top:5px;left:calc(50% + 5px);right:5px}
 }
+/* Estatísticas em tela média (1366 × 768, por exemplo): letra maior, para a janela não ficar com meia altura vazia. Acima de 1500 × 900 vale a regra própria. */
+@media (min-width:1200px) and (max-width:1499px) and (min-height:700px){.bloco{font-size:24px}.bloco strong{font-size:56px}.cartao h3{font-size:30px}.cartao dl,.cartao h4{font-size:23px}#ultimas b{width:36px;height:36px}#progresso{font-size:24px}#notaNum{font-size:22px}}
+@media (min-width:1500px) and (min-height:700px) and (max-height:899px){.bloco{font-size:24px}.bloco strong{font-size:56px}.cartao h3{font-size:30px}.cartao dl,.cartao h4{font-size:23px}#ultimas b{width:36px;height:36px}#progresso{font-size:24px}#notaNum{font-size:22px}}
+/* Antes da primeira partida não há últimas partidas: os cartões ficam compactos em vez de esticar. */
+#numeros:has(#ultimas[hidden]){grid-template-rows:none;align-content:start}
 
 </style>
 </head>

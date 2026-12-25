@@ -34,7 +34,19 @@ Pronto quando: a revisão automática de cortes não acha nada nos cinco tamanho
 - Feito: testes verdes. As três falhas antigas mediam a tela no meio de animações de entrada; agora esperam a tela assentar. 22 de 22 passam em três rodadas seguidas.
 - Feito no celular: abas do Personagem com ícone e nome inteiros, partes que quebram linha, retratos guardados sem corte.
 - Decidido em 25/12: no celular o jogo é jogado em pé. Feito: a partida com os personagens lado a lado numa faixa em cima (golpes, arremessos, voo de quem apanha e choque refeitos na horizontal), com os nomes inteiros. Feito também: Preparar (adversário em 2 × 2), Regras (abas que rolam de lado), Estatísticas (duas colunas), bandeja e retratos guardados. A revisão automática de cortes não acha nada em 390 × 844 e o teste de vãos passa nesse tamanho.
-- Falta: encaixe sem vazios no Personagem e nas Estatísticas, e a revisão heurística tela a tela.
+- Feito: Estatísticas sem meia janela vazia (letra maior em tela média; com partidas jogadas, os cartões descem até o pé da janela; antes da primeira partida, ficam compactos). No Personagem, o vazio só aparece em grupos com poucas peças, e aumentar as miniaturas obrigaria a rolar mais nos grupos grandes: ficou como está.
+- Revisão heurística (as dez de Nielsen), tela a tela:
+  1. Status visível: relógio, "Sua vez", o campo de quem joga aceso e a barra do nome dourada. Ok.
+  2. Linguagem do jogador: textos curtos e diretos. Ok.
+  3. Controle e saída: pausa com Esc, Desfazer no Personagem, Recomeçar campeonato pergunta antes. Ok.
+  4. Consistência: o jogo escolhido na tela inicial ficava verde enquanto o resto do jogo usa dourado para o que está escolhido. **Corrigido**: dourado em tudo. As janelas agora têm um estilo só.
+  5. Prevenção de erro: sair da partida avisa que ela não conta; Enter seguro não atravessa telas. Ok.
+  6. Reconhecer em vez de lembrar: miniaturas de perto e experimentar ao passar no Personagem. **Feito nesta rodada.**
+  7. Flexibilidade: tudo anda pelo teclado; no celular, toque. Ok.
+  8. Visual enxuto: cortes e vazios resolvidos. **Feito nesta rodada.**
+  9. Mensagens de erro: "Faltam letras", "Palavra não aceita". Ok.
+  10. Ajuda: regras por jogo e primeira partida guiada. Ok.
+  Pendentes que não são de tela: o caça-palavras depende da visão (leitor de tela não lê o tabuleiro) e o modo para daltônicos do Palpite (Fase 3).
 
 ## Fase 2: alto desempenho
 

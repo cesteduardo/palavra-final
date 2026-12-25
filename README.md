@@ -3,7 +3,7 @@
 Duelo de palavras com três jogos, feito para o computador. `index.html` é o jogo inteiro: abre sem internet e não busca nenhum arquivo.
 
 ## Menu
-- **Título:** uma fileira com a Campanha e os três jogos. O último usado já vem escolhido. Setas ou mouse trocam; Enter abre. Cada jogo é uma janela no azul do Windows XP, com sombra e cantos de cima arredondados; o escolhido fica com o verde do botão Iniciar. A barra de baixo é a barra de tarefas azul, com a bandeja do relógio à direita.
+- **Título:** uma fileira com a Campanha e os três jogos. O último usado já vem escolhido. Setas ou mouse trocam; Enter abre. Cada jogo é uma janela no azul do Windows XP, com sombra e cantos de cima arredondados; o escolhido sobe e fica com a barra dourada, como tudo que está escolhido no jogo. A barra de baixo é a barra de tarefas azul, com a bandeja do relógio à direita.
 - **Preparar:** contra quem, dificuldade, letras e vidas. Enter começa.
 - Campeonato em andamento aparece no título, com um botão para continuar.
 
