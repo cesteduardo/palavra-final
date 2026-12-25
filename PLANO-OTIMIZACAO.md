@@ -1,0 +1,54 @@
+# Plano de otimização: estilo, visual e alto desempenho
+
+Escrito em 25/12/2026. O objetivo é vender o jogo, então acabamento, clareza e desempenho contam como parte do produto. Quando duas metas brigam, vale esta ordem: estética, depois desempenho, depois tamanho.
+
+## Onde estamos (medido nesta máquina, Chromium sem placa de vídeo)
+
+| O quê | Hoje | Como foi medido |
+|---|---|---|
+| Arquivo | 818 KB, 394 KB com gzip; os sons gravados são 207 KB disso | `node source/build.mjs` |
+| Página pronta | 110 a 128 ms; 404 ms com o processador 4× mais lento | `testes/carga.cjs 1` e `4` |
+| Tarefa longa na abertura | uma só, de 210 a 250 ms, com o processador 4× mais lento | `testes/carga.cjs 4` |
+| Abrir Personagem | 62 a 93 ms com o processador 4× mais lento | `testes/carga.cjs 4` |
+| Quadro da arena | 0,6 ms; 2,1 ms com o processador 4× mais lento | `testes/desempenho.cjs` |
+| Tela de título, 4× mais lento | 0 a 1 quadro perdido em 360 | `testes/desempenho.cjs titulo` |
+| Testes do jogo | 3 casos falham há tempo: campanha em 1280×600, corações iguais às vidas, menu pelo teclado (oscila) | `testes/jogo.test.cjs` |
+
+Interface, pela revisão automática de cortes (todas as telas, cinco tamanhos) e pelas fotos:
+- No computador, nenhum texto cortado. O que pesa é o encaixe: Personagem e Estatísticas usam só a metade de cima da janela, com miniaturas pequenas e um vazio grande embaixo.
+- No celular: abas do Personagem espremidas ("Corp", "Tronc", "Golp"), nomes com reticências na partida, "Campeonato" e as abas das Regras vazando, "Aproveitamento" vazando nas Estatísticas, e a coluna dos personagens estreita demais na partida.
+- Estilo misto: a tela inicial está no azul do Windows XP; as outras janelas seguem no cinza do Windows 98.
+
+## Fase 1: acabamento que se vê
+
+1. **Um estilo só.** Levar o azul do XP (barra de título azul, moldura azul, corpo bege, botão verde no que inicia) para todas as janelas: preparar, pausa, regras, resultado, Personagem, Estatísticas e as barras da partida. Um conjunto único de cores e relevos no topo do CSS; o cinza sai.
+2. **Encaixe sem vazios.** No Personagem, miniaturas maiores sempre que a coluna tiver espaço, e o personagem da esquerda centrado no pedestal. Estatísticas ocupando a janela, com os números maiores. Nenhuma janela com meia tela vazia.
+3. **Cortes no celular.** Abas só com ícone quando não couber o nome, nomes que diminuem a letra antes de cortar, opções que quebram linha, e uma coluna de personagens que não fique estreita. Ou declarar o jogo só para computador no lançamento e esconder o que não cabe; decidir antes de começar.
+4. **Revisão heurística tela a tela** (as dez de Nielsen): status sempre visível, sair e desfazer em todo lugar, prevenção de erro, consistência entre telas, ajuda onde há dúvida. Cada achado vira um item com foto de antes e depois.
+5. **Testes verdes.** Consertar os três casos que falham, para que um teste vermelho volte a significar algo.
+
+Pronto quando: a revisão automática de cortes não acha nada nos cinco tamanhos, o teste de vãos passa, e as fotos de todas as telas mostram o mesmo estilo.
+
+## Fase 2: alto desempenho
+
+1. **Abertura.** Quebrar a tarefa longa: montar primeiro só o que a tela inicial mostra e adiar o resto (lista de palavras aceitas, peças de personagem, miniaturas) para depois da primeira imagem. Meta: página pronta em menos de 250 ms com o processador 4× mais lento e nenhuma tarefa acima de 50 ms.
+2. **Personagem.** Desenhar só as miniaturas que estão visíveis e guardar as já desenhadas. Meta: abrir em menos de 30 ms a 4×.
+3. **Quadros.** Orçamento de 4 ms por quadro a 4×, zero quadros perdidos. Animação de interface só com transform e opacity; `contain` nas janelas que não mudam de tamanho; nada de will-change espalhado.
+4. **Memória e bateria.** Medir a memória numa partida longa e num campeonato inteiro. Repouso a 30 quadros por segundo e parada com a aba oculta já existem; manter.
+5. **Tamanho.** Testar os sons a 40 kbps e a fonte só com as letras usadas, sem perda que se perceba. Meta: menos de 700 KB.
+6. **Orçamento vigiado.** `carga.cjs` e `desempenho.cjs` passam a falhar quando um número passa da meta, para nenhuma mudança piorar o jogo sem que se perceba.
+
+## Fase 3: produto para vender
+
+1. **Música** própria ou CC0, com volume separado dos efeitos.
+2. **Opções**: volume de música e de efeitos, tela cheia, movimento reduzido, alto contraste.
+3. **Acessibilidade**: modo para daltônicos no Palpite (o verde e o amarelo ganham também um símbolo) e tamanho de letra.
+4. **Inglês.** Interface em português e inglês. O jogo em inglês precisa de outra lista de palavras e de outras pistas; medir o custo antes.
+5. **Onde vender.** Steam no computador (pelo Godot, ver `PLANO-GODOT.md`, ou empacotando a versão web) e itch.io como primeiro teste. Decidir antes da Fase 3.
+6. **Online.** Hoje o duelo online só funciona dentro do claude.ai. Para vender, precisa de um servidor próprio ou das salas da Steam.
+7. **Conquistas.** Níveis, títulos e estatísticas já existem; mapear para conquistas da loja.
+8. **Página da loja**: capturas, vídeo curto e descrição.
+
+## Ordem
+
+Fase 1, depois Fase 2, depois Fase 3. A Fase 2 pode começar pela abertura enquanto a Fase 1 ainda revisa telas, porque mexem em partes diferentes do código. Cada item sai testado e publicado, com as medidas de antes e depois neste arquivo e no `DESEMPENHO.md`.

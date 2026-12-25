@@ -4,43 +4,43 @@ Todas as gravações abaixo são do Freesound (freesound.org) e foram publicadas
 sob a licença Creative Commons 0 (CC0 1.0, creativecommons.org/publicdomain/zero/1.0/). A CC0 não exige crédito;
 ele fica aqui por gentileza. As gravações foram cortadas, niveladas e juntas numa tira só por source/gerar/sons.py.
 
-cachorro   Single Dog Bark — kwahmah_02 — https://freesound.org/people/kwahmah_02/sounds/277058/
-gato       cat meow short — skymary — https://freesound.org/people/skymary/sounds/412017/
-capivara   Guineapig — RICHERlandTV — https://freesound.org/people/RICHERlandTV/sounds/435748/
-arara      Parrots - Blue-and-Gold Macaw, Squawk — TheKingOfGeeks360 — https://freesound.org/people/TheKingOfGeeks360/sounds/879960/
-galinha    Chicken Single Alarm Call — Rudmer_Rotteveel — https://freesound.org/people/Rudmer_Rotteveel/sounds/316920/
-geleia     Slime Squish — qubodup — https://freesound.org/people/qubodup/sounds/442772/
-pato       quack.wav — Reitanna — https://freesound.org/people/Reitanna/sounds/242664/
-livro      Page Flip — qubodup — https://freesound.org/people/qubodup/sounds/454707/
-peixe      Bubbles — hotpin7 — https://freesound.org/people/hotpin7/sounds/840042/
-tatu       Dog sniff 2 — fthgurdy — https://freesound.org/people/fthgurdy/sounds/528939/
-fantasma   Ghost Moan 1.wav — SirBedlam — https://freesound.org/people/SirBedlam/sounds/329519/
-taca       Small Bell #2 — steffcaffrey — https://freesound.org/people/steffcaffrey/sounds/452379/
-sapo       Frog.ogg — egomassive — https://freesound.org/people/egomassive/sounds/536759/
-coruja     Hoot_2.wav — deleted_user_2104797 — https://freesound.org/people/deleted_user_2104797/sounds/164652/
-jabuti     Reptiles - Sulcata Tortoise; Breeding Honk from Male — TheKingOfGeeks360 — https://freesound.org/people/TheKingOfGeeks360/sounds/871251/
-onca       jaguar_growl_roar.wav — Vaporpup — https://freesound.org/people/Vaporpup/sounds/571287/
-dragao     DRAGON_ROAR.wav — JoelAudio — https://freesound.org/people/JoelAudio/sounds/85568/
-zunido     whoosh.wav — petenice — https://freesound.org/people/petenice/sounds/9509/
-madeira    Mallory_Lowe_003_jenga.wav — mjl1551 — https://freesound.org/people/mjl1551/sounds/620026/
-esguicho   Water Squirt — qubodup — https://freesound.org/people/qubodup/sounds/737235/
-respingo   Wet Splat 1.mp3 — nebulasnails — https://freesound.org/people/nebulasnails/sounds/495118/
-brilho     cartoon_wink_magic_sparkle.wav — MLaudio — https://freesound.org/people/MLaudio/sounds/511485/
-sino       ding.wav — Daphne_in_Wonderland — https://freesound.org/people/Daphne_in_Wonderland/sounds/127149/
-choque     ELECTRIC_ZAP_001.wav — JoelAudio — https://freesound.org/people/JoelAudio/sounds/136542/
-trovao     thunder-crack 3.wav — Logicogonist — https://freesound.org/people/Logicogonist/sounds/545748/
-beijo      perfect_kiss.mp3 — gflower — https://freesound.org/people/gflower/sounds/179303/
-estouro    Pop sound — deraj — https://freesound.org/people/deraj/sounds/202230/
-bigorna    Anvil Hit 2 — michorvath — https://freesound.org/people/michorvath/sounds/270588/
-torta      Cartoon - Splat! — Breviceps — https://freesound.org/people/Breviceps/sounds/445118/
-tapa       wet_plastic_slap.wav — j1987 — https://freesound.org/people/j1987/sounds/532140/
-livrada    Book slamming shut 1 — zmobie — https://freesound.org/people/zmobie/sounds/319809/
-salto      swoosh-1.mp3 — lesaucisson — https://freesound.org/people/lesaucisson/sounds/585257/
-cama       trampoline bounce.wav — zepurple — https://freesound.org/people/zepurple/sounds/540276/
-giro       FX - Swoosh Swirl — Breviceps — https://freesound.org/people/Breviceps/sounds/445963/
-chocalho   shake — SamsterBirdies — https://freesound.org/people/SamsterBirdies/sounds/368607/
-palma      never be clap.wav — kendallbear — https://freesound.org/people/kendallbear/sounds/147597/
-pandeiro   Tambourine_Single_Hit_ 4.wav — radiopassiveboy — https://freesound.org/people/radiopassiveboy/sounds/219267/
-pouso      Human Impact on Ground — alegemaate — https://freesound.org/people/alegemaate/sounds/364690/
-tenis      Rubber Shoe Squeak.wav — baidonovan — https://freesound.org/people/baidonovan/sounds/187343/
-apito      FX swanee whistle up.wav — v0idation — https://freesound.org/people/v0idation/sounds/497092/
+cachorro   Single Dog Bark · kwahmah_02 · https://freesound.org/people/kwahmah_02/sounds/277058/
+gato       cat meow short · skymary · https://freesound.org/people/skymary/sounds/412017/
+capivara   Guineapig · RICHERlandTV · https://freesound.org/people/RICHERlandTV/sounds/435748/
+arara      Parrots - Blue-and-Gold Macaw, Squawk · TheKingOfGeeks360 · https://freesound.org/people/TheKingOfGeeks360/sounds/879960/
+galinha    Chicken Single Alarm Call · Rudmer_Rotteveel · https://freesound.org/people/Rudmer_Rotteveel/sounds/316920/
+geleia     Slime Squish · qubodup · https://freesound.org/people/qubodup/sounds/442772/
+pato       quack.wav · Reitanna · https://freesound.org/people/Reitanna/sounds/242664/
+livro      Page Flip · qubodup · https://freesound.org/people/qubodup/sounds/454707/
+peixe      Bubbles · hotpin7 · https://freesound.org/people/hotpin7/sounds/840042/
+tatu       Dog sniff 2 · fthgurdy · https://freesound.org/people/fthgurdy/sounds/528939/
+fantasma   Ghost Moan 1.wav · SirBedlam · https://freesound.org/people/SirBedlam/sounds/329519/
+taca       Small Bell #2 · steffcaffrey · https://freesound.org/people/steffcaffrey/sounds/452379/
+sapo       Frog.ogg · egomassive · https://freesound.org/people/egomassive/sounds/536759/
+coruja     Hoot_2.wav · deleted_user_2104797 · https://freesound.org/people/deleted_user_2104797/sounds/164652/
+jabuti     Reptiles - Sulcata Tortoise; Breeding Honk from Male · TheKingOfGeeks360 · https://freesound.org/people/TheKingOfGeeks360/sounds/871251/
+onca       jaguar_growl_roar.wav · Vaporpup · https://freesound.org/people/Vaporpup/sounds/571287/
+dragao     DRAGON_ROAR.wav · JoelAudio · https://freesound.org/people/JoelAudio/sounds/85568/
+zunido     whoosh.wav · petenice · https://freesound.org/people/petenice/sounds/9509/
+madeira    Mallory_Lowe_003_jenga.wav · mjl1551 · https://freesound.org/people/mjl1551/sounds/620026/
+esguicho   Water Squirt · qubodup · https://freesound.org/people/qubodup/sounds/737235/
+respingo   Wet Splat 1.mp3 · nebulasnails · https://freesound.org/people/nebulasnails/sounds/495118/
+brilho     cartoon_wink_magic_sparkle.wav · MLaudio · https://freesound.org/people/MLaudio/sounds/511485/
+sino       ding.wav · Daphne_in_Wonderland · https://freesound.org/people/Daphne_in_Wonderland/sounds/127149/
+choque     ELECTRIC_ZAP_001.wav · JoelAudio · https://freesound.org/people/JoelAudio/sounds/136542/
+trovao     thunder-crack 3.wav · Logicogonist · https://freesound.org/people/Logicogonist/sounds/545748/
+beijo      perfect_kiss.mp3 · gflower · https://freesound.org/people/gflower/sounds/179303/
+estouro    Pop sound · deraj · https://freesound.org/people/deraj/sounds/202230/
+bigorna    Anvil Hit 2 · michorvath · https://freesound.org/people/michorvath/sounds/270588/
+torta      Cartoon - Splat! · Breviceps · https://freesound.org/people/Breviceps/sounds/445118/
+tapa       wet_plastic_slap.wav · j1987 · https://freesound.org/people/j1987/sounds/532140/
+livrada    Book slamming shut 1 · zmobie · https://freesound.org/people/zmobie/sounds/319809/
+salto      swoosh-1.mp3 · lesaucisson · https://freesound.org/people/lesaucisson/sounds/585257/
+cama       trampoline bounce.wav · zepurple · https://freesound.org/people/zepurple/sounds/540276/
+giro       FX - Swoosh Swirl · Breviceps · https://freesound.org/people/Breviceps/sounds/445963/
+chocalho   shake · SamsterBirdies · https://freesound.org/people/SamsterBirdies/sounds/368607/
+palma      never be clap.wav · kendallbear · https://freesound.org/people/kendallbear/sounds/147597/
+pandeiro   Tambourine_Single_Hit_ 4.wav · radiopassiveboy · https://freesound.org/people/radiopassiveboy/sounds/219267/
+pouso      Human Impact on Ground · alegemaate · https://freesound.org/people/alegemaate/sounds/364690/
+tenis      Rubber Shoe Squeak.wav · baidonovan · https://freesound.org/people/baidonovan/sounds/187343/
+apito      FX swanee whistle up.wav · v0idation · https://freesound.org/people/v0idation/sounds/497092/

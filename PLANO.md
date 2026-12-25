@@ -107,3 +107,7 @@ Pedido: melhorar o som de cada animal, de cada comemoração e de cada ataque. H
 **Depois**
 - **Feito em 24/12/2026:** `testes/jogo.test.cjs` rodado com as mudanças acima e com o visual novo. Todos os casos passam, inclusive os quatro que falhavam.
 - Editar sempre em `source/` e montar com `node source/build.mjs`. O `index.html` é gerado; mudança feita nele se perde.
+
+## Próximos planos (25/12/2026)
+- `PLANO-OTIMIZACAO.md`: estilo, visual e alto desempenho, em três fases, com as medidas de hoje e as metas. O objetivo é vender o jogo.
+- `PLANO-GODOT.md`: porte para o Godot depois das otimizações, funcionando da mesma maneira. Só plano por enquanto.
