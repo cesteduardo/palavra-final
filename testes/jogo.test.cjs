@@ -83,7 +83,7 @@ function salaFalsa(nome) {
       const ctx = await nav.newContext({ viewport: { width: 390, height: 844 } }), p = await abrir(ctx); await doInicio(p, '#personalizar'); await p.fill('#campoNome', 'Ana'); await p.click('#guardados .op:nth-child(2)'); await p.click('#sortear');
       let n = 0; for (let i = 1; i <= 4; i++) { await p.click(`#abas .op:nth-child(${i})`); const partes = await p.locator('#partes .op').count(); for (let k = 1; k <= Math.max(1, partes); k++) { if (partes) await p.click(`#partes .op:nth-child(${k})`); n++; await p.locator('#pecas .op:not(:disabled)').last().click(); await p.waitForTimeout(120); } }
       const cod = await p.evaluate(() => __t.perfil().slots[1]); await p.click('#pronto'); await p.reload(); await p.waitForTimeout(300); const f = await p.evaluate(() => __t.perfil()); assert.equal(f.n, 'Ana'); assert.equal(f.ativo, 1); assert.equal(f.slots[1], cod);
-      await doInicio(p, '#ajuda'); await p.waitForTimeout(350); await foto(p, 'regras'); await p.keyboard.press('Escape'); await escolher(p, '#contra .op:nth-of-type(3)'); await foto(p, 'sem-online'); assert.equal(n, 12); return `${n} partes em 4 abas`;
+      await doInicio(p, '#ajuda'); await p.waitForTimeout(350); await foto(p, 'regras'); await p.keyboard.press('Escape'); await escolher(p, '#contra .op:nth-of-type(3)'); await foto(p, 'sem-online'); assert.equal(n, 13); return `${n} partes em 4 abas`;
     },
     async 'cabe em cada tela'() {
       const T = [[390, 844], [1024, 768], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]];

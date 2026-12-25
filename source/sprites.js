@@ -4,6 +4,9 @@
 const PELES = [['#f8d3b0','#e0a884'],['#eebd90','#cf9367'],['#d99c69','#b5774a'],['#b97a4b','#935a35'],['#8f5733','#6d3f26'],['#643a26','#48281b'],['#9fc48a','#6f9a67'],['#8fb6e0','#5f86b8'],['#e79ab4','#bd6a8a'],['#c9ccd6','#959aab']];
 const CABELOS_COR = [['#2b2230','#17121d','#54455c'],['#5a3524','#3c2118','#85553a'],['#a4552a','#78391d','#d0804a'],['#e0b04c','#b5822f','#f6d987'],['#d8432e','#a12b22','#f47b5d'],['#e9e4dc','#b9b2ad','#ffffff'],['#2f9e8f','#1f6f6a','#6fd0bd'],['#e678a5','#b84d7e','#f9b3cd'],['#6b4fc0','#48338a','#9f86ea'],['#3fa34d','#2b7440','#7fd083'],['#2f7fd0','#1f5796','#7db8f0'],['#8d8794','#646070','#b9b4c0']];
 const CORES = [['#d8432e','#a12b22','#f6ecd2'],['#f2b632','#c4861d','#2b2230'],['#3fa34d','#2b7440','#f6ecd2'],['#2f7fd0','#1f5796','#f6ecd2'],['#f6ecd2','#cdbb98','#d8432e'],['#2b2230','#17121d','#f2b632'],['#e678a5','#b84d7e','#f6ecd2'],['#7b4fa8','#573579','#f2b632'],['#e5793a','#b4531f','#f6ecd2'],['#8a93a6','#626a7d','#2b2230'],['#2fb6b0','#1f7f7d','#f6ecd2'],['#8b5a35','#623c22','#f2c84b'],['#b7d94c','#86a62d','#2b2230'],['#f49ac0','#cf6795','#7b4fa8']];
+/* A cor de cada jogador: peça, sombra, luz, letra, os cinco tons dos raios e as quatro cores do campo na partida.
+   O primeiro é o padrão: azul para quem joga e rosa para o outro lado. As peças são claras e a letra escura, para não se confundirem com o azul do tabuleiro. */
+const CORES_JOGADOR = [['#4da3ff','#1f63c9','#a9d4ff','#1a1424',['#0d1b57','#142c7c','#2047ae','#2f66dc','#5b93f7'],['#2f62d3','#1e449c','#7ba6fa','#1f4497']],['#ef7fae','#b04a7c','#ffbdd8','#1a1424',['#33102f','#5c1745','#932760','#c9437f','#f277a5'],['#c8437c','#8a2a5a','#f58db4','#7c2c58']],['#5cc56b','#2e8a3e','#a8ecb2','#1a1424',['#123117','#1e5827','#2c8c3c','#41c357','#85e094'],['#3dc253','#2b883a','#8fe59e','#2b7e38']],['#ff9a3c','#c25e16','#ffcf99','#1a1424',['#381c0a','#66320f','#a34d14','#e46f21','#f7a56e'],['#e36c1c','#9f4b14','#fbad7a','#934816']],['#a37bff','#5b37c4','#d4c2ff','#1a1424',['#1c0f34','#31185d','#4d2395','#6d35d0','#a47ce9'],['#6a30cf','#4a2291','#ac87ed','#472386']],['#f2675c','#a8261f','#ffb0a9','#1a1424',['#360f0c','#621914','#9c241c','#da362b','#f07d75'],['#d93226','#98231b','#f48880','#8c241c']],['#38cbbd','#18867c','#a3f1e8','#1a1424',['#0f3430','#185d56','#239589','#35d0c0','#7ce9de'],['#30cfbf','#229186','#87ede3','#23867c']],['#ffd23f','#c49712','#fff0a8','#1a1424',['#392e09','#67520e','#a58312','#e6b71e','#f9d86c'],['#e6b619','#a17f12','#fcdd79','#947614']]];
 
 /* Em cada mapa: letra = cor da paleta daquela camada; ponto = vazio. */
 const CABELOS = [
@@ -1325,7 +1328,7 @@ const CAMPOS = [
   ['chapeu','Na cabeça',CHAPEUS],['corChapeu','Cor do chapéu',CORES,1],
   ['costas','Nas costas',COSTAS],['corCostas','Cor',CORES,1],
   ['mascote','Mascote',MASCOTES],['golpe','Golpe',GOLPES],['festa','Comemoração',FESTAS],
-  ['jeito','Temperamento',TEMPERAMENTOS],['corpo','Tipo físico',TIPOS],['voz','Voz',VOZES],['tecl','Som do teclado',TECLADOS],
+  ['jeito','Temperamento',TEMPERAMENTOS],['corpo','Tipo físico',TIPOS],['voz','Voz',VOZES],['tecl','Som do teclado',TECLADOS],['cor','Sua cor',CORES_JOGADOR,1],
 ];
 const CAMPO = Object.fromEntries(CAMPOS.map((c, i) => [c[0], i]));
 const FECHADOS = new Set([1, 2, 3, 7, 9, 11, 12, 13, 15, 17, 18, 21]);   // chapéus que escondem o alto do cabelo

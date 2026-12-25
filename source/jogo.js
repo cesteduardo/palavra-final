@@ -628,8 +628,8 @@ function regras(aba, voltar = fecharJanela) {
 }
 
 // ---------- personalização
-const GRUPOS = [['Físico', ['corpo', 'pele']], ['Rosto', ['olhos', 'boca', 'rosto']], ['Cabelo', ['corCabelo', 'cabelo']], ['Tronco', ['corTopo', 'topo']], ['Pernas', ['corBaixo', 'baixo', 'corPes', 'pes']], ['Cabeça', ['corChapeu', 'chapeu']], ['Costas', ['corCostas', 'costas']], ['Mascote', ['mascote']], ['Golpe', ['golpe', 'festa']], ['Temperamento', ['jeito']], ['Voz', ['voz']], ['Teclado', ['tecl']]];
-const SECOES = [['Corpo', [0, 1, 2], 'rosto'], ['Roupa', [3, 4, 5, 6], 'camisa'], ['Mascote', [7], 'pata'], ['Jeito', [8, 9, 10, 11], 'balao']];
+const GRUPOS = [['Físico', ['corpo', 'pele']], ['Rosto', ['olhos', 'boca', 'rosto']], ['Cabelo', ['corCabelo', 'cabelo']], ['Tronco', ['corTopo', 'topo']], ['Pernas', ['corBaixo', 'baixo', 'corPes', 'pes']], ['Cabeça', ['corChapeu', 'chapeu']], ['Costas', ['corCostas', 'costas']], ['Mascote', ['mascote']], ['Golpe', ['golpe', 'festa']], ['Temperamento', ['jeito']], ['Voz', ['voz']], ['Teclado', ['tecl']], ['Cor', ['cor']]];
+const SECOES = [['Corpo', [0, 1, 2], 'rosto'], ['Roupa', [3, 4, 5, 6], 'camisa'], ['Mascote', [7], 'pata'], ['Jeito', [8, 9, 10, 11, 12], 'balao']];
 let alvo = 'eu', grupo = 0, miniaturas = [];
 const lido = () => alvo === 'p2' ? perfil.p2.a : meuAvatar();
 /* Guarda de onde se veio, para o Desfazer. */
@@ -660,7 +660,7 @@ function desenharPecas() {
       const fechada = !liberada(perfil, k, i), b = opcao('', i === atual, () => { const a = lerAvatar(lido()); a[k] = i; trocar(escreverAvatar(a)); marcar(caixa, i); renovar(); demonstrar(id, i); Som.escolhe(); salvar(); }, { disabled:fechada });
       if (cor) { b.style.setProperty('--c', o[0]); b.style.setProperty('--d', o[1]); b.setAttribute('aria-label', `${titulo} ${i + 1}`); b.append(icone('tique')); }
       else if (id === 'jeito') b.append(o.n, el('small', { textContent:o.d })); else if (id === 'voz') b.append(o.n, el('small', { textContent:o.d }));
-      else { const bicho = id === 'mascote', c = bicho ? novaTela(22, 24) : novaTela(SW, SH); if (bicho) c.className = 'bicho'; b.append(c, fechada ? o.tt ? `${o.tt} ${o.tt > 1 ? 'títulos' : 'título'}` : `Nível ${o.nv}` : o.n); miniaturas.push([c, k, i, id]); }
+      else { const bicho = id === 'mascote', alto = !!FOCO[id], c = bicho ? novaTela(22, 24) : novaTela(SW, alto ? SH * 1.2 : SH); if (bicho) c.className = 'bicho'; if (alto) c.className = 'alto'; b.append(c, fechada ? o.tt ? `${o.tt} ${o.tt > 1 ? 'títulos' : 'título'}` : `Nível ${o.nv}` : o.n); miniaturas.push([c, k, i, id]); }
       /* Passar o mouse ou o foco por uma peça veste o personagem grande, sem escolher; sair devolve o que estava. */
       if (!fechada && PROVA.has(id)) { b.addEventListener('pointerenter', () => provar(k, i)); b.addEventListener('focus', () => provar(k, i)); b.addEventListener('pointerleave', desprovar); b.addEventListener('blur', desprovar); }
       caixa.append(b);
@@ -670,12 +670,13 @@ function desenharPecas() {
   renovar();
 }
 /* Experimentar: só o que se vê no corpo. Golpe, comemoração, temperamento, voz e teclado precisam de clique para mostrar. */
-const PROVA = new Set(['pele', 'olhos', 'boca', 'rosto', 'cabelo', 'corCabelo', 'topo', 'corTopo', 'baixo', 'corBaixo', 'pes', 'corPes', 'chapeu', 'corChapeu', 'costas', 'corCostas', 'mascote', 'corpo']);
+const PROVA = new Set(['pele', 'olhos', 'boca', 'rosto', 'cabelo', 'corCabelo', 'topo', 'corTopo', 'baixo', 'corBaixo', 'pes', 'corPes', 'chapeu', 'corChapeu', 'costas', 'corCostas', 'mascote', 'corpo', 'cor']);
 let provando = '';
 function provar(k, i) { const a = lerAvatar(lido()); if (a[k] === i) return desprovar(); a[k] = i; provando = escreverAvatar(a); Arena.lutador(0, provando); }
 function desprovar() { if (!provando) return; provando = ''; if (tela === 'atelie') Arena.lutador(0, lido()); }
-/* Cada parte é mostrada de perto: a cabeça para rosto, cabelo e chapéu; o tronco para a roupa; as pernas para calça e calçado; de costas para o que vai nas costas. */
-const FOCO = { olhos:'rosto', boca:'rosto', rosto:'rosto', cabelo:'cabeca', chapeu:'chapeu', topo:'tronco', baixo:'pernas', pes:'pernas' };
+/* O que vai na cabeça é mostrado de perto, com a cabeça inteira; roupa, calça e calçado aparecem no corpo inteiro, porque um recorte
+   cortaria o rosto no meio; o que vai nas costas aparece de costas. */
+const FOCO = { olhos:'cabeca', boca:'cabeca', rosto:'cabeca', cabelo:'cabeca', chapeu:'cabeca' };
 /* Redesenha só as miniaturas visíveis na aba, no mesmo canvas, sem recriar botões. */
 function renovar() {
   const base = lerAvatar(lido());

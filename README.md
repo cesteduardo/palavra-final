@@ -78,6 +78,7 @@ A tela Personagem tem quatro abas: Corpo, Roupa, Mascote e Jeito.
 - **Tipo físico:** comum, baixo, alto, magro, forte ou redondo. O peso muda a velocidade dos gestos.
 - **Temperamento:** muda a respiração, os gestos de espera, a entrada em cena e as reações.
 - **Voz:** viva, fina, grave, rouca, robô, bolha ou muda. O personagem ri, reclama, chora e comemora com ela.
+- **Sua cor:** na aba Jeito, oito cores. Ela pinta o seu lado: o campo na partida, a sua metade da tela inicial, o pedestal, as peças que você acerta, o nome e a barra do tempo. O padrão é azul-céu, com letra escura, para as peças não se confundirem com o azul do tabuleiro. O oponente aparece na cor dele; se for a mesma, ele troca para rosa (ou azul, se você escolheu rosa). A cor vai junto do personagem no duelo online.
 - **Olhar:** segue o mouse na tela de título; na partida, olha para a tabela enquanto se digita e para o oponente quando ele age.
 
 ## Sons

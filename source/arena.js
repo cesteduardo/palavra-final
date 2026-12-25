@@ -54,6 +54,15 @@ const Arena = (() => {
       for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < W; x++, i++) { const dx = x - cx, dy = y - cy, longe = Math.hypot(dx, dy) / alcance, raio = (Math.atan2(dy, dx) + 6.4) / .3927 & 1, t = Math.max(0, Math.min(modo === 2 ? 4.99 : 3.99, 3.3 + (modo === 1 ? -2 : modo === 2 ? .6 : 0) - longe * 1.1 + (raio && longe > .3 ? .8 : 0))), n = t | 0; p[i] = tons[Math.min(modo === 2 ? 4 : 3, n + ((t - n - .36) / .28 > (BAYER[(y & 3) * 4 + (x & 3)] + .5) / 16 ? 1 : 0))]; }
       k.putImageData(im, 0, 0); return c;
   }
+  /* A cor de cada lado vem do personagem: o campo, os raios, o pedestal, e no CSS as peças, o nome e a barra do tempo.
+     0 é o padrão: azul para quem joga e rosa para o outro lado. Se os dois quiserem a mesma, a do outro lado troca. */
+  let chaveCor = '';
+  function pintarCores() {
+    const a = lerAvatar(L[0].cod)[CAMPO.cor]; let b = lerAvatar(L[1].cod)[CAMPO.cor] || 1; if (b === a) b = a === 1 ? 0 : 1;
+    const k = a + '-' + b; if (k === chaveCor) return; chaveCor = k; const s = document.documentElement.style;
+    [a, b].forEach((n, i) => { const [c, e, l, t, tons, campo] = CORES_JOGADOR[n], v = i ? '--ele' : '--eu'; s.setProperty(v, c); s.setProperty(v + '-e', e); s.setProperty(v + '-l', l); s.setProperty(v + '-t', t); TONS[i] = tons; CAMPO_DE[i] = campo; });
+    medidaCampos = ''; if (painel) painel.pe = -1; if (g) { if (cena === 'inicio') montarTitulo(); else montarCampos(); acordar(); }
+  }
   /* Pedestal: tampo claro, borda grossa, contorno. */
   function pedestal(p, l, rx) {
     const cx = L[l].x, cy = L[l].pe, oval = (cor, y, rx, ry) => { p.fillStyle = cor; for (let j = -ry; j <= ry; j++) { const w = Math.round(rx * Math.sqrt(Math.max(0, 1 - (j / (ry + .5)) ** 2))); p.fillRect(cx - w, y + j, w * 2, 1); } };
@@ -754,7 +763,7 @@ aaaaaaaaaaab
     cena(n) { cena = n; L[1].on = n !== 'atelie' && L[1].cod !== '0'; vez = -1; cenaT = 4; for (const f of L) { f.acao = PARADO; f.tonto = 0; f.quarto = 0; f.esp = false; f.gesto = null; f.postura = ''; f.prox = 0; f.balao = 0; f.mancha = 0; f.agenda = 0; f.digita = 0; f.ot = 1; f.junto = f.quaseBateu = f.posou = false; f.corre = 0; } tk.fill(-1); pt.set(pd); powT = 0; choqueT = 0; aoBater = null; R[0].novo = R[1].novo = true; if (n !== 'luta') vidaMax = 0; medirTela(); }, glifo,
     lutador(i, cod, entrar) {
       const f = L[i], a = lerAvatar(cod); f.cod = cod; f.on = true; vestirLutador(i, cod);
-      f.golpe = a[CAMPO.golpe]; f.festa = a[CAMPO.festa]; f.nj = a[CAMPO.jeito]; f.jeito = TEMPERAMENTOS[f.nj]; f.voz = a[CAMPO.voz]; f.bicho = a[CAMPO.mascote]; if (entrar) agir(i, ENTRA); acordar();
+      f.golpe = a[CAMPO.golpe]; f.festa = a[CAMPO.festa]; f.nj = a[CAMPO.jeito]; f.jeito = TEMPERAMENTOS[f.nj]; f.voz = a[CAMPO.voz]; f.bicho = a[CAMPO.mascote]; pintarCores(); if (entrar) agir(i, ENTRA); acordar();
     },
     tirar(i) { L[i].on = false; acordar(); },
     vidas(a, b, max) { vidaMax = max; const n = [a, b]; for (let i = 0; i < 2; i++) { if (n[i] < vida[i]) { quebra[i] = 1; Som.quebra(); } else if (n[i] > vida[i]) { ganha[i] = 1; Som.cura(); } vida[i] = n[i]; } posturas(); acordar(); },
@@ -779,7 +788,7 @@ aaaaaaaaaaab
     /* Rosto e pele: um pulinho e fica de frente, parado, para a escolha ser vista. Girar mostraria as costas.
        Clicar de novo enquanto o gesto ainda está no ar só o estica: trocar de cor em sequência não reinicia o movimento. */
     mostrarPeca(id) {
-      const f = L[0], rosto = id === 'pele' || id === 'olhos' || id === 'boca' || id === 'rosto', k = rosto ? TR.posa : { cabelo:TR.cabelo, chapeu:TR.cabelo, corChapeu:TR.cabelo, corCabelo:TR.cabelo, baixo:TR.pezinho, corBaixo:TR.pezinho, pes:TR.pezinho, corPes:TR.pezinho, topo:TR.forca, corTopo:TR.forca, costas:TR.vira, corCostas:TR.vira, corpo:TR.forca, mascote:TR.aponta }[id];
+      const f = L[0], rosto = id === 'pele' || id === 'olhos' || id === 'boca' || id === 'rosto' || id === 'cor', k = rosto ? TR.posa : { cabelo:TR.cabelo, chapeu:TR.cabelo, corChapeu:TR.cabelo, corCabelo:TR.cabelo, baixo:TR.pezinho, corBaixo:TR.pezinho, pes:TR.pezinho, corPes:TR.pezinho, topo:TR.forca, corTopo:TR.forca, costas:TR.vira, corCostas:TR.vira, corpo:TR.forca, mascote:TR.aponta }[id];
       const dura = k === TR.posa ? 1.3 : k === TR.vira ? 1.25 : k === TR.cabelo ? 1.1 : 1, objeto = k === TR.posa ? 4 : k === TR.vira ? 5 : 0;
       if (calmo) return; if (id === 'mascote' && f.bicho) { Som.mascote(f.bicho); f.corre = 1.5; } if (id === 'voz') { f.falou = -9; falar(f, 'oi'); agir(0, REAGE.provoca); return; }
       if (k && f.acao === PARADO && f.gesto === k && f.gestoT < f.fimGesto) { if (k !== TR.vira) f.fimGesto = f.gestoT + dura; return acordar(); }

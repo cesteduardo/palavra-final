@@ -353,11 +353,11 @@ const recorte = novaTela(CW, CH);
    entre um olho e outro sem procurar num boneco inteiro. O recorte segue o corpo, então o alto e o baixo ficam enquadrados igual. */
 function miniatura(av, pose = 'neutro', destino = novaTela(SW, SH), foco = '') {
   recorte.getContext('2d', { willReadFrequently:true }).putImageData(posar(vestir(av), POSES[pose]).imagem(), 0, 0);
-  const g = destino.getContext('2d'); g.clearRect(0, 0, SW, SH); g.imageSmoothingEnabled = false;
+  const g = destino.getContext('2d'), DW = destino.width, DH = destino.height; g.clearRect(0, 0, DW, DH); g.imageSmoothingEnabled = false;
   if (!foco) { g.drawImage(recorte, BX - 8, BY - 7, SW, SH, 0, 0, SW, SH); return destino; }
-  const w = SW / 2, h = SH / 2, x = foco === 'tronco' || foco === 'pernas' ? BX : cabecaDe[0] - 8;
-  const y = foco === 'chapeu' ? cabecaDe[1] - 16 : foco === 'cabeca' ? cabecaDe[1] - 13 : foco === 'rosto' ? cabecaDe[1] - 10 : foco === 'tronco' ? troncoDe[0] - 6 : BY + 33 - h;
-  g.drawImage(recorte, x, Math.max(0, Math.min(CH - h, y)), w, h, 0, 0, SW, SH); return destino;
+  /* A cabeça vai do topo do chapéu mais alto ao queixo: 17 pixels acima do centro dela e 6 abaixo. O destino dela é mais alto que o das outras miniaturas. */
+  const w = DW / 2, h = DH / 2, x = cabecaDe[0] - 8, y = cabecaDe[1] - 17;
+  g.drawImage(recorte, x, Math.max(0, Math.min(CH - h, y)), w, h, 0, 0, DW, DH); return destino;
 }
 const sprite = (cod, pose = 'neutro') => cacheSprites.get(cod + pose) || guardar(cod + pose, miniatura(lerAvatar(cod), pose));
 

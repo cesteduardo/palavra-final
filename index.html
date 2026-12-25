@@ -15,7 +15,7 @@
 /* Tela inicial no azul do XP: moldura e barra de título azuis, corpo bege, e o verde do Iniciar no jogo escolhido. */
 --xp:#0b4fd8;--xp-l:#5aa2ff;--xp-e:#0a2f8f;--xp-face:#ece9d8;--xp-sombra:#aca899;
 /* A cor de cada jogador vale na coluna, no nome da grade, na barra do tempo e nas palavras achadas. */
---eu:#2f62d3;--eu-l:#7ba6fa;--eu-e:#1e449c;--ele:#ef7fae;--ele-l:#ffbdd8;--ele-e:#b04a7c;
+--eu:#4da3ff;--eu-l:#a9d4ff;--eu-e:#1f63c9;--eu-t:#1a1424;--ele:#ef7fae;--ele-l:#ffbdd8;--ele-e:#b04a7c;--ele-t:#1a1424;   /* -t: a letra em cima da cor; cada jogador pode trocar a sua (arena.js, pintarCores) */
 /* Pontos que ficam mais densos para a direita, sobre qualquer cor. */
 --trama:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAAEAQMAAADh8G6LAAAABlBMVEX///////9VfPVsAAAAAnRSTlMARuksKZ0AAAAnSURBVHjaBcHBCQAgDASwHPThU1foJAoO5ugmGa9xgzpT9HgksGp/KfECSEV0cBgAAAAASUVORK5CYII=)}
 *{box-sizing:border-box;min-width:0}
@@ -24,7 +24,7 @@ html,body{height:100%}
 body{margin:0;background:var(--parede);color:var(--tinta);font:22px/1.25 Jersey,'Courier New',monospace;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:none;cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAiAgMAAAA4+PGgAAAACVBMVEUAAAAaFCT///+boOcEAAAAAXRSTlMAQObYZgAAAExJREFUeNpVz0EKwEAIQ9FPW+/nxlMKxfsJpYsy07iSByFEHICD79iUq4ghcxUxZK4ihsxVxNIFJL7V1vUns6SlS7c0KZ2lP5zwcC+9gwsOnQGNOf4AAAAASUVORK5CYII=) 1 1,default}
 h1,h2,h3,p,fieldset{margin:0;padding:0;border:0;font-weight:400}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-::selection{background:var(--eu);color:#fff}
+::selection{background:var(--eu);color:var(--eu-t)}
 
 /* Botões: canto recortado de um pixel e relevo de dois lados. No clique, a luz e a sombra trocam de lugar.
    O contorno fica por fora da caixa (3px). Por isso os vãos entre caixas são --vx e --vy: já descontado o contorno, sobram 8px. */
@@ -54,8 +54,8 @@ button:disabled{color:var(--escuro);text-shadow:2px 2px 0 var(--claro)}button:di
 :is(h1,.fila,.palavra,#casas) b.r1{--cor:var(--quase);--luz:#ffdf86;--lado:var(--quase);--bas:#c4861d;--pe:3px;color:var(--tinta)}
 :is(h1,.fila,.palavra,#casas) b:is(.r0,.perdida){--cor:#313d74;--luz:#46538f;--lado:#313d74;--bas:#1f2954;--pe:3px;color:#b9c4ea}
 #ultimas b.d{--cor:var(--laranja);--luz:#ffba7c;--lado:var(--laranja);--bas:#b55d1c;--pe:3px;color:var(--tinta)}
-#casas b.q0{--cor:var(--eu);--luz:var(--eu-l);--lado:var(--eu);--bas:var(--eu-e);--pe:3px;color:#fff}
-#casas b.q1{--cor:var(--ele);--luz:var(--ele-l);--lado:var(--ele);--bas:var(--ele-e);--pe:3px;color:var(--tinta)}
+#casas b.q0{--cor:var(--eu);--luz:var(--eu-l);--lado:var(--eu);--bas:var(--eu-e);--pe:3px;color:var(--eu-t)}
+#casas b.q1{--cor:var(--ele);--luz:var(--ele-l);--lado:var(--ele);--bas:var(--ele-e);--pe:3px;color:var(--ele-t)}
 
 /* Uma grade só para o app inteiro: personagens à esquerda, conteúdo à direita. */
 #app{height:100%;display:grid;grid-template-columns:clamp(80px,22vw,max(300px,37vh)) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
@@ -64,8 +64,8 @@ button:disabled{color:var(--escuro);text-shadow:2px 2px 0 var(--claro)}button:di
 .cedo main{visibility:hidden}.cedo #palco{background:linear-gradient(114.7deg,#2047ae 49.7%,#ffe27a 0 50.3%,#932760 0)}
 #arena{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 /* O nome é a barra de título de cada metade da coluna; fica dourada na vez da pessoa. */
-.nome{position:absolute;left:5px;right:5px;height:20px;line-height:18px;padding:0 6px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;image-rendering:pixelated;background:var(--trama) right 0/168px 12px repeat-y var(--eu);color:#fff}
-#nomeB{top:5px;background-color:var(--ele);color:var(--tinta)}#nomeA{top:calc(var(--meio) + 7px)}.nome.vez{background-color:#ffcf3f;color:var(--tinta)}
+.nome{position:absolute;left:5px;right:5px;height:20px;line-height:18px;padding:0 6px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;image-rendering:pixelated;background:var(--trama) right 0/168px 12px repeat-y var(--eu);color:var(--eu-t)}
+#nomeB{top:5px;background-color:var(--ele);color:var(--ele-t)}#nomeA{top:calc(var(--meio) + 7px)}.nome.vez{background-color:#ffcf3f;color:var(--tinta)}
 [data-tela=luta] #palco::after{content:'';position:absolute;left:0;right:0;top:calc(var(--meio) - 2px);height:4px;background:var(--tinta)}
 #app:not([data-tela=luta]) .nome{display:none}
 main{grid-area:1/2/4/3;width:100%;max-width:640px;margin:0 auto;padding:0 16px;min-height:0}
@@ -169,7 +169,7 @@ legend{padding:0 0 6px;text-align:left}
 /* Duas grades, uma por jogador. Lado a lado na tela larga; na tela em pé, cada uma ao lado do seu personagem. */
 #mesa{grid-area:2/2;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,440px));justify-content:center;gap:14px;margin:12px 14px 6px;--prop:1}
 .quadro{display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px;padding:6px;transition:opacity .25s}
-.quadro.eu{order:-1;--barra-t:var(--eu)}.quadro:not(.eu){--barra-t:var(--ele)}.quadro h2{padding:2px 8px 4px;font-size:24px;overflow:hidden;white-space:nowrap}.quadro:not(.eu) h2{color:var(--tinta)}.quadro h2 canvas{width:28px;height:28px;margin:-2px 0;image-rendering:pixelated;flex:none}
+.quadro.eu{order:-1;--barra-t:var(--eu)}.quadro.eu h2{color:var(--eu-t)}.quadro:not(.eu){--barra-t:var(--ele)}.quadro h2{padding:2px 8px 4px;font-size:24px;overflow:hidden;white-space:nowrap}.quadro:not(.eu) h2{color:var(--ele-t)}.quadro h2 canvas{width:28px;height:28px;margin:-2px 0;image-rendering:pixelated;flex:none}
 .quadro .linhas{container-type:size;display:grid;place-items:center;padding:9px;background:var(--poco)}
 .quadro .linhas>div{--b:calc((100cqh - 25px)/var(--n,6));--w:min(calc((100cqw - 5px*(var(--col,5) - 1))/var(--col,5)),calc(var(--b)*var(--prop)),128px);--t:min(var(--b),calc(var(--w)*1.25));display:grid;gap:5px}
 .quadro .chega .fila{animation:entra .28s calc(var(--r)*45ms) ease-out backwards}
@@ -197,9 +197,9 @@ legend{padding:0 0 6px;text-align:left}
 #casas b.oculta{background:linear-gradient(#8fa3e6,#8fa3e6) center/24% 24% no-repeat var(--cor)}
 #casas b.nova{animation:quica .22s ease-out}#casas b.errou{animation:nega .3s ease-in-out}#casas b.achada{animation:pula .45s calc(var(--i)*55ms) ease-in-out}
 #lista{list-style:none;margin:0;padding:6px 10px 8px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;font-size:26px;line-height:1.1;max-width:560px}
-#lista li{padding:0 6px;position:relative}#lista .q0{background:var(--eu);color:#fff;animation:pula .4s ease-in-out}#lista .q1{background:var(--ele);color:var(--tinta);animation:pula .4s ease-in-out}
+#lista li{padding:0 6px;position:relative}#lista .q0{background:var(--eu);color:var(--eu-t);animation:pula .4s ease-in-out}#lista .q1{background:var(--ele);color:var(--ele-t);animation:pula .4s ease-in-out}
 #pista{width:100%;max-width:760px;padding:6px;display:grid;justify-items:stretch;gap:6px;text-align:center;animation:sobe .26s ease-out;--barra-t:var(--ele)}
-#pista span{justify-content:center;padding:3px 8px 5px;color:var(--tinta)}#pista.minha{--barra-t:var(--eu)}#pista.minha span{color:#fff}#pista canvas{width:18px;height:18px;image-rendering:pixelated}
+#pista span{justify-content:center;padding:3px 8px 5px;color:var(--ele-t)}#pista.minha{--barra-t:var(--eu)}#pista.minha span{color:var(--eu-t)}#pista canvas{width:18px;height:18px;image-rendering:pixelated}
 #pista strong{font-weight:400;font-size:31px;line-height:1;text-wrap:balance}
 #tabuleiro.cruz{grid-template-rows:auto auto minmax(0,1fr)}#tabuleiro.caca #pista,#tabuleiro.cruz #lista{display:none}
 .seq{display:inline-flex;gap:3px;margin-left:8px;padding:3px;background:var(--visor);vertical-align:.02em}.seq i{width:9px;height:9px;background:#4a3d5e}.seq .cheia{background:var(--quase)}.seq.toda{animation:quica .3s ease-out 3}
@@ -259,7 +259,7 @@ legend{padding:0 0 6px;text-align:left}
 #topoAtelie{display:flex;flex-wrap:wrap;gap:var(--vy) var(--vx);align-items:center;padding-top:6px}#topoAtelie label{display:none}
 #topoAtelie input{flex:1 1 150px}#topoAtelie button{flex:1 1 90px}
 #guardados{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--vx)}
-#guardados canvas,#pecas canvas:not(.icone){width:64px;height:80px;image-rendering:pixelated;display:block}
+#guardados canvas,#pecas canvas:not(.icone){width:64px;height:80px;image-rendering:pixelated;display:block}#pecas canvas.alto{height:96px}
 #pecas canvas.bicho:not(.icone){width:66px;height:72px}#guardados button{height:64px;overflow:hidden;align-items:start}#guardados canvas{height:60px}
 /* Abas de pasta: a aberta sobe e se junta à folha de baixo. */
 #abas,dialog .trilho{display:flex;gap:0;padding:0 8px;background:none;box-shadow:none;position:relative;z-index:1;margin-bottom:-4px}
@@ -371,7 +371,7 @@ button:not(:disabled,:active,.forte,.grande,.porta,.op,#teclado *):hover{--cor:#
 .quadro h2,#lista::before,#pista span,#painel>span:first-child{font-size:36px}.quadro h2 canvas{width:42px;height:42px}.quadro.maior{--v:9px}.nome{font-size:36px;height:42px;line-height:40px}.seq{padding:4px;gap:4px}.seq i{width:15px;height:15px}#lista li{padding-inline:14px}
 #painel{font-size:32px;gap:12px}#painel h2{font-size:54px}#painel .palavra{grid-template-columns:repeat(var(--col,5),minmax(0,62px))}#painel .palavra b{height:60px;font-size:48px}.segue{font-size:29px}.segue i{height:9px;width:220px}
 .titulo{min-height:58px;font-size:42px;padding-inline:22px 14px}
-#atelie{--ar:max(20px,(100% - 1240px)/2);gap:24px;font-size:28px}#topoAtelie{padding-top:10px}#topoAtelie :is(button,input){min-height:58px}#guardados button{height:92px}#guardados canvas,#pecas canvas:not(.icone){width:96px;height:120px}#guardados canvas{height:90px}#pecas canvas.bicho:not(.icone){width:88px;height:96px}.cores .icone{--i-z:3}.grade{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}.grade .op{font-size:24px}#pecas h3{font-size:28px}#pecas{gap:18px;padding:18px 22px 24px}#folha{padding:20px 18px 18px;gap:18px}.cores{grid-template-columns:repeat(auto-fill,60px)}.cores .op{min-height:60px!important}#partes .op{min-height:50px}#abas .op,dialog .trilho .op{min-height:56px}.lista small{font-size:24px}
+#atelie{--ar:max(20px,(100% - 1240px)/2);gap:24px;font-size:28px}#topoAtelie{padding-top:10px}#topoAtelie :is(button,input){min-height:58px}#guardados button{height:92px}#guardados canvas,#pecas canvas:not(.icone){width:96px;height:120px}#pecas canvas.alto{height:144px}#guardados canvas{height:90px}#pecas canvas.bicho:not(.icone){width:88px;height:96px}.cores .icone{--i-z:3}.grade{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}.grade .op{font-size:24px}#pecas h3{font-size:28px}#pecas{gap:18px;padding:18px 22px 24px}#folha{padding:20px 18px 18px;gap:18px}.cores{grid-template-columns:repeat(auto-fill,60px)}.cores .op{min-height:60px!important}#partes .op{min-height:50px}#abas .op,dialog .trilho .op{min-height:56px}.lista small{font-size:24px}
 #numeros{--ar:max(40px,(100% - 1520px)/2);gap:28px;font-size:32px}.bloco,#notaNum{font-size:29px}.bloco strong{font-size:78px}.cartao{padding:6px 20px 20px;gap:12px}.cartao h3{margin:0 -17px 6px;padding:6px 14px 9px;gap:14px;font-size:40px}.cartao h3 canvas{width:34px;height:34px}.cartao dl{gap:8px}.barras{gap:10px}.barras>div{grid-template-columns:20px minmax(0,1fr) auto}.barras>div>div{height:22px;padding:3px}#ultimas b{width:42px;height:42px}
 dialog{width:min(92vw,720px);padding-bottom:28px;font-size:33px}dialog[open]{gap:20px}dialog>:not(h2,.x){margin-inline:24px}dialog h2{padding:7px 60px 10px 14px;font-size:42px}dialog>.x{font-size:33px;top:15px;right:16px}dialog ul{gap:14px}dialog li{grid-template-columns:50px 1fr;gap:18px}dialog li b{width:50px;height:50px;font-size:42px}dialog button:not(.x){min-height:60px;font-size:33px}.regras{width:min(94vw,1480px)}.regras .corpo{column-gap:46px;padding:24px 28px;min-height:calc(11.6em + 48px)}dialog .trilho .op{font-size:29px;min-height:54px}.pausa{width:min(92vw,560px)}.pausa button:not(.x){grid-template-columns:42px 1fr 42px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important}}
@@ -697,6 +697,9 @@ const completou = (dadas, digitado, palavra) => { const s = digitado.join(''); r
 const PELES = [['#f8d3b0','#e0a884'],['#eebd90','#cf9367'],['#d99c69','#b5774a'],['#b97a4b','#935a35'],['#8f5733','#6d3f26'],['#643a26','#48281b'],['#9fc48a','#6f9a67'],['#8fb6e0','#5f86b8'],['#e79ab4','#bd6a8a'],['#c9ccd6','#959aab']];
 const CABELOS_COR = [['#2b2230','#17121d','#54455c'],['#5a3524','#3c2118','#85553a'],['#a4552a','#78391d','#d0804a'],['#e0b04c','#b5822f','#f6d987'],['#d8432e','#a12b22','#f47b5d'],['#e9e4dc','#b9b2ad','#ffffff'],['#2f9e8f','#1f6f6a','#6fd0bd'],['#e678a5','#b84d7e','#f9b3cd'],['#6b4fc0','#48338a','#9f86ea'],['#3fa34d','#2b7440','#7fd083'],['#2f7fd0','#1f5796','#7db8f0'],['#8d8794','#646070','#b9b4c0']];
 const CORES = [['#d8432e','#a12b22','#f6ecd2'],['#f2b632','#c4861d','#2b2230'],['#3fa34d','#2b7440','#f6ecd2'],['#2f7fd0','#1f5796','#f6ecd2'],['#f6ecd2','#cdbb98','#d8432e'],['#2b2230','#17121d','#f2b632'],['#e678a5','#b84d7e','#f6ecd2'],['#7b4fa8','#573579','#f2b632'],['#e5793a','#b4531f','#f6ecd2'],['#8a93a6','#626a7d','#2b2230'],['#2fb6b0','#1f7f7d','#f6ecd2'],['#8b5a35','#623c22','#f2c84b'],['#b7d94c','#86a62d','#2b2230'],['#f49ac0','#cf6795','#7b4fa8']];
+/* A cor de cada jogador: peça, sombra, luz, letra, os cinco tons dos raios e as quatro cores do campo na partida.
+   O primeiro é o padrão: azul para quem joga e rosa para o outro lado. As peças são claras e a letra escura, para não se confundirem com o azul do tabuleiro. */
+const CORES_JOGADOR = [['#4da3ff','#1f63c9','#a9d4ff','#1a1424',['#0d1b57','#142c7c','#2047ae','#2f66dc','#5b93f7'],['#2f62d3','#1e449c','#7ba6fa','#1f4497']],['#ef7fae','#b04a7c','#ffbdd8','#1a1424',['#33102f','#5c1745','#932760','#c9437f','#f277a5'],['#c8437c','#8a2a5a','#f58db4','#7c2c58']],['#5cc56b','#2e8a3e','#a8ecb2','#1a1424',['#123117','#1e5827','#2c8c3c','#41c357','#85e094'],['#3dc253','#2b883a','#8fe59e','#2b7e38']],['#ff9a3c','#c25e16','#ffcf99','#1a1424',['#381c0a','#66320f','#a34d14','#e46f21','#f7a56e'],['#e36c1c','#9f4b14','#fbad7a','#934816']],['#a37bff','#5b37c4','#d4c2ff','#1a1424',['#1c0f34','#31185d','#4d2395','#6d35d0','#a47ce9'],['#6a30cf','#4a2291','#ac87ed','#472386']],['#f2675c','#a8261f','#ffb0a9','#1a1424',['#360f0c','#621914','#9c241c','#da362b','#f07d75'],['#d93226','#98231b','#f48880','#8c241c']],['#38cbbd','#18867c','#a3f1e8','#1a1424',['#0f3430','#185d56','#239589','#35d0c0','#7ce9de'],['#30cfbf','#229186','#87ede3','#23867c']],['#ffd23f','#c49712','#fff0a8','#1a1424',['#392e09','#67520e','#a58312','#e6b71e','#f9d86c'],['#e6b619','#a17f12','#fcdd79','#947614']]];
 
 /* Em cada mapa: letra = cor da paleta daquela camada; ponto = vazio. */
 const CABELOS = [
@@ -2018,7 +2021,7 @@ const CAMPOS = [
   ['chapeu','Na cabeça',CHAPEUS],['corChapeu','Cor do chapéu',CORES,1],
   ['costas','Nas costas',COSTAS],['corCostas','Cor',CORES,1],
   ['mascote','Mascote',MASCOTES],['golpe','Golpe',GOLPES],['festa','Comemoração',FESTAS],
-  ['jeito','Temperamento',TEMPERAMENTOS],['corpo','Tipo físico',TIPOS],['voz','Voz',VOZES],['tecl','Som do teclado',TECLADOS],
+  ['jeito','Temperamento',TEMPERAMENTOS],['corpo','Tipo físico',TIPOS],['voz','Voz',VOZES],['tecl','Som do teclado',TECLADOS],['cor','Sua cor',CORES_JOGADOR,1],
 ];
 const CAMPO = Object.fromEntries(CAMPOS.map((c, i) => [c[0], i]));
 const FECHADOS = new Set([1, 2, 3, 7, 9, 11, 12, 13, 15, 17, 18, 21]);   // chapéus que escondem o alto do cabelo
@@ -2436,11 +2439,11 @@ const recorte = novaTela(CW, CH);
    entre um olho e outro sem procurar num boneco inteiro. O recorte segue o corpo, então o alto e o baixo ficam enquadrados igual. */
 function miniatura(av, pose = 'neutro', destino = novaTela(SW, SH), foco = '') {
   recorte.getContext('2d', { willReadFrequently:true }).putImageData(posar(vestir(av), POSES[pose]).imagem(), 0, 0);
-  const g = destino.getContext('2d'); g.clearRect(0, 0, SW, SH); g.imageSmoothingEnabled = false;
+  const g = destino.getContext('2d'), DW = destino.width, DH = destino.height; g.clearRect(0, 0, DW, DH); g.imageSmoothingEnabled = false;
   if (!foco) { g.drawImage(recorte, BX - 8, BY - 7, SW, SH, 0, 0, SW, SH); return destino; }
-  const w = SW / 2, h = SH / 2, x = foco === 'tronco' || foco === 'pernas' ? BX : cabecaDe[0] - 8;
-  const y = foco === 'chapeu' ? cabecaDe[1] - 16 : foco === 'cabeca' ? cabecaDe[1] - 13 : foco === 'rosto' ? cabecaDe[1] - 10 : foco === 'tronco' ? troncoDe[0] - 6 : BY + 33 - h;
-  g.drawImage(recorte, x, Math.max(0, Math.min(CH - h, y)), w, h, 0, 0, SW, SH); return destino;
+  /* A cabeça vai do topo do chapéu mais alto ao queixo: 17 pixels acima do centro dela e 6 abaixo. O destino dela é mais alto que o das outras miniaturas. */
+  const w = DW / 2, h = DH / 2, x = cabecaDe[0] - 8, y = cabecaDe[1] - 17;
+  g.drawImage(recorte, x, Math.max(0, Math.min(CH - h, y)), w, h, 0, 0, DW, DH); return destino;
 }
 const sprite = (cod, pose = 'neutro') => cacheSprites.get(cod + pose) || guardar(cod + pose, miniatura(lerAvatar(cod), pose));
 
@@ -2602,6 +2605,15 @@ const Arena = (() => {
       const c = novaTela(W, h), k = c.getContext('2d'), im = k.createImageData(W, h), p = new Uint32Array(im.data.buffer), tons = TONS[l].map(c => 0xff000000 | parseInt(c.slice(5, 7) + c.slice(3, 5) + c.slice(1, 3), 16)), cx = L[l].x, cy = L[l].pe - y0 - 18;
       for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < W; x++, i++) { const dx = x - cx, dy = y - cy, longe = Math.hypot(dx, dy) / alcance, raio = (Math.atan2(dy, dx) + 6.4) / .3927 & 1, t = Math.max(0, Math.min(modo === 2 ? 4.99 : 3.99, 3.3 + (modo === 1 ? -2 : modo === 2 ? .6 : 0) - longe * 1.1 + (raio && longe > .3 ? .8 : 0))), n = t | 0; p[i] = tons[Math.min(modo === 2 ? 4 : 3, n + ((t - n - .36) / .28 > (BAYER[(y & 3) * 4 + (x & 3)] + .5) / 16 ? 1 : 0))]; }
       k.putImageData(im, 0, 0); return c;
+  }
+  /* A cor de cada lado vem do personagem: o campo, os raios, o pedestal, e no CSS as peças, o nome e a barra do tempo.
+     0 é o padrão: azul para quem joga e rosa para o outro lado. Se os dois quiserem a mesma, a do outro lado troca. */
+  let chaveCor = '';
+  function pintarCores() {
+    const a = lerAvatar(L[0].cod)[CAMPO.cor]; let b = lerAvatar(L[1].cod)[CAMPO.cor] || 1; if (b === a) b = a === 1 ? 0 : 1;
+    const k = a + '-' + b; if (k === chaveCor) return; chaveCor = k; const s = document.documentElement.style;
+    [a, b].forEach((n, i) => { const [c, e, l, t, tons, campo] = CORES_JOGADOR[n], v = i ? '--ele' : '--eu'; s.setProperty(v, c); s.setProperty(v + '-e', e); s.setProperty(v + '-l', l); s.setProperty(v + '-t', t); TONS[i] = tons; CAMPO_DE[i] = campo; });
+    medidaCampos = ''; if (painel) painel.pe = -1; if (g) { if (cena === 'inicio') montarTitulo(); else montarCampos(); acordar(); }
   }
   /* Pedestal: tampo claro, borda grossa, contorno. */
   function pedestal(p, l, rx) {
@@ -3303,7 +3315,7 @@ aaaaaaaaaaab
     cena(n) { cena = n; L[1].on = n !== 'atelie' && L[1].cod !== '0'; vez = -1; cenaT = 4; for (const f of L) { f.acao = PARADO; f.tonto = 0; f.quarto = 0; f.esp = false; f.gesto = null; f.postura = ''; f.prox = 0; f.balao = 0; f.mancha = 0; f.agenda = 0; f.digita = 0; f.ot = 1; f.junto = f.quaseBateu = f.posou = false; f.corre = 0; } tk.fill(-1); pt.set(pd); powT = 0; choqueT = 0; aoBater = null; R[0].novo = R[1].novo = true; if (n !== 'luta') vidaMax = 0; medirTela(); }, glifo,
     lutador(i, cod, entrar) {
       const f = L[i], a = lerAvatar(cod); f.cod = cod; f.on = true; vestirLutador(i, cod);
-      f.golpe = a[CAMPO.golpe]; f.festa = a[CAMPO.festa]; f.nj = a[CAMPO.jeito]; f.jeito = TEMPERAMENTOS[f.nj]; f.voz = a[CAMPO.voz]; f.bicho = a[CAMPO.mascote]; if (entrar) agir(i, ENTRA); acordar();
+      f.golpe = a[CAMPO.golpe]; f.festa = a[CAMPO.festa]; f.nj = a[CAMPO.jeito]; f.jeito = TEMPERAMENTOS[f.nj]; f.voz = a[CAMPO.voz]; f.bicho = a[CAMPO.mascote]; pintarCores(); if (entrar) agir(i, ENTRA); acordar();
     },
     tirar(i) { L[i].on = false; acordar(); },
     vidas(a, b, max) { vidaMax = max; const n = [a, b]; for (let i = 0; i < 2; i++) { if (n[i] < vida[i]) { quebra[i] = 1; Som.quebra(); } else if (n[i] > vida[i]) { ganha[i] = 1; Som.cura(); } vida[i] = n[i]; } posturas(); acordar(); },
@@ -3328,7 +3340,7 @@ aaaaaaaaaaab
     /* Rosto e pele: um pulinho e fica de frente, parado, para a escolha ser vista. Girar mostraria as costas.
        Clicar de novo enquanto o gesto ainda está no ar só o estica: trocar de cor em sequência não reinicia o movimento. */
     mostrarPeca(id) {
-      const f = L[0], rosto = id === 'pele' || id === 'olhos' || id === 'boca' || id === 'rosto', k = rosto ? TR.posa : { cabelo:TR.cabelo, chapeu:TR.cabelo, corChapeu:TR.cabelo, corCabelo:TR.cabelo, baixo:TR.pezinho, corBaixo:TR.pezinho, pes:TR.pezinho, corPes:TR.pezinho, topo:TR.forca, corTopo:TR.forca, costas:TR.vira, corCostas:TR.vira, corpo:TR.forca, mascote:TR.aponta }[id];
+      const f = L[0], rosto = id === 'pele' || id === 'olhos' || id === 'boca' || id === 'rosto' || id === 'cor', k = rosto ? TR.posa : { cabelo:TR.cabelo, chapeu:TR.cabelo, corChapeu:TR.cabelo, corCabelo:TR.cabelo, baixo:TR.pezinho, corBaixo:TR.pezinho, pes:TR.pezinho, corPes:TR.pezinho, topo:TR.forca, corTopo:TR.forca, costas:TR.vira, corCostas:TR.vira, corpo:TR.forca, mascote:TR.aponta }[id];
       const dura = k === TR.posa ? 1.3 : k === TR.vira ? 1.25 : k === TR.cabelo ? 1.1 : 1, objeto = k === TR.posa ? 4 : k === TR.vira ? 5 : 0;
       if (calmo) return; if (id === 'mascote' && f.bicho) { Som.mascote(f.bicho); f.corre = 1.5; } if (id === 'voz') { f.falou = -9; falar(f, 'oi'); agir(0, REAGE.provoca); return; }
       if (k && f.acao === PARADO && f.gesto === k && f.gestoT < f.fimGesto) { if (k !== TR.vira) f.fimGesto = f.gestoT + dura; return acordar(); }
@@ -4422,8 +4434,8 @@ function regras(aba, voltar = fecharJanela) {
 }
 
 // ---------- personalização
-const GRUPOS = [['Físico', ['corpo', 'pele']], ['Rosto', ['olhos', 'boca', 'rosto']], ['Cabelo', ['corCabelo', 'cabelo']], ['Tronco', ['corTopo', 'topo']], ['Pernas', ['corBaixo', 'baixo', 'corPes', 'pes']], ['Cabeça', ['corChapeu', 'chapeu']], ['Costas', ['corCostas', 'costas']], ['Mascote', ['mascote']], ['Golpe', ['golpe', 'festa']], ['Temperamento', ['jeito']], ['Voz', ['voz']], ['Teclado', ['tecl']]];
-const SECOES = [['Corpo', [0, 1, 2], 'rosto'], ['Roupa', [3, 4, 5, 6], 'camisa'], ['Mascote', [7], 'pata'], ['Jeito', [8, 9, 10, 11], 'balao']];
+const GRUPOS = [['Físico', ['corpo', 'pele']], ['Rosto', ['olhos', 'boca', 'rosto']], ['Cabelo', ['corCabelo', 'cabelo']], ['Tronco', ['corTopo', 'topo']], ['Pernas', ['corBaixo', 'baixo', 'corPes', 'pes']], ['Cabeça', ['corChapeu', 'chapeu']], ['Costas', ['corCostas', 'costas']], ['Mascote', ['mascote']], ['Golpe', ['golpe', 'festa']], ['Temperamento', ['jeito']], ['Voz', ['voz']], ['Teclado', ['tecl']], ['Cor', ['cor']]];
+const SECOES = [['Corpo', [0, 1, 2], 'rosto'], ['Roupa', [3, 4, 5, 6], 'camisa'], ['Mascote', [7], 'pata'], ['Jeito', [8, 9, 10, 11, 12], 'balao']];
 let alvo = 'eu', grupo = 0, miniaturas = [];
 const lido = () => alvo === 'p2' ? perfil.p2.a : meuAvatar();
 /* Guarda de onde se veio, para o Desfazer. */
@@ -4454,7 +4466,7 @@ function desenharPecas() {
       const fechada = !liberada(perfil, k, i), b = opcao('', i === atual, () => { const a = lerAvatar(lido()); a[k] = i; trocar(escreverAvatar(a)); marcar(caixa, i); renovar(); demonstrar(id, i); Som.escolhe(); salvar(); }, { disabled:fechada });
       if (cor) { b.style.setProperty('--c', o[0]); b.style.setProperty('--d', o[1]); b.setAttribute('aria-label', `${titulo} ${i + 1}`); b.append(icone('tique')); }
       else if (id === 'jeito') b.append(o.n, el('small', { textContent:o.d })); else if (id === 'voz') b.append(o.n, el('small', { textContent:o.d }));
-      else { const bicho = id === 'mascote', c = bicho ? novaTela(22, 24) : novaTela(SW, SH); if (bicho) c.className = 'bicho'; b.append(c, fechada ? o.tt ? `${o.tt} ${o.tt > 1 ? 'títulos' : 'título'}` : `Nível ${o.nv}` : o.n); miniaturas.push([c, k, i, id]); }
+      else { const bicho = id === 'mascote', alto = !!FOCO[id], c = bicho ? novaTela(22, 24) : novaTela(SW, alto ? SH * 1.2 : SH); if (bicho) c.className = 'bicho'; if (alto) c.className = 'alto'; b.append(c, fechada ? o.tt ? `${o.tt} ${o.tt > 1 ? 'títulos' : 'título'}` : `Nível ${o.nv}` : o.n); miniaturas.push([c, k, i, id]); }
       /* Passar o mouse ou o foco por uma peça veste o personagem grande, sem escolher; sair devolve o que estava. */
       if (!fechada && PROVA.has(id)) { b.addEventListener('pointerenter', () => provar(k, i)); b.addEventListener('focus', () => provar(k, i)); b.addEventListener('pointerleave', desprovar); b.addEventListener('blur', desprovar); }
       caixa.append(b);
@@ -4464,12 +4476,13 @@ function desenharPecas() {
   renovar();
 }
 /* Experimentar: só o que se vê no corpo. Golpe, comemoração, temperamento, voz e teclado precisam de clique para mostrar. */
-const PROVA = new Set(['pele', 'olhos', 'boca', 'rosto', 'cabelo', 'corCabelo', 'topo', 'corTopo', 'baixo', 'corBaixo', 'pes', 'corPes', 'chapeu', 'corChapeu', 'costas', 'corCostas', 'mascote', 'corpo']);
+const PROVA = new Set(['pele', 'olhos', 'boca', 'rosto', 'cabelo', 'corCabelo', 'topo', 'corTopo', 'baixo', 'corBaixo', 'pes', 'corPes', 'chapeu', 'corChapeu', 'costas', 'corCostas', 'mascote', 'corpo', 'cor']);
 let provando = '';
 function provar(k, i) { const a = lerAvatar(lido()); if (a[k] === i) return desprovar(); a[k] = i; provando = escreverAvatar(a); Arena.lutador(0, provando); }
 function desprovar() { if (!provando) return; provando = ''; if (tela === 'atelie') Arena.lutador(0, lido()); }
-/* Cada parte é mostrada de perto: a cabeça para rosto, cabelo e chapéu; o tronco para a roupa; as pernas para calça e calçado; de costas para o que vai nas costas. */
-const FOCO = { olhos:'rosto', boca:'rosto', rosto:'rosto', cabelo:'cabeca', chapeu:'chapeu', topo:'tronco', baixo:'pernas', pes:'pernas' };
+/* O que vai na cabeça é mostrado de perto, com a cabeça inteira; roupa, calça e calçado aparecem no corpo inteiro, porque um recorte
+   cortaria o rosto no meio; o que vai nas costas aparece de costas. */
+const FOCO = { olhos:'cabeca', boca:'cabeca', rosto:'cabeca', cabelo:'cabeca', chapeu:'cabeca' };
 /* Redesenha só as miniaturas visíveis na aba, no mesmo canvas, sem recriar botões. */
 function renovar() {
   const base = lerAvatar(lido());
