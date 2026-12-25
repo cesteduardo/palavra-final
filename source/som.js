@@ -15,7 +15,7 @@ const Som = (() => {
         /* Ruído em degraus, como o dos consoles antigos. */
         chuva = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = chuva.getChannelData(0); let v = 0; for (let i = 0; i < d.length; i++) { if (i % 3 === 0) v = Math.random() * 2 - 1; d[i] = v; }
       }
-      saida.gain.value = NIVEL[vol]; if (ac.state === 'suspended') Promise.resolve(ac.resume()).catch(() => {}); if (!pedido) setTimeout(carregarBanco, 0);
+      saida.gain.value = NIVEL[vol]; if (ac.state === 'suspended') Promise.resolve(ac.resume()).catch(() => {}); if (!pedido) { const ocioso = window.requestIdleCallback; ocioso ? ocioso(carregarBanco, { timeout:2500 }) : setTimeout(carregarBanco, 300); }   // decodifica a tira quando o navegador folga, sem disputar o primeiro clique
     } catch { ac = null; } return ac;
   }
   const pronto = () => ac && vol && (saida.gain.value = NIVEL[vol]);

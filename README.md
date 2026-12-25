@@ -30,6 +30,8 @@ Todos têm 5, 8 ou 10 vidas. Quem fica sem vidas perde.
 - São 6 tentativas nas rodadas 1 a 3, 5 nas rodadas 4 a 6, 4 nas rodadas 7 a 9 e 3 depois disso.
 - Em “Dois aqui”, cada um tem a sua palavra e joga um palpite por vez, com 30 segundos cada.
 
+**No celular em pé:** os dois personagens ficam lado a lado numa faixa em cima, você à esquerda e o oponente à direita, olhando para você; o tabuleiro fica embaixo com a largura toda. Os golpes corpo a corpo viram um avanço até o outro, os arremessos fazem a curva para cima, quem apanha voa para a borda de fora e o choque dos dois golpes acontece no meio.
+
 **De quem é a vez:** nos jogos por turnos, o campo de quem joga acende e o de quem espera apaga.
 
 **Caça-palavras**
@@ -133,7 +135,7 @@ Quem pede menos movimento no sistema vê o título e os raios parados, uma pose 
 - O online foi testado com uma sala simulada entre duas páginas, não com duas contas reais.
 - Não há campeonato online. Ele exigiria todos os participantes conectados ao mesmo tempo, sem servidor para resolver abandonos.
 - O caça-palavras depende da visão: o tabuleiro não é lido por leitores de tela.
-- No celular o jogo abre, mas os ajustes e as medições são para computador.
+- No celular o jogo é jogado em pé (vai para a Play Store). A partida, o Personagem e a tela inicial já estão ajustados; Preparar, Regras e Estatísticas ainda têm textos que não cabem.
 - Os sons foram medidos (volume, duração e ausência de distorção), não avaliados por uma pessoa.
 - As pistas se repetem depois de muitas partidas: são 785.
 
