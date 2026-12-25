@@ -5,7 +5,7 @@ const TEMPO = 120;          // Palpite: segundos por rodada
 const PRESSAO = 30;         // Palpite: tempo que sobra para o outro depois do primeiro acerto
 const JOGOS = {
   palpite: { n:'Palpite' },
-  caca: { n:'Caça-palavras', seg:5 },         // segundos por palavra, na sua vez
+  caca: { n:'Caça-palavras', seg:30 },         // segundos por palavra, na sua vez
   cruz: { n:'Cruzadas', seg:20 },
 };
 

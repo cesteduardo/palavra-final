@@ -29,6 +29,13 @@ Interface, pela revisão automática de cortes (todas as telas, cinco tamanhos) 
 
 Pronto quando: a revisão automática de cortes não acha nada nos cinco tamanhos, o teste de vãos passa, e as fotos de todas as telas mostram o mesmo estilo.
 
+**Andamento (25/12):**
+- Feito: um estilo só (corpo bege e barras de título do XP em todas as janelas, cada barra mantendo a sua cor de significado; os cinzas frios que sobravam viraram bege).
+- Feito: testes verdes. As três falhas antigas mediam a tela no meio de animações de entrada; agora esperam a tela assentar. 22 de 22 passam em três rodadas seguidas.
+- Feito no celular: abas do Personagem com ícone e nome inteiros, partes que quebram linha, retratos guardados sem corte.
+- Falta no celular: a partida (personagens lado a lado numa faixa em cima, em vez da coluna estreita), nomes com reticências, Preparar, Regras e Estatísticas.
+- Falta: encaixe sem vazios no Personagem e nas Estatísticas, e a revisão heurística tela a tela.
+
 ## Fase 2: alto desempenho
 
 1. **Abertura.** Quebrar a tarefa longa: montar primeiro só o que a tela inicial mostra e adiar o resto (lista de palavras aceitas, peças de personagem, miniaturas) para depois da primeira imagem. Meta: página pronta em menos de 250 ms com o processador 4× mais lento e nenhuma tarefa acima de 50 ms.

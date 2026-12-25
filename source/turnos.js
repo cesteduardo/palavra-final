@@ -50,7 +50,7 @@ function anunciarVez() {
 function comecarTurno() {
   const s = JOGOS[P.jogo].seg, b = BOTS[P.bot]; P.fase = 'joga'; P.d = [false, false]; P.prazo[0] = P.prazo[1] = agora() + s * 1000; P.avisou = [false, false];
   $('tempo').style.setProperty('--s', s + 's'); if (P.guia === 1 && minhaVez()) ensinar(); else $('tempo').classList.add('corre');
-  if (P.modo === 'maquina' && P.vezDe === 1) { const ok = Math.random() < (P.jogo === 'cruz' ? .5 + .3 * b.foco : (.34 + .46 * b.foco) * (.65 + .35 * (1 - P.feitas.length / tab.pal.length))), x = Math.random() * (1.2 - .5 * b.foco); P.plano = { ok, de:agora(), em:agora() + (P.jogo === 'caca' ? ok ? 1300 + x * 2900 : 1e6 : ok ? 3000 + x * 7000 : 5000 + x * 3000) }; }
+  if (P.modo === 'maquina' && P.vezDe === 1) { const ok = Math.random() < (P.jogo === 'cruz' ? .5 + .3 * b.foco : (.34 + .46 * b.foco) * (.65 + .35 * (1 - P.feitas.length / tab.pal.length))), x = Math.random() * (1.2 - .5 * b.foco); P.plano = { ok, de:agora(), em:agora() + (P.jogo === 'caca' ? ok ? 4000 + x * 12000 : 8000 + x * 7000 : ok ? 3000 + x * 7000 : 5000 + x * 3000) }; }   // no caça-palavras a máquina acha entre 4 e 18 s, ou desiste entre 8 e 16 s
   $('casas').classList.toggle('livre', minhaVez()); if (P.jogo === 'cruz') pintarVez(); depois(300, () => turno() && fabrica.fazer(P.tab + 1)); tique();
 }
 /* Primeiro turno guiado. No caça-palavras, uma palavra fácil de ler tem as pontas marcadas. */
@@ -87,7 +87,7 @@ function tiqueTurno(t) {
   }
   if (t >= P.prazo[0] && (minhaVez() || P.modo === 'maquina')) return fecharTurno(null);
   const s = Math.max(0, Math.ceil((P.prazo[0] - t) / 1000)), R = $('relogio'); if (R.textContent === String(s)) return;
-  R.textContent = s; R.classList.toggle('pressa', s <= (P.jogo === 'caca' ? 2 : 5)); $('tempo').classList.toggle('pouco', s > 0 && s <= (P.jogo === 'caca' ? 2 : 5)); if (minhaVez() && s > 0 && s <= (P.jogo === 'caca' ? 3 : 5)) Som.tique(s);
+  R.textContent = s; R.classList.toggle('pressa', s <= 5); $('tempo').classList.toggle('pouco', s > 0 && s <= 5); if (minhaVez() && s > 0 && s <= 5) Som.tique(s);
   if (P.jogo === 'cruz' && s === 6 && !P.avisou[P.vezDe]) { P.avisou[P.vezDe] = true; reagir(P.vezDe, 'tempo'); }
 }
 const sorteioLivre = () => { const l = tab.pal.map((_, i) => i).filter(i => !P.feitas.some(f => f.i === i)); return l[Math.random() * l.length | 0]; };

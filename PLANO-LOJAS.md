@@ -48,7 +48,7 @@ Escrito em 25/12/2026. Decisão: vender na Steam (computador) e na Play Store (c
 1. **Como cobrar:** preço único nas duas lojas, ou grátis com uma compra que libera tudo. Muda o que a loja exige (compra no aplicativo usa a cobrança da Google).
 2. **Preço** em cada loja.
 3. **Nome em inglês** (proposta: *Final Word*, depois de conferir se já existe).
-4. **Caminho:** empacotar primeiro (recomendado) ou esperar o porte para o Godot.
+4. ~~Caminho~~ decidido em 25/12: empacotar a versão web primeiro; o Godot fica por último.
 
 ## Ordem
 

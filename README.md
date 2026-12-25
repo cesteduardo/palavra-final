@@ -33,7 +33,7 @@ Todos têm 5, 8 ou 10 vidas. Quem fica sem vidas perde.
 **De quem é a vez:** nos jogos por turnos, o campo de quem joga acende e o de quem espera apaga.
 
 **Caça-palavras**
-- Um turno de cada vez, 5 segundos por turno. O primeiro tabuleiro tem 12 × 12 letras e 10 palavras; o segundo, 13 × 13 e 11; do terceiro em diante, 14 × 14 e 12.
+- Um turno de cada vez, 30 segundos por turno. O primeiro tabuleiro tem 12 × 12 letras e 10 palavras; o segundo, 13 × 13 e 11; do terceiro em diante, 14 × 14 e 12.
 - As palavras vão nas oito direções e se cruzam. O resto da grade tem iscas: começos e finais das próprias palavras.
 - Quem não acha nenhuma palavra perde 1 vida. Marcar errado não custa nada além do tempo.
 - Três acertos seguidos roubam 1 vida: o outro perde, e quem acertou ganha, até o limite.
