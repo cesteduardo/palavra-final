@@ -37,7 +37,7 @@ A abertura varia de uma medição para outra: no modo lento, de 0,4 a 0,7 s.
 **Animação de abertura.** Fundo e pedestais aparecem em cerca de 0,1 s; personagens, letras e cartões terminam de entrar em 0,8 s; a palavra FINAL se completa em cerca de 2,5 s (antes, 3,5 s). Dá para clicar desde o começo. Quadros perdidos nos primeiros cinco segundos: 0 na velocidade normal; de 1 a 4 no modo lento (antes, de 4 a 5).
 
 ## Tamanho
-585 KB em um único arquivo, 229 KB com gzip. As gravações dos oito teclados são 43 KB do arquivo e 26 KB com gzip. Nenhum pedido à rede durante os testes.
+798 KB em um único arquivo, 385 KB com gzip. As gravações dos oito teclados são 43 KB do arquivo e 26 KB com gzip. As de mascotes, golpes e comemorações são 207 KB do arquivo (155 KB de MP3, que o gzip quase não diminui); elas atrasam a página pronta em 10 a 20 ms e não mudam a primeira pintura (medido com `carga.cjs`, antes e depois, na mesma máquina). Nenhum pedido à rede durante os testes.
 
 ## Como o custo é contido
 - O corpo só é redesenhado quando algum pixel mudaria de lugar.

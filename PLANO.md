@@ -94,7 +94,7 @@ Os personagens ficam como estão até a sua arte chegar. São dois conjuntos, pa
   - Passar o mouse ou o foco por uma peça ou cor veste o personagem grande, sem escolher; sair devolve.
   - Escolher cabelo ou chapéu joga o cabelo de um lado para o outro (antes ele coçava a cabeça e tampava a peça); escolher o que vai nas costas vira o personagem de costas (pose nova `deCostas`).
 
-**Próximo: sons de cada mascote, golpe e comemoração**
+**Feito em 24/12, depois da pausa: sons de cada mascote, golpe e comemoração** (gravações CC0 do Freesound, tira em `source/sons.txt` feita por `source/gerar/sons.py`, créditos em `licencas/sons-freesound-CC0.txt`). O que segue é o plano que foi usado.
 Pedido: melhorar o som de cada animal, de cada comemoração e de cada ataque. Hoje são todos sintetizados em `som.js`. Preferência do dono: gravação real com licença aberta, com crédito, nunca síntese.
 - Fonte: Freesound, só CC0 (busca com `f=license:"Creative Commons 0" duration:[0 TO 2]`; a prévia `-hq.mp3` é pública). O Commons limita as buscas e quase tudo lá é CC BY-SA.
 - Montar como os teclados: uma tira MP3 mono embutida no `index.html` (~40 kbps), decodificada no primeiro clique, com o sintetizado de reserva até ela ficar pronta. Nivelar o volume de cada som e anotar autor e link em `licencas/`.

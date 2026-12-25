@@ -1,4 +1,5 @@
-/* Sons sintetizados na hora com Web Audio, sem música. A exceção são os teclados, gravações reais de teclas mecânicas.
+/* Sons sintetizados na hora com Web Audio, sem música. As exceções são gravações reais: os teclados, e os mascotes, golpes e
+   comemorações (CC0, do Freesound, numa tira só feita por gerar/sons.py). Enquanto a tira não está pronta, toca o sintetizado.
    Tudo passa por um compressor, para golpes simultâneos não estourarem. Cada som varia um
    pouco a cada vez, e os do teclado e da revelação seguem uma escala, para nunca desafinar. */
 const Som = (() => {
@@ -14,7 +15,7 @@ const Som = (() => {
         /* Ruído em degraus, como o dos consoles antigos. */
         chuva = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = chuva.getChannelData(0); let v = 0; for (let i = 0; i < d.length; i++) { if (i % 3 === 0) v = Math.random() * 2 - 1; d[i] = v; }
       }
-      saida.gain.value = NIVEL[vol]; if (ac.state === 'suspended') Promise.resolve(ac.resume()).catch(() => {});
+      saida.gain.value = NIVEL[vol]; if (ac.state === 'suspended') Promise.resolve(ac.resume()).catch(() => {}); if (!pedido) setTimeout(carregarBanco, 0);
     } catch { ac = null; } return ac;
   }
   const pronto = () => ac && vol && (saida.gain.value = NIVEL[vol]);
@@ -57,6 +58,28 @@ const Som = (() => {
     }
   }
 
+  // ---------- gravações: uma tira só, decodificada logo depois do primeiro clique. O índice diz onde começa e quanto dura cada som.
+  let banco = null, indice = null, inicio = 0, pedido = false;
+  function carregarBanco() {
+    if (pedido || !ac) return; pedido = true;
+    try {
+      const [j, b] = document.getElementById('sons').textContent.trim().split('\n'), cru = Uint8Array.from(atob(b), c => c.charCodeAt(0)); indice = JSON.parse(j);
+      /* O MP3 chega com um atraso do codificador que muda de navegador para navegador: o primeiro som começa no primeiro instante audível. */
+      ac.decodeAudioData(cru.buffer, f => { const d = f.getChannelData(0); let i = 0; while (i < d.length && Math.abs(d[i]) < .04) i++; inicio = Math.max(0, i / f.sampleRate - .0035); banco = f; }, () => {})?.catch?.(() => {});
+    } catch {}
+  }
+  /* Toca um som da tira, com uma variação pequena de altura a cada vez. Devolve falso enquanto a tira não está pronta. */
+  function gravado(nome, g = 1, quando = 0, taxa = 1) {
+    if (!banco) { carregarBanco(); return false; } const s = indice[nome]; if (!s) return false; if (!pronto()) return true;
+    const f = ac.createBufferSource(), a = ac.createGain(); f.buffer = banco; f.playbackRate.value = taxa * acaso(.96, 1.04); a.gain.value = g; f.connect(a).connect(saida); f.start(ac.currentTime + Math.max(0, quando), inicio + s[0], s[1]); return true;
+  }
+  /* Gravados, na ordem de GOLPES e de MASCOTES. O peso do corpo que cai entra baixinho por baixo das pancadas mais duras. */
+  const G = gravado, LANCA_G = [() => { let ok = false; for (let k = 0; k < 5; k++) ok = G('zunido', .42, k * .07, 1 + k * .07); return ok; }, () => G('esguicho', .8), () => G('brilho', .85), () => true, () => G('beijo', .9), () => G('salto', .7), () => G('salto', .7), () => G('salto', .7), () => G('salto', .7)];
+  const BATE_G = [() => G('madeira', .95) && G('pouso', .4), () => G('respingo', 1), () => G('sino', .9) && G('pouso', .35), () => G('trovao', 1) && G('choque', .75, .03), () => G('estouro', .9) && G('brilho', .5, .05, 1.2),
+    () => G('bigorna', 1) && G('pouso', .6), () => G('torta', 1), () => G('tapa', 1), () => G('livrada', 1) && G('pouso', .45)];
+  const BICHO_G = [null, () => G('cachorro', .85) && G('cachorro', .7, .2, .92), () => G('gato', .85), () => G('capivara', .85), () => G('arara', .8), () => G('galinha', .8), () => G('geleia', .85), () => G('pato', .85) && G('pato', .7, .24, 1.06), () => G('livro', .9),
+    () => G('peixe', .85), () => G('tatu', .9), () => G('fantasma', .8), () => G('taca', .8), () => G('sapo', .9), () => G('coruja', .85), () => G('jabuti', .9, 0, .92), () => G('onca', .85), () => G('dragao', .85)];
+
   // ---------- golpes, na ordem de GOLPES: letras, tinta, estrela, raio, coração, bigorna, torta, peixada, livrada
   const LANCA = [
     () => { for (let k = 0; k < 5; k++) { chiado(k * .07, .08, 900, 2600, .13, 'bandpass', 2); nota(ESCALA[k] * .75, k * .07, .06, 'square', ESCALA[k], .05); } }, () => { chiado(0, .3, 400, 1500, .22, 'bandpass', 1.5); nota(180, 0, .22, 'sine', 620, .22); }, () => { for (let k = 0; k < 6; k++) sino(ESCALA[k] * 2, k * .045, .035, .2); }, () => {}, () => { nota(700, 0, .05, 'sine', 1500, .2); chiado(0, .04, 3000, 5000, .2, 'highpass'); seq([659, 784, 988], .08, .16, 'triangle', .1, .06); },
@@ -96,9 +119,11 @@ const Som = (() => {
     erro() { nota(196, 0, .1, 'square', 185, .09); nota(147, .11, .17, 'square', 131, .09); chiado(0, .05, 700, 400, .15); }, acerto() { seq([659, 784, 1047, 1319], .055, .16, 'triangle', .18); seq([1319, 1568, 2093], .07, .1, 'square', .03, .16); }, ping(n = 0) { sino(ESCALA[n % 8] * 1.5, 0, .06, .16); },
     // corpo
     passo() { chiado(0, .045, acaso(380, 560), 200, .32, 'lowpass', 1); }, salto() { nota(210, 0, .17, 'triangle', 640, .17); chiado(0, .12, 700, 1900, .1, 'bandpass', 1.5); }, queda(g = 1) { baque(.75 * g); chiado(.02, .16, 600, 220, .16 * g, 'lowpass'); },
-    lanca(n) { (LANCA[n] || LANCA[0])(); }, pancada(n = 0) { (BATE[n] || BATE[0])(); },
+    lanca(n) { if (!LANCA_G[n]?.()) (LANCA[n] || (n > 4 ? this.salto : LANCA[0]))(); }, pancada(n = 0) { if (!BATE_G[n]?.()) (BATE[n] || BATE[0])(); },
+    /* Um som gravado avulso, para as comemorações. Antes de a tira ficar pronta, fica em silêncio, como era. */
+    tocar: gravado,
     quebra() { for (let k = 0; k < 3; k++) chiado(.18 + k * .045, .03, 4200 - k * 700, 2600, .3, 'bandpass', 3); nota(740, .2, .3, 'triangle', 311, .16); }, cura() { seq([523, 659, 784, 1047, 1319], .06, .2, 'triangle', .15); sino(2093, .3, .05, .5); },
-    mascote(n) { (BICHO[n] || BICHO[0])(); }, emoji() { nota(480, 0, .07, 'sine', 1150, .24); },
+    mascote(n) { if (!BICHO_G[n]?.()) (BICHO[n] || BICHO[0])(); }, emoji() { nota(480, 0, .07, 'sine', 1150, .24); },
     // partida
     vez(minha) { if (minha) { madeira(784, 0, .16); madeira(1047, .09, .18); } else madeira(440, 0, .1); }, tique(falta = 5) { madeira(falta <= 1 ? 1320 : 740 + (5 - falta) * 90, 0, .2); }, tempo() { nota(233, 0, .34, 'sawtooth', 220, .1); nota(247, 0, .34, 'square', 233, .06); }, alerta() { seq([880, 1175, 880, 1175], .08, .09, 'triangle', .2); },
     troca() { for (let k = 0; k < 6; k++) chiado(k * .035, .05, 500 + k * 380, 900 + k * 420, .12, 'bandpass', 2.5); }, confete() { for (let k = 0; k < 7; k++) { const t = k * .09 + acaso(0, .06); chiado(t, .03, acaso(1500, 3800), 900, .3, 'bandpass', 1.5); nota(acaso(300, 700), t, .04, 'sine', 180, .14); } },

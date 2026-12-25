@@ -79,7 +79,11 @@ A tela Personagem tem quatro abas: Corpo, Roupa, Mascote e Jeito.
 - **Olhar:** segue o mouse na tela de título; na partida, olha para a tabela enquanto se digita e para o oponente quando ele age.
 
 ## Sons
-Não há música. Cada golpe, mascote e voz tem o próprio som, além de teclado, letras reveladas, passos, saltos, quedas, relógio, vitória e derrota. Tudo isso é gerado na hora. O botão Som, na tela de título e na pausa, alterna entre alto, baixo e desligado.
+Não há música. Cada golpe, mascote e voz tem o próprio som, além de teclado, letras reveladas, passos, saltos, quedas, relógio, vitória e derrota. O botão Som, na tela de título e na pausa, alterna entre alto, baixo e desligado.
+
+**Mascotes, golpes e comemorações** tocam gravações reais, em domínio público (CC0, do Freesound): o latido do Caramelo, o miado do Gato, o guincho da Capivara, o grito da Arara, o quack do Pato, o sapo, a coruja, a onça, o rugido do Dragão; a bigorna batendo, a torta, o tapa do peixe, o livro fechando, o trovão do raio. Cada comemoração tem a sua batida no tempo do movimento: a cama elástica em cada pulo, o zunido a cada volta do giro, chocalho, palmas e pandeiro na dança, o baque do mortal, o tênis chiando no deslize, o apito subindo no gigante. As gravações ficam numa tira MP3 só, dentro do arquivo, decodificada no primeiro clique; até lá toca o som sintetizado de antes. A tira é feita por `source/gerar/sons.py`.
+
+**O resto** (vozes, passos, quedas, relógio, letras reveladas, vitória e derrota) é gerado na hora.
 
 **Som do teclado.** Em Personagem, na aba Jeito, dá para escolher o som das suas teclas. O primeiro, Madeira, é gerado na hora. Os outros oito são gravações de teclados mecânicos, as mesmas do Escritor: Vermelho, Amarelo, Marrom, Azul, Preto, Turquesa, Roxo e Creamy. Cada fileira de letras tem a sua gravação, e Enter e Backspace têm as deles. Os adversários também têm o próprio teclado.
 
@@ -107,6 +111,7 @@ Esc ou o botão Pausa param o relógio e escondem o tabuleiro. Trocar de aba tam
 | `jogo.js` | telas, Palpite, personalização e salvamento |
 | `som.js`, `sala.js` | sons; conexão do duelo online |
 | `teclas.txt` | gravações dos oito teclados, uma por linha; feito por `gerar/teclas.py` |
+| `sons.txt` | gravações de mascotes, golpes e comemorações: o índice na primeira linha, a tira na segunda; feito por `gerar/sons.py` |
 | `pagina.html`, `estilo.css` | estrutura e visual |
 
 Montar: `node source/build.mjs`  
@@ -130,4 +135,4 @@ Quem pede menos movimento no sistema vê o título e os raios parados, uma pose 
 - As pistas se repetem depois de muitas partidas: são 785.
 
 ## Licenças
-Fonte Jersey 10 (OFL 1.1). Palavras selecionadas do dicionário VERO pt-BR (LGPL 3 ou MPL 2) e de `an-array-of-portuguese-words` (MIT). 640 pistas vieram do Caderno; 145 foram escritas para este jogo. Sons de teclado do kbsim, de Thomas Lai (MIT). Textos em `licencas/`.
+Fonte Jersey 10 (OFL 1.1). Palavras selecionadas do dicionário VERO pt-BR (LGPL 3 ou MPL 2) e de `an-array-of-portuguese-words` (MIT). 640 pistas vieram do Caderno; 145 foram escritas para este jogo. Sons de teclado do kbsim, de Thomas Lai (MIT). Sons de mascotes, golpes e comemorações do Freesound, em CC0, com autor e endereço de cada um em `licencas/sons-freesound-CC0.txt`. Textos em `licencas/`.

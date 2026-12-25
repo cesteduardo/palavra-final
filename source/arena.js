@@ -66,7 +66,7 @@ const Arena = (() => {
   // ---------- lutadores: números fixos, reaproveitados para sempre
   const novo = lado => ({ lado, cod: '0', on: false, acao: 0, t: 0, dur: 0, x: 0, dx: 0, dy: 0, solo: 0, sx: 1, sy: 1, q: 0, quarto: 0, esp: false, tonto: 0, pisca: 2 + lado, bafo: 0, postura: '', prox: 0, balao: 0, emoji: 0, jeito: TEMPERAMENTOS[0], nj: 0, festa: 0, golpe: 0, voz: 0, bicho: 0, solto: false, meio: false, fase: lado * 1.7, pe: 0, topoVidas: 0, digita: 0, mao: 0, gesto: null, gestoT: 0, fimGesto: 0, espera: 1.5 + lado * 1.4, agenda: 0, agendada: 0, mancha: 0, tipoMancha: 0, temMascote: false,
     pressa: 1, pressaG: 1, objetoG: 0, quaseBateu: false, posou: false, ex: new Float32Array(CANAIS), item: -1, objeto: 0, peso: 0, trocaPeso: 2, entrada: 0, junto: false, ox: 0, oy: 0, ot: 1, passada: 0, falou: 0, bx: 0, corre: 0, corridaT: 6 + lado * 4,
-    malas: 'pal', emSurto: false, surtoT: 1 + lado, surto0: 1, bufou: false, ultPisca: 0, mEv: 0, mT: 0, mT0: 1, mProx: 1.2 + lado * 1.7 });
+    malas: 'pal', festaN: -1, emSurto: false, surtoT: 1 + lado, surto0: 1, bufou: false, ultPisca: 0, mEv: 0, mT: 0, mT0: 1, mProx: 1.2 + lado * 1.7 });
   const L = [novo(0), novo(1)];
   const PARADO = 0, PALPITE = 1, ATACA = 2, APANHA = 3, FESTA = 4, DERROTA = 5, CURA = 6, NAO = 7, ENTRA = 8, CHOCA = 9;
   const REAGE = { ri: 10, pisa: 11, treme: 12, chora: 13, provoca: 14, flutua: 15, desmaia: 16, suspira: 17, gira: 18 };
@@ -370,7 +370,7 @@ aaaaaaaaaaab
     const f = L[i]; if (!f.on) return;
     /* Trocou de ação longe do lugar: volta num salto, sem teleporte. */
     f.ox = f.dx; f.oy = f.dy; f.ot = Math.abs(f.dx) + Math.abs(f.dy) > 2 && !calmo ? 0 : 1;
-    f.acao = a; f.t = 0; f.dur = a === ATACA ? DURGOLPE[f.golpe] : DUR[a]; f.solto = f.meio = false; f.quarto = 0; f.esp = false; f.gesto = null; f.digita = 0; f.espera = 2.5 + Math.random() * 3; f.junto = false;
+    f.acao = a; f.t = 0; f.dur = a === ATACA ? DURGOLPE[f.golpe] : DUR[a]; f.solto = f.meio = false; f.quarto = 0; f.esp = false; f.gesto = null; f.digita = 0; f.espera = 2.5 + Math.random() * 3; f.junto = false; f.festaN = -1;
     if (a === APANHA || a === CHOCA) f.tonto = 2.1; if (a === ENTRA) { f.entrada = f.nj === 4 ? 2 : f.nj === 1 || f.nj === 2 || f.nj === 7 || f.nj === 3 ? 1 : 0; f.ot = 1; R[i].corte = R[i].novo = true; } if (a !== ENTRA && a !== ATACA) falar(f, HUMOR[a]);
     acordar();
   }
@@ -456,7 +456,7 @@ aaaaaaaaaaab
   /* Golpes. Os leves são arremessados; bigorna, torta, peixe e livro vão na mão, e o personagem salta até o oponente. */
   function atacar(f, t) {
     const o = L[1 - f.lado], tipo = f.golpe, D = o.on ? o.pe - f.pe : 0, foge = o.on ? -15 : -3;
-    if (!f.meio && t > .12) { f.meio = true; falar(f, 'ataque'); if (tipo > 4 && !f.junto) assustar(o); if (cena !== 'inicio' && (tipo > 4 || f.junto)) Som.salto(); }
+    if (!f.meio && t > .12) { f.meio = true; falar(f, 'ataque'); if (tipo > 4 && !f.junto) assustar(o); if (cena !== 'inicio' && (tipo > 4 || f.junto)) tipo > 4 ? Som.lanca(tipo) : Som.salto(); }
     if (f.junto) {                                           // os dois acertaram: o choque é no meio da coluna
       const M = D / 2 + (f.lado ? -9 : 11), q = suave((t - .14) / .4); if (t < .14) { f.q = Q.agacha; return; }
       if (t < .56) { f.q = t < .36 ? Q.salta : Q.arma2; f.dy = M * q; f.dx = (f.lado ? 7 : -7) * q; } else if (t < .7) { f.q = Q.lanca1; f.dy = M; f.dx = f.lado ? 7 : -7; } else { const k = suave((t - .7) / .32); f.q = Q.bola; f.quarto = t < 1.02 ? (k * 4 | 0) & 3 : 0; f.dy = M * (1 - k) - arco(t, .7, 1.02) * 8; f.dx = (f.lado ? 7 : -7) * (1 - k); if (t >= 1.02) f.q = t < 1.14 ? Q.aterra : Q.volta; } f.solo = f.dy; f.esp = !!f.lado && t < .7; return;
@@ -530,15 +530,21 @@ aaaaaaaaaaab
     f.q = Q.parado0; ex[1] = -Math.sin(v * fr) * ar; ex[0] = Math.max(0, Math.sin(v * fr + 2.6)) * .8; ex[2] = Math.sin(v * fr * .5) * bal + f.peso * 1.2; ex[3] = Math.sin(v * fr * .5 - .9) * .5; ex[4] = Math.sin(v * fr - .8) * .8; ex[5] = -f.peso * .6; ex[16] = Math.sin(v * fr - 1.2) * 1.1; ex[20] = Math.sin(v * fr - 1.7) * 1.1; ex[15] = Math.sin(v * fr * .5 - 1) * .8; ex[19] = Math.sin(v * fr * .5 - 1.4) * .8; ex[12] = Math.sin(v * fr * 1.6); ex[10] = Math.sin(v * 1.3) * .8; if (f.peso > 0) ex[6] = 1; else if (f.peso) ex[8] = -1;
     if (pulo) f.dy = -quica(v * fr * .5) * pulo;
   }
+  /* Cada comemoração tem a sua batida, no tempo do movimento. 'e' conta os acontecimentos: só toca quando ele avança. */
+  const BATIDAS = [[0, 'chocalho', .55], [.17, 'chocalho', .45], [.34, 'chocalho', .55], [.51, 'chocalho', .45], [.72, 'palma', .8], [.96, 'palma', .8], [1.2, 'pandeiro', .75]];
+  function toque(f, e, nome, g = .8, taxa = 1) { if (e <= f.festaN) return; f.festaN = e; if (cena !== 'inicio' && !calmo) Som.tocar(nome, g, 0, taxa); }
   function festejar(f, t) {
     let q;
     switch (f.festa) {
-      case 0: q = t % 1.68; { const k = q % .56, alto = q > 1.12; f.q = k < .12 ? Q.agacha : k < .5 ? alto ? Q.bola : Q.noAr : Q.aterra; f.dy = -arco(k, .12, .52) * (alto ? 27 : 18); f.quarto = alto && k > .16 && k < .48 ? 3 - ((k - .16) / .32 * 4 | 0) & 3 : 0; } break;
-      case 1: girar(f, t * 1.7); f.dy = -quica(t * 5.3) * 13; break;
-      case 2: f.q = roda(TR.danca, t); f.dx = Math.sin(t * 9.2) * 9; f.dy = -quica(t * 9.2) * 5; f.esp = t % 3.12 > 1.56; break;
-      case 3: q = t % 1.3; if (q < .16) f.q = Q.agacha; else if (q < .62) { f.q = Q.bola; f.quarto = 3 - ((q - .16) / .46 * 8 | 0) & 3; f.dy = -arco(q, .16, .62) * 32; break; } else f.q = q < .76 ? Q.aterra : Q.viva1; f.quarto = 0; if (q > .62 && !f.solto) { f.solto = true; poeira(f, 5); } if (q < .1) f.solto = false; break;
-      case 4: q = t % 3.2; f.q = roda(TR.lua, t); f.esp = q > 1.6; f.dx = (q > 1.6 ? 3.2 - q : q) / 1.6 * -32 + 16; break;
-      case 5: f.q = roda(TR.forca, t); f.sx = f.sy = t < .56 && (t * 14 | 0) & 1 ? 1 : 1.42 + Math.sin(t * 9) * .06; break;
+      case 0: if (t >= .12) toque(f, Math.floor((t - .12) / .56), 'cama', .8, Math.floor((t - .12) / .56) % 3 === 2 ? 1.12 : 1);   // pulo: a cama elástica em cada salto, mais aguda no salto com cambalhota
+        q = t % 1.68; { const k = q % .56, alto = q > 1.12; f.q = k < .12 ? Q.agacha : k < .5 ? alto ? Q.bola : Q.noAr : Q.aterra; f.dy = -arco(k, .12, .52) * (alto ? 27 : 18); f.quarto = alto && k > .16 && k < .48 ? 3 - ((k - .16) / .32 * 4 | 0) & 3 : 0; } break;
+      case 1: toque(f, Math.floor(t * 1.7), 'giro', .75); girar(f, t * 1.7); f.dy = -quica(t * 5.3) * 13; break;
+      case 2: { const c = Math.floor(t / 1.56), u = t % 1.56; let n = -1; for (let k = 0; k < BATIDAS.length; k++) if (u >= BATIDAS[k][0]) n = k; if (n >= 0) toque(f, c * 7 + n, BATIDAS[n][1], BATIDAS[n][2]); }   // dança: chocalho nos passos, palmas, pandeiro no fim
+        f.q = roda(TR.danca, t); f.dx = Math.sin(t * 9.2) * 9; f.dy = -quica(t * 9.2) * 5; f.esp = t % 3.12 > 1.56; break;
+      case 3: q = t % 1.3; if (q >= .16) toque(f, Math.floor(t / 1.3) * 2 + (q >= .62 ? 1 : 0), q >= .62 ? 'pouso' : 'salto', q >= .62 ? .6 : .8);   // mortal: zunido na virada, baque no chão
+        if (q < .16) f.q = Q.agacha; else if (q < .62) { f.q = Q.bola; f.quarto = 3 - ((q - .16) / .46 * 8 | 0) & 3; f.dy = -arco(q, .16, .62) * 32; break; } else f.q = q < .76 ? Q.aterra : Q.viva1; f.quarto = 0; if (q > .62 && !f.solto) { f.solto = true; poeira(f, 5); } if (q < .1) f.solto = false; break;
+      case 4: toque(f, Math.floor(t / .3), 'tenis', .4, Math.floor(t / .3) & 1 ? 1.08 : .96); q = t % 3.2; f.q = roda(TR.lua, t);   // deslize: o tênis chia a cada passo para trás f.esp = q > 1.6; f.dx = (q > 1.6 ? 3.2 - q : q) / 1.6 * -32 + 16; break;
+      case 5: toque(f, 0, 'apito', .8); f.q = roda(TR.forca, t);   // gigante: o apito sobe enquanto ele cresce f.sx = f.sy = t < .56 && (t * 14 | 0) & 1 ? 1 : 1.42 + Math.sin(t * 9) * .06; break;
     }
   }
   /* De vez em quando o mascote dá uma corrida em volta do dono. */
