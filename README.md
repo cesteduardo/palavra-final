@@ -135,7 +135,7 @@ Quem pede menos movimento no sistema vê o título e os raios parados, uma pose 
 - O online foi testado com uma sala simulada entre duas páginas, não com duas contas reais.
 - Não há campeonato online. Ele exigiria todos os participantes conectados ao mesmo tempo, sem servidor para resolver abandonos.
 - O caça-palavras depende da visão: o tabuleiro não é lido por leitores de tela.
-- No celular o jogo é jogado em pé (vai para a Play Store). A partida, o Personagem e a tela inicial já estão ajustados; Preparar, Regras e Estatísticas ainda têm textos que não cabem.
+- No celular o jogo é jogado em pé (vai para a Play Store). Todas as telas foram ajustadas para 390 × 844 sem textos cortados; o teste de vãos também roda nesse tamanho (`node testes/vaos.cjs 390x844`).
 - Os sons foram medidos (volume, duração e ausência de distorção), não avaliados por uma pessoa.
 - As pistas se repetem depois de muitas partidas: são 785.
 

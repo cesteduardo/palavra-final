@@ -33,7 +33,7 @@ Pronto quando: a revisão automática de cortes não acha nada nos cinco tamanho
 - Feito: um estilo só (corpo bege e barras de título do XP em todas as janelas, cada barra mantendo a sua cor de significado; os cinzas frios que sobravam viraram bege).
 - Feito: testes verdes. As três falhas antigas mediam a tela no meio de animações de entrada; agora esperam a tela assentar. 22 de 22 passam em três rodadas seguidas.
 - Feito no celular: abas do Personagem com ícone e nome inteiros, partes que quebram linha, retratos guardados sem corte.
-- Decidido em 25/12: no celular o jogo é jogado em pé. Feito: a partida com os personagens lado a lado numa faixa em cima (golpes, arremessos, voo de quem apanha e choque refeitos na horizontal), com os nomes inteiros. Falta: Preparar, Regras e Estatísticas.
+- Decidido em 25/12: no celular o jogo é jogado em pé. Feito: a partida com os personagens lado a lado numa faixa em cima (golpes, arremessos, voo de quem apanha e choque refeitos na horizontal), com os nomes inteiros. Feito também: Preparar (adversário em 2 × 2), Regras (abas que rolam de lado), Estatísticas (duas colunas), bandeja e retratos guardados. A revisão automática de cortes não acha nada em 390 × 844 e o teste de vãos passa nesse tamanho.
 - Falta: encaixe sem vazios no Personagem e nas Estatísticas, e a revisão heurística tela a tela.
 
 ## Fase 2: alto desempenho
