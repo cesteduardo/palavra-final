@@ -23,7 +23,7 @@ Interface, pela revisão automática de cortes (todas as telas, cinco tamanhos) 
 
 1. **Um estilo só.** Levar o azul do XP (barra de título azul, moldura azul, corpo bege, botão verde no que inicia) para todas as janelas: preparar, pausa, regras, resultado, Personagem, Estatísticas e as barras da partida. Um conjunto único de cores e relevos no topo do CSS; o cinza sai.
 2. **Encaixe sem vazios.** No Personagem, miniaturas maiores sempre que a coluna tiver espaço, e o personagem da esquerda centrado no pedestal. Estatísticas ocupando a janela, com os números maiores. Nenhuma janela com meia tela vazia.
-3. **Cortes no celular.** Abas só com ícone quando não couber o nome, nomes que diminuem a letra antes de cortar, opções que quebram linha, e uma coluna de personagens que não fique estreita. Ou declarar o jogo só para computador no lançamento e esconder o que não cabe; decidir antes de começar.
+3. **Celular de verdade** (obrigatório: o jogo vai para a Play Store, ver `PLANO-LOJAS.md`). Abas só com ícone quando não couber o nome, nomes que diminuem a letra antes de cortar, opções que quebram linha, uma coluna de personagens que não fique estreita, alvos de toque grandes, áreas seguras do entalhe e o botão voltar do Android.
 4. **Revisão heurística tela a tela** (as dez de Nielsen): status sempre visível, sair e desfazer em todo lugar, prevenção de erro, consistência entre telas, ajuda onde há dúvida. Cada achado vira um item com foto de antes e depois.
 5. **Testes verdes.** Consertar os três casos que falham, para que um teste vermelho volte a significar algo.
 
@@ -44,8 +44,8 @@ Pronto quando: a revisão automática de cortes não acha nada nos cinco tamanho
 2. **Opções**: volume de música e de efeitos, tela cheia, movimento reduzido, alto contraste.
 3. **Acessibilidade**: modo para daltônicos no Palpite (o verde e o amarelo ganham também um símbolo) e tamanho de letra.
 4. **Inglês.** Decidido: o jogo sai em português e inglês. O caminho está em `PLANO-TRADUCAO.md`; a preparação do código (Fase A de lá) pode começar junto com a Fase 1 daqui.
-5. **Onde vender.** Steam no computador (pelo Godot, ver `PLANO-GODOT.md`, ou empacotando a versão web) e itch.io como primeiro teste. Decidir antes da Fase 3.
-6. **Online.** Hoje o duelo online só funciona dentro do claude.ai. Para vender, precisa de um servidor próprio ou das salas da Steam.
+5. **Onde vender.** Decidido: Steam e Play Store. Caminho, exigências de cada loja e ordem em `PLANO-LOJAS.md`.
+6. **Online.** Hoje o duelo online só funciona dentro do claude.ai. Com as duas lojas, um servidor próprio de salas serve as duas e permite partida entre computador e celular (`PLANO-LOJAS.md`).
 7. **Conquistas.** Níveis, títulos e estatísticas já existem; mapear para conquistas da loja.
 8. **Página da loja**: capturas, vídeo curto e descrição.
 

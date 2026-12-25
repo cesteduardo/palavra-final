@@ -4,6 +4,9 @@ Escrito em 25/12/2026. Por enquanto é só o plano: o porte começa depois das o
 
 ## Por que portar
 
+Com a decisão de vender na Steam e na Play Store (`PLANO-LOJAS.md`), a recomendação é lançar primeiro empacotando a versão web e deixar este porte para a versão seguinte, se o desempenho em celular fraco ou a integração com as lojas pedirem.
+
+
 - Vender na Steam e em lojas de celular com um executável nativo.
 - Desempenho previsível em computador fraco, sem depender do navegador.
 - Online com servidor próprio ou com as salas da Steam, em vez da sala do claude.ai.
