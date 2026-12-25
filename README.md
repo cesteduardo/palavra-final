@@ -30,6 +30,8 @@ Todos têm 5, 8 ou 10 vidas. Quem fica sem vidas perde.
 - São 6 tentativas nas rodadas 1 a 3, 5 nas rodadas 4 a 6, 4 nas rodadas 7 a 9 e 3 depois disso.
 - Em “Dois aqui”, cada um tem a sua palavra e joga um palpite por vez, com 30 segundos cada.
 
+**De quem é a vez:** nos jogos por turnos, o campo de quem joga acende e o de quem espera apaga.
+
 **Caça-palavras**
 - Um turno de cada vez, 5 segundos por turno. O primeiro tabuleiro tem 12 × 12 letras e 10 palavras; o segundo, 13 × 13 e 11; do terceiro em diante, 14 × 14 e 12.
 - As palavras vão nas oito direções e se cruzam. O resto da grade tem iscas: começos e finais das próprias palavras.

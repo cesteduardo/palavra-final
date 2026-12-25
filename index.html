@@ -2560,7 +2560,7 @@ const Arena = (() => {
   function pintarCampos() {
     if (cena === 'inicio') return pintarTitulo(); if (cena === 'atelie') return g.drawImage(campos[0], 0, 0);
     g.fillStyle = FUNDO; g.fillRect(0, 0, W, H);
-    for (let i = 0; i < 2; i++) { const y = i ? placaB : placaA, h = i ? divisa - placaB : H - placaA; if (clarao > 0) { g.fillStyle = CAMPO_DE[i][2]; g.fillRect(0, y, W, h); } else if (campos[i]) g.drawImage(campos[i][vez >= 0 && vez !== i ? 1 : 0], 0, y); }
+    for (let i = 0; i < 2; i++) { const y = i ? placaB : placaA, h = i ? divisa - placaB : H - placaA; if (clarao > 0) { g.fillStyle = CAMPO_DE[i][2]; g.fillRect(0, y, W, h); } else if (campos[i]) g.drawImage(campos[i][vez < 0 ? 0 : vez === i ? 2 : 1], 0, y); }
   }
   const campoEm = y => cena === 'luta' && y < divisa ? 1 : 0;
   /* Tela de título: dois campos cortados na diagonal, um clarão de raios girando atrás de cada um e o pedestal.
@@ -2589,16 +2589,18 @@ const Arena = (() => {
     if (!calmo && T > proximoGiro) { proximoGiro = T + .08; giro = (giro + .02) % 2; girarRaios(); }
     g.drawImage(painel, 0, 0); g.globalAlpha = .3; for (const s of soltas) { if (!calmo) { s.y -= s.v * passoT; if (s.y < -10) { s.y = H + 4; trocarSolta(s); } } g.drawImage(s.c, s.x | 0, s.y | 0); } g.globalAlpha = 1; g.drawImage(pes, 0, 0);
   }
-  /* Na partida, os mesmos raios da tela de título, parados, atrás de cada personagem. Quem espera a vez fica no escuro. */
+  /* Na partida, os mesmos raios da tela de título, parados, atrás de cada personagem. Na vez de alguém, o campo dele acende e o de quem espera apaga;
+     sem vez marcada (os dois jogam juntos), os dois ficam no tom normal. */
   let campos = [], medidaCampos = '';
   function montarCampos() {
     const so = cena === 'atelie', m = [cena, W, H, placaA, placaB, divisa, L[0].pe].join(); if (m === medidaCampos) return; medidaCampos = m;
     if (so) { campos = [raios(0, 0, 0, H, 36)]; pedestal(campos[0].getContext('2d'), 0, Math.min(28, (W >> 1) - 1)); return; }
-    campos = [0, 1].map(l => [0, 1].map(escuro => raios(l, escuro, l ? placaB : placaA, Math.max(1, l ? divisa - placaB : H - placaA), 34)));
+    campos = [0, 1].map(l => [0, 1, 2].map(modo => raios(l, modo, l ? placaB : placaA, Math.max(1, l ? divisa - placaB : H - placaA), 34)));
   }
-  function raios(l, escuro, y0, h, alcance) {
+  /* modo: 0 normal, 1 apagado, 2 aceso (sobe um tom e usa o mais claro da escala). */
+  function raios(l, modo, y0, h, alcance) {
       const c = novaTela(W, h), k = c.getContext('2d'), im = k.createImageData(W, h), p = new Uint32Array(im.data.buffer), tons = TONS[l].map(c => 0xff000000 | parseInt(c.slice(5, 7) + c.slice(3, 5) + c.slice(1, 3), 16)), cx = L[l].x, cy = L[l].pe - y0 - 18;
-      for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < W; x++, i++) { const dx = x - cx, dy = y - cy, longe = Math.hypot(dx, dy) / alcance, raio = (Math.atan2(dy, dx) + 6.4) / .3927 & 1, t = Math.max(0, Math.min(3.99, 3.3 - escuro * 1.7 - longe * 1.1 + (raio && longe > .3 ? .8 : 0))), n = t | 0; p[i] = tons[Math.min(3, n + ((t - n - .36) / .28 > (BAYER[(y & 3) * 4 + (x & 3)] + .5) / 16 ? 1 : 0))]; }
+      for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < W; x++, i++) { const dx = x - cx, dy = y - cy, longe = Math.hypot(dx, dy) / alcance, raio = (Math.atan2(dy, dx) + 6.4) / .3927 & 1, t = Math.max(0, Math.min(modo === 2 ? 4.99 : 3.99, 3.3 + (modo === 1 ? -2 : modo === 2 ? .6 : 0) - longe * 1.1 + (raio && longe > .3 ? .8 : 0))), n = t | 0; p[i] = tons[Math.min(modo === 2 ? 4 : 3, n + ((t - n - .36) / .28 > (BAYER[(y & 3) * 4 + (x & 3)] + .5) / 16 ? 1 : 0))]; }
       k.putImageData(im, 0, 0); return c;
   }
   /* Pedestal: tampo claro, borda grossa, contorno. */
@@ -3112,7 +3114,6 @@ aaaaaaaaaaab
   function sombra(cx, y, w) { g.fillStyle = cena === 'inicio' ? TONS[g.canvas === espelho ? 1 : 0][1] : cena === 'atelie' ? TONS[0][1] : CAMPO_DE[campoEm(y)][1]; g.fillRect(cx - (w >> 1) + 2, y - 1, w - 4, 3); g.fillRect(cx - (w >> 1), y, w, 1); }
   function desenharLutador(f, i) {
     if (!f.on) return; const r = R[i], largo = W >= 54, cx = (f.temMascote ? f.x - (largo ? 7 : 6) : f.x) | 0, x = cx + f.dx * folga, y = f.pe + f.dy, lado = f.esp ? -1 : 1;
-    if (vez === i && cena === 'luta') { const e = calmo ? 0 : (T * 3 | 0) & 1; g.fillStyle = '#ffe27a'; g.fillRect(cx - 13 - e, f.pe - 1, 26 + e * 2, 3); g.fillRect(cx - 10, f.pe - 2, 20, 5); g.fillStyle = CAMPO_DE[i][1]; g.fillRect(cx - 11, f.pe, 22, 1); }
     const altura = f.dy - f.solo; sombra((cx + f.dx * folga * .9) | 0, f.pe + f.solo | 0, f.quarto === 3 && altura > -4 ? 30 : Math.max(8, 20 + altura * .5 | 0) + (f.sx > 1.3 ? 8 : 0));
     /* Rápido demais para o olho: o corpo deixa dois rastros. Só no arremesso, no voo e na queda do alto; num pulinho eles borram o desenho.
        Quem acaba de entrar começa sem histórico, para o rastro não nascer onde ele estava antes. */
